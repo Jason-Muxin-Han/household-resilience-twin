@@ -1,5 +1,7 @@
 # 数学建模技术说明书（Mathematical Model Specification）
 
+> **English readers**: A complete English exposition of all equations, estimators and model limitations is available in the [online interactive report](https://jason-muxin-han.github.io/household-resilience-twin/) (Tab 10: *Equations, Scope & Ethics*), and a full English project overview is in the root [README.md](../README.md). The detailed 11-chapter derivation below is written in Chinese.
+
 > 项目：**Household Resilience Twin（家庭全生命周期抗风险数字孪生）**  
 > 版本：v1.0.0 · 与 `src/resilience_twin/` 代码逐行对应  
 > 本说明书中的每个符号、参数名、公式形式均可在对应源码文件中找到直接实现；实验数字一律由流水线实时写入 `results/tables/*.json` 与 `docs/index.html`，不在文档中手工编造。

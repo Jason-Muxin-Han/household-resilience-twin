@@ -57,4 +57,8 @@ jobs:
       - name: Verify report and figures produced in clean run
         run: |
           test -s docs/index.html
+          test -s docs/zh/index.html
+          grep -q '<html lang="en"' docs/index.html
+          grep -q '<html lang="zh-CN"' docs/zh/index.html
           test "$(ls results/figures/fig*.png | wc -l)" -ge 10
+          test "$(ls results/figures/en/fig*.png | wc -l)" -ge 10

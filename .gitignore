@@ -11,4 +11,5 @@ dist/
 results/cache/
 results/*.log
 results/report.html
+results/report_zh.html
 *.tmp

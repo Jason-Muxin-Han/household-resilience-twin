@@ -90,8 +90,10 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("audit", help="Independent cross-checks of ledgers, invariants, strong duality and analytic benchmarks")
     s.add_argument("--output", type=str, default=None)
 
-    sub.add_parser("figures", help="Render all publication-grade figures from persisted stage JSON results")
-    sub.add_parser("report", help="Build self-contained offline interactive HTML report")
+    f_p = sub.add_parser("figures", help="Render publication-grade figures (Chinese and/or English) from persisted stage JSON results")
+    f_p.add_argument("--lang", choices=["both", "zh", "en"], default="both")
+    r_p = sub.add_parser("report", help="Build self-contained interactive HTML reports (English at docs/index.html, Chinese at docs/zh/index.html)")
+    r_p.add_argument("--lang", choices=["both", "zh", "en"], default="both")
 
     s = sub.add_parser("all", help="Run the complete pipeline in dependency order")
     s.add_argument("--mode", choices=["full", "quick"], default="full", help="quick runs smaller sample sizes for smoke testing")
@@ -102,7 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _run_all(mode: str, download: bool) -> None:
     from .audit import run_independent_audit
     from .figures import generate_all_figures
-    from .report import build_html_report
+    from .report import build_all_reports
 
     t0 = time.time()
     print("[1/13] calibrate", flush=True)
@@ -129,11 +131,12 @@ def _run_all(mode: str, download: bool) -> None:
     run_stage_explorer_grid()
     print("[11/13] independent audit & verification", flush=True)
     audit = run_independent_audit()
-    print("[12/13] figures", flush=True)
-    generate_all_figures()
-    print("[13/13] HTML report", flush=True)
-    path = build_html_report()
-    print(f"Done in {time.time() - t0:.1f}s. Audit passed={audit['all_checks_passed']}. Report: {path}", flush=True)
+    print("[12/13] figures (zh + en)", flush=True)
+    generate_all_figures("zh")
+    generate_all_figures("en")
+    print("[13/13] HTML reports (en + zh)", flush=True)
+    paths = build_all_reports()
+    print(f"Done in {time.time() - t0:.1f}s. Audit passed={audit['all_checks_passed']}. Reports: en={paths['en']}, zh={paths['zh']}", flush=True)
     if not audit["all_checks_passed"]:
         raise SystemExit(2)
 
@@ -215,12 +218,18 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     elif cmd == "figures":
         from .figures import generate_all_figures
-        figs = generate_all_figures()
-        print(f"Generated {len(figs)} figures in results/figures/")
+        langs = ["zh", "en"] if args.lang == "both" else [args.lang]
+        for lg in langs:
+            figs = generate_all_figures(lg)
+            print(f"Generated {len(figs)} {lg} figures -> {figs[0].parent}/")
     elif cmd == "report":
-        from .report import build_html_report
-        path = build_html_report()
-        print(f"Interactive report built: {path}")
+        from .report import build_all_reports, build_html_report
+        if args.lang == "both":
+            paths = build_all_reports()
+            print(f"Interactive reports built: en={paths['en']}, zh={paths['zh']}")
+        else:
+            path = build_html_report(args.lang)
+            print(f"Interactive report built ({args.lang}): {path}")
     elif cmd == "all":
         _run_all(args.mode, args.download)
     print(f"[{cmd}] finished in {time.time() - t0:.1f}s", flush=True)

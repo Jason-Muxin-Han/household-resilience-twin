@@ -1,5 +1,7 @@
 # 自我验证、独立核对与纠错实录（Validation & Verification Report）
 
+> **English readers**: The interactive report's Tab 9 (*Self-Verification & Bug Hunt*) at [GitHub Pages](https://jason-muxin-han.github.io/household-resilience-twin/) presents the independent audit summary and defect chronicle in English; see also the Self-Verification section of [README.md](../README.md). The full case-study record below is in Chinese.
+
 > 本文记录本项目在“自己规划、自己制作、自己检查核对”过程中执行的**多层验证体系**、最终实测指标，以及开发过程中由自检程序**真实捕获并彻底修复的数学与代码缺陷**。我们坚持保留所有负面结果与纠错痕迹，因为它们比“一切从一开始就完美”更能证明模型经过严格检验。
 
 ---
@@ -8,7 +10,7 @@
 
 | 层级 | 验证工具与位置 | 核心目标 | 最新实测结果 |
 |---|---|---|---|
-| **第一层：单元与数学定理测试** | `tests/`（pytest，5 个测试文件，59 项测试） | 验证概率分布、CVaR 一致性公理、队列公式、HMM EM 单调性、生命表拟合、双重稳健性定理、DRO 强对偶、MILP 非预期约束与最优性、Sobol/Morris 解析解 | **59 passed（约 6 秒，0 警告）** |
+| **第一层：单元与数学定理测试** | `tests/`（pytest，6 个测试文件，66 项测试，含双语输出与无中文残留校验） | 验证概率分布、CVaR 一致性公理、队列公式、HMM EM 单调性、生命表拟合、双重稳健性定理、DRO 强对偶、MILP 非预期约束与最优性、Sobol/Morris 解析解 | **66 passed（约 12 秒，0 警告）** |
 | **第二层：独立交叉审计脚本** | `src/resilience_twin/audit.py`（CLI：`python -m resilience_twin audit`） | 不使用模型内部自检累加器，直接从外部重算资产负债表并独立核对随机过程定律与强对偶 | **7 / 7 大类全部通过（`all_checks_passed=True`）** |
 | **第三层：清洁室端到端复现** | `/tmp` 隔离干净目录中从零执行 `python -m resilience_twin all --mode quick`（与 GitHub Actions `end-to-end-quick-smoke` 完全一致） | 验证在没有预存缓存、没有预存阶段表的环境下能否从零完整跑通全部 13 步并再次通过审计 | **完整生成 12 张图、12 个阶段 JSON、`docs/index.html`（4.5 MiB），清洁室审计 `all_checks_passed=True`** |
 
@@ -160,7 +162,7 @@
 ## 4. 如何亲自复核
 
 ```bash
-# 1. 运行 59 项单元、统计定理与不变量测试
+# 1. 运行 66 项单元、统计定理、不变量与双语输出测试
 pytest -q
 
 # 2. 运行独立交叉审计（结果写入 results/tables/audit_verification.json）

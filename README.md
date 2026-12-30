@@ -1,144 +1,160 @@
-# Household Resilience Twin（家庭全生命周期抗风险数字孪生）
+# Household Resilience Twin — Life-Cycle Financial Resilience Digital Twin
+
+> 🌐 **Language**: **English** | [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/Jason-Muxin-Han/household-resilience-twin/actions/workflows/ci.yml/badge.svg)](https://github.com/Jason-Muxin-Han/household-resilience-twin/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Tests](https://img.shields.io/badge/Pytest-59%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/Pytest-66%20passed-brightgreen)
 ![Audit](https://img.shields.io/badge/Independent%20Audit-7%2F7%20PASS-brightgreen)
 
-> **一句话概括**：把一个普通家庭一生中最害怕同时发生的事——**失业断薪、重病住院、理赔拖延、房价波动、浮动利率房贷重定价、老人照护与商业保险断保**——放进同一个按月推进、现金流严格守恒的随机数字孪生里，再把它与**宏观状态切换、极值重尾理论、排队论、交叉熵全局优化、滚动随机 MPC、两阶段随机 MILP、CVaR 与分布鲁棒优化（DRO）、交叉拟合因果推断和 24 维直接 Sobol 敏感性**耦合起来，同时回答两个现实问题：
-> 1. **普通家庭**的钱应该放在现金缓冲、提前还贷、买保险、学技能还是卖房降杠杆上？为什么“听起来很稳健”的理财常识在某些家庭身上反而害人？
-> 2. **有限的公共财政**应当把钱给失业金扩容、医疗自付减免、照护补贴还是房贷宽限？给哪些家庭？面对混杂偏差、申请摩擦与超支风险时，怎样用数据找到兼顾效率、预算纪律与公平的靶向组合？
+> **In one sentence**: Put the events a family fears most happening at the same time — **job loss, critical illness hospitalization, delayed insurance claim settlement, housing-price swings, floating-rate mortgage repricing, elder care and policy lapse** — inside one auditable monthly stochastic digital twin, then couple it with **regime-switching macro HMMs, extreme value theory, queueing theory, cross-entropy optimization, rolling stochastic MPC, two-stage stochastic MILP, CVaR and distributionally robust optimization (DRO), cross-fitted causal inference and 24-dimensional surrogate-free Sobol sensitivity analysis**. It answers two practical questions simultaneously:
+> 1. **For households**: Should money go into cash buffers, mortgage prepayment, insurance, skill training or selling down the home to deleverage? Why do "sound-sounding" personal-finance rules of thumb actively hurt some families?
+> 2. **For policymakers**: Under budget limits, application friction and confounded administrative data, should public money fund unemployment benefits, medical out-of-pocket relief, care subsidies or mortgage forbearance — and which households should receive each instrument?
 
 ---
 
-## 📑 目录
+## Table of Contents
 
-- [为什么这个课题与现实生活息息相关](#为什么这个课题与现实生活息息相关)
-- [交互式报告与可视化（零依赖离线打开）](#交互式报告与可视化零依赖离线打开)
-- [核心真实实验结果摘要](#核心真实实验结果摘要)
-- [系统架构与耦合机制](#系统架构与耦合机制)
-- [仓库结构与模块索引](#仓库结构与模块索引)
-- [快速开始与完整复现](#快速开始与完整复现)
-- [数据真实性与可复现承诺](#数据真实性与可复现承诺)
-- [自我检查核对与纠错实录](#自我检查核对与纠错实录)
-- [文档导航、伦理边界与免责声明](#文档导航伦理边界与免责声明)
-- [English Summary](#english-summary)
-
----
-
-## 为什么这个课题与现实生活息息相关
-
-大多数金融/精算模型把“工作”“生病”“保险赔付”“房贷”当成彼此独立的模块：工资生病停了就按比例停，保险出事就立刻赔钱，失业金和再就业永远不影响家庭卖房时机。但真实生活里的家庭破产从来不是单点故障，而是**风险叠加的连锁反应（cascade）**：
-
-- 生一场大病 → 不仅有大额自付账单，照护者还要辞职或请护工（收入减少 + 照护支出增加）→ 商业医疗险核定理赔了，但理赔系统遇到洪峰**拖延数月才打款** → 家庭只能刷信用卡或借消费贷垫付 → 浮动利率房贷刚好进入重定价 → 现金缓冲耗尽后，是**咬牙继续提前还贷保持“无债一身轻”**，还是**保留现金/暂停还贷/主动卖房降杠杆**？不同选择会把家庭推向完全不同的结局。
-- 而对政策制定者来说，把失业保障金发得更慷慨，短期消费平滑一定更好吗？如果家庭因此推迟处理本就难以维持的高杠杆房贷，几个月后跌入折价法拍怎么办？把救助预算“一刀切”给全民，还是根据收入、缓冲和脆弱度精准发放？在存在混杂数据（最需要救助的人本来就最容易出事）的情况下，朴素统计模型甚至会得出**“救助导致贫困”**的荒谬结论。
-
-本项目用一个统一的、可审计的双层数字孪生系统把这些问题放在一起做压力测试。
+- [Live Interactive Reports & Visualizations](#live-interactive-reports--visualizations)
+- [Why This Matters in Everyday Life](#why-this-matters-in-everyday-life)
+- [Headline Results from Real Runs](#headline-results-from-real-runs)
+- [System Architecture & Coupling Mechanisms](#system-architecture--coupling-mechanisms)
+- [Repository Layout & Module Index](#repository-layout--module-index)
+- [Quick Start & Full Reproduction](#quick-start--full-reproduction)
+- [Data Provenance & Reproducibility Guarantees](#data-provenance--reproducibility-guarantees)
+- [Self-Verification & Bug-Hunt Chronicle](#self-verification--bug-hunt-chronicle)
+- [Documentation, Scope & Ethics](#documentation-scope--ethics)
 
 ---
 
-## 交互式报告与可视化（零依赖离线打开）
+## Live Interactive Reports & Visualizations
 
-- **交互式报告入口**：[`docs/index.html`](docs/index.html)（自包含单文件，内嵌全部 12 张高清图与数据，无任何外部 CDN 请求，直接下载后双击即可在浏览器离线打开）。
-- **GitHub Pages 在线阅读**：本报告位于 `docs/` 目录，仓库管理员只需在 GitHub 仓库 **Settings → Pages → Build and deployment → Source 选择 `Deploy from a branch` → Branch 选 `main` 和 `/docs`** 保存，稍等片刻即可获得 `https://jason-muxin-han.github.io/household-resilience-twin/` 在线交互页面。
-- 报告包含 10 个可切换实验标签页（支持表格列头排序、关键词筛选、一键导出 CSV）、深浅主题切换，以及一个**交互式家庭策略实验室**（拖动现金缓冲、提前还贷倾向与主动售房阈值滑块、切换医疗险档位，浏览器本地实时插值给出 5 年困境率、福利、法拍率与尾部 CVaR95 的变化）。
-- 12 张出版级高清 PNG 图位于 [`results/figures/`](results/figures/)。
+| Deliverable | English | Chinese (简体中文) |
+|---|---|---|
+| **Online interactive report (GitHub Pages, live)** | **[https://jason-muxin-han.github.io/household-resilience-twin/](https://jason-muxin-han.github.io/household-resilience-twin/)** | **[https://jason-muxin-han.github.io/household-resilience-twin/zh/](https://jason-muxin-han.github.io/household-resilience-twin/zh/)** |
+| **Offline self-contained HTML file** | [`docs/index.html`](docs/index.html) | [`docs/zh/index.html`](docs/zh/index.html) |
+| **12 publication-grade figures (PNG)** | [`results/figures/en/`](results/figures/en/) | [`results/figures/`](results/figures/) |
+| **README** | `README.md` (this file) | [`README.zh-CN.md`](README.zh-CN.md) |
+
+Both online reports include a **`简体中文` / `English` language-switch button** in the top navigation bar. Each HTML file is **completely self-contained** (all 12 figures and the explorer response grid embedded inline, zero external CDN requests) — you can download it and open it offline by double-clicking in any modern browser.
+
+Each report provides:
+- **Interactive Household Policy Explorer**: switch household archetype and medical insurance tier, drag sliders for cash buffer months, mortgage prepayment propensity and voluntary home-sale stress trigger; exact trilinear interpolation over a pre-simulated 4D response grid updates 5-year distress probability, monthly welfare equivalent, foreclosure probability and hardship CVaR95 in real time (client-side JavaScript, verified with Node DOM tests).
+- **10 experimental tabs** covering calibration, baseline archetypes, CE & MPC optimization, two-stage MILP and value of information, DRO, causal inference, policy portfolio targeting, global sensitivity and model ensembles, self-verification chronicle, and mathematical equations & ethical boundaries — with sortable/searchable tables and one-click CSV export, plus a light/dark theme toggle.
+
+Regenerate both languages locally:
+```bash
+python -m resilience_twin figures --lang both   # writes results/figures/ (zh) and results/figures/en/ (en)
+python -m resilience_twin report  --lang both   # writes docs/index.html (en) and docs/zh/index.html (zh)
+```
 
 ---
 
-## 核心真实实验结果摘要
+## Why This Matters in Everyday Life
 
-以下所有数字均直接来自仓库中持久化的实验结果文件（`results/tables/stage_*.json`），代码默认离线复现，没有任何手工挑选或事后润色。
+Most personal-finance or actuarial models treat "having a job", "getting sick", "receiving an insurance payout" and "paying a mortgage" as independent modules: sick workers lose wages proportionally, insurers pay immediately after diagnosis, and unemployment insurance never alters the timing of a home sale. In reality, household financial ruin is rarely a single-point failure — it is a **cascading interaction of risks**:
 
-### 1. 私人策略优化：静态 CE 全局优化与滚动 MPC 各有胜负，但都能大幅跑赢单一经验法则
+- **A severe illness** triggers not only large out-of-pocket bills, but also a family member cutting work hours or paying for formal care (income falls *and* care costs rise) → the commercial insurer **approves** the claim, yet claim-system congestion delays **cash settlement** by months → the family bridges the gap with consumer credit or credit cards → the floating-rate mortgage reprices upward → once the cash buffer is exhausted, should the family keep prepaying principal to feel "debt-free", conserve cash, pause prepayments, or **voluntarily sell the home before forced foreclosure**? Different choices lead to radically different outcomes.
+- **For policymakers**, does making unemployment benefits more generous always smooth consumption? If short-term cash relief causes households to **delay resolving unsustainable mortgage leverage**, some may later fall into discounted forced foreclosure instead. Is universal "one-size-fits-all" spending better than targeting by income, liquidity and vulnerability? And when administrative data suffer from confounding (households in greatest need are already most likely to experience distress), naive statistical comparisons can conclude **"aid causes poverty"**.
 
-在从未参与训练的 3 个独立随机种子情景库上（每画像 **1,152 条样本外路径**），对 14 维私人策略进行 5 年期评估（目标含真实最差 5% CVaR95 尾部惩罚）：
+This project stress-tests both the household and policy questions inside one unified, ledger-audited dual-layer digital twin.
 
-| 画像 | 策略 | 月均福利当量（元/月） | 5 年灾难困境率 | 相对规划启发式的配对差异 [95% Bootstrap CI] |
+---
+
+## Headline Results from Real Runs
+
+Every number below comes directly from persisted JSON artifacts in `results/tables/stage_*.json` produced by the full nonlinear twin (not hand-tuned or cherry-picked).
+
+### 1. Private Policy Optimization: Cross-Entropy (CE) and Rolling MPC Serve Different Strengths
+
+Evaluated over 5 years on **3 independent, unseen scenario banks per archetype (1,152 out-of-sample paths per archetype)** with true worst-5% CVaR95 tail-risk penalties in the objective:
+
+| Archetype | Strategy | Monthly welfare (CNY/mo eq.) | 5-yr catastrophic distress | Paired difference vs planner heuristic [95% bootstrap CI] |
 |---|---|---|---|---|
-| **高杠杆新市民**（画像 3） | **CE 全局优化（同合同起点）** | 14,091 | **0.87%** | 福利 Δ = −45 [−176, +81]（无显著差异），**困境 Δ = −4.08pp [−5.21, −2.87]** |
-| | **滚动随机 MPC** | 14,323 | **3.39%** | **福利 Δ = +187 [+131, +242]**，**困境 Δ = −1.56pp [−2.35, −0.69]** |
-| | 规划启发式 | 14,136 | 4.95% | 基准 |
-| | 朴素高提前还贷规则 | 14,316 | **17.36%** | 困境率约为 CE 策略的 **20 倍** |
-| **灵活就业单亲带娃**（画像 2） | **CE 全局优化（同合同起点）** | **7,781** | **18.49%** | **福利 Δ = +472 [+400, +551]，困境 Δ = −5.56pp [−7.03, −4.17]（严格帕累托改进）** |
-| | 滚动随机 MPC | 7,434 | 21.96% | **福利 Δ = +125 [+95, +157]，困境 Δ = −2.08pp [−3.04, −1.22]** |
-| | 规划启发式 | 7,309 | 24.05% | 基准 |
-| | 朴素规则 | 7,461 | 19.79% | CE 在福利上高于朴素约 +320 元/月，困境点估计也更低 |
-| **城市青年首套房**（画像 0） | **CE 全局优化** | **26,306** | **0.00%** | **福利 Δ = +457 [+409, +507]**，困境同为 0 |
+| **High-leverage new-migrant homeowner** (Arch. 3) | **CE global optimization (same contract start)** | 14,091 | **0.87%** | Welfare Δ = −45 [−176, +81] (statistically indistinguishable), **distress Δ = −4.08pp [−5.21, −2.87]** |
+| | **Rolling stochastic MPC** | **14,323** | **3.39%** | **Welfare Δ = +187 [+131, +242]**, **distress Δ = −1.56pp [−2.35, −0.69]** |
+| | Planner heuristic | 14,136 | 4.95% | Reference |
+| | Naive aggressive-prepayment rule | 14,316 | **17.36%** | Distress rate ≈ **20×** that of CE |
+| **Gig / informal single parent** (Arch. 2) | **CE global optimization (same contract start)** | **7,781** | **18.49%** | **Welfare Δ = +472 [+400, +551], distress Δ = −5.56pp [−7.03, −4.17] (strict Pareto improvement)** |
+| | **Rolling stochastic MPC** | 7,434 | 21.96% | **Welfare Δ = +125 [+95, +157], distress Δ = −2.08pp [−3.04, −1.22]** |
+| | Planner heuristic | 7,309 | 24.05% | Reference |
+| | Naive rule | 7,461 | 19.79% | CE beats naive on both welfare (+320/mo) and distress point estimate |
+| **Urban young first-home family** (Arch. 0) | **CE global optimization** | **26,306** | **0.00%** | **Welfare Δ = +457 [+409, +507]**, distress 0 in both |
 
-![样本外福利—灾难风险前沿](results/figures/fig05_oos_strategy_frontier.png)
+![Out-of-sample welfare–catastrophe frontier](results/figures/en/fig05_oos_strategy_frontier.png)
 
-### 2. 为什么“一刀切”理财常识会害人：七类家庭基线对照
+### 2. Why One-Size-Fits-All Financial Advice Hurts: Seven-Archetype Baseline
 
-在 10 年期（1,400 条/画像 CRN 配对路径）下对比“规划启发式”（预留现金缓冲、保障优先、限制信贷透支、降低提前还贷）与“朴素规则”（积极提前还贷、低缓冲、少买保险）：
+Over 10 years (1,400 CRN-paired paths per archetype), comparing the **planner heuristic** (cash buffer, insurance first, limited credit draw, low prepayment) with the **naive rule** (aggressive prepayment, small buffer, minimal coverage):
 
-- **高杠杆新市民家庭**受益巨大：10 年灾难困境率从 **28.1% 降到 9.2%**（降幅 +18.93pp，95%CI [+16.86, +21.39]），非自愿法拍率从 **25.6% 降到 5.9%**。
-- **同一套规划法则用在灵活就业单亲户身上却帮了倒忙**：规划启发式困境率 **30.7%**，反而高于朴素规则的 **27.4%**（差异 −3.36pp，95%CI [−4.61, −1.96] 显著为负）——原因是该规则在购买组合保险保费的同时把可用信用额度自我限制在低位，刚性保费支出在冲击期挤压了基本生活流动性。而交叉熵优化器为这个画像找到的另一套参数组合（较低提前还贷、更灵活的缓冲与信贷匹配）则同时击败了两者。
-- **临近退休家庭被过度保险**：两类规则下灾难困境率本已接近 0%，规划启发式却把保费推高到家庭税后收入的 **16.8%**（朴素仅 3.4%），边际保障收益饱和但保费拖累显著。
+- **High-leverage new-migrant homeowners benefit substantially**: 10-year distress falls from **28.1% to 9.2%** (paired reduction +18.93pp, 95% CI [+16.86, +21.39]), and involuntary foreclosure drops from **25.6% to 5.9%**.
+- **The very same planner rule backfires for gig single parents**: distress rises from **27.4% (naive) to 30.7% (planner)** (difference −3.36pp, 95% CI [−4.61, −1.96], significantly negative). Rigid premium commitments combined with self-imposed low credit limits squeeze subsistence liquidity during shocks. The CE optimizer instead finds a different parameter mix (lower prepayment, better-matched liquidity and credit use) that beats both rules.
+- **Near-retirement households get over-insured**: both rules already have near-zero catastrophic distress, yet the planner rule pushes premium payments to **16.8%** of after-tax household income (vs 3.4% naive), paying for saturated marginal risk protection.
 
-![七类家庭基线画像](results/figures/fig02_baseline_archetypes.png)
+![Seven-archetype baseline](results/figures/en/fig02_baseline_archetypes.png)
 
-### 3. 24 维直接 Sobol 全局敏感性：决定灾难风险的往往不是保险档位本身
+### 3. Surrogate-Free 24D Sobol Sensitivity: Tail Risk Is Not Driven by Insurance Tiers Alone
 
-不使用任何代理模型，直接对完整非线性数字孪生做 24 维方差分解（14 个决策参数 + 10 个外部结构风险参数，Saltelli 2010 S1 + Jansen ST，8 进程 fork 并行）：
+Direct ANOVA variance decomposition on the full nonlinear twin — **no surrogate model** (14 private decision parameters + 10 external structural risk parameters, Saltelli-2010 local-perturbation S1 + Jansen ST, 8-process fork evaluation):
 
-| 结局指标 | ΣS1（一阶方差份额） | ΣST | 半样本（N/2）ST 秩相关 | 第一大驱动参数（S1 / ST） |
+| Outcome | ΣS1 (first-order share) | ΣST | Half-sample (N/2) ST rank corr. | #1 variance driver (S1 / ST) |
 |---|---|---|---|---|
-| **灾难困境率** | 0.800 | 1.265 | 0.965 | **主动售房压力阈值**（S1=0.704，ST=0.882） |
-| **困境损失 CVaR95** | 0.874 | 1.489 | 0.958 | **主动售房压力阈值**（S1=0.711，ST=0.925） |
-| **月均福利当量** | 0.972 | 1.140 | 0.988 | **住房价格年化超额收益偏移**（S1=0.818，ST=0.866） |
+| **Catastrophic distress rate** | 0.800 | 1.265 | 0.965 | **Voluntary home-sale stress trigger** (S1=0.704, ST=0.882) |
+| **Hardship loss CVaR95** | 0.874 | 1.489 | 0.958 | **Voluntary home-sale stress trigger** (S1=0.711, ST=0.925) |
+| **Monthly welfare equivalent** | 0.972 | 1.140 | 0.988 | **Housing annual excess return shift** (S1=0.818, ST=0.866) |
 
-**深刻启示**：灾难困境率约 **20% 的方差来自参数交互项**（`1 − ΣS1 ≈ 0.20`，且头部参数的 `ST − S1` 远超其他参数），单变量“控制其他变量只看一个”的分析会严重误判——**住房退出时点阈值与现金/信贷约束之间的非线性联动，比单纯多买一点重疾险对尾部命运的影响更大**；而 5 年期平均福利更受住房价格周期影响。Morris 筛选与 Sobol ST 的 Spearman 秩相关达 0.79–0.97，交叉验证一致。
+**Takeaway**: roughly **20% of the variance in catastrophic distress comes from parameter interactions** (`1 − ΣS1 ≈ 0.20`, with `ST − S1` far above first-order shares for leading parameters). One-factor-at-a-time analysis can seriously mislead: **the nonlinear coupling between the housing-exit timing threshold and cash/credit constraints matters far more for tail survival than buying slightly more critical-illness cover**, whereas average 5-year welfare is dominated by the housing-price cycle. Morris screening agrees strongly with Sobol ST (Spearman rank correlation 0.79–0.97 depending on outcome).
 
-### 4. 两阶段随机 MILP：信息到底值多少钱？
+### 4. Exact Two-Stage Stochastic MILP: How Much Is Information Worth?
 
-精确两阶段 MILP（HiGHS 全局求解，`mip_gap ≈ 0`）在期望目标上严格验证 `WS ≤ RP ≤ EEV` 与 `VSS + EVPI = EEV − WS`（恒等式残差 **`0.0`**）：
+Exact MILP via HiGHS (`mip_gap ≈ 0`) on the additive expected-cost objective satisfies `WS ≤ RP ≤ EEV` and `VSS + EVPI = EEV − WS` with identity residual **`0.0`**:
 
-- **画像 3（高杠杆新市民，S=32）**：`VSS = 650.7` 元、`EVPI = 6,456.1` 元。分量部分信息价值显示：提前知道**医疗严重程度**（4,589 元）和**收入冲击分布**（3,616 元）的价值远高于提前知道**利率路径**（1,430 元）——对脆弱家庭而言，研究 LPR 走势不如对冲大病与失业尾部风险。
-- **画像 2（灵活就业单亲，S=28）**：出现教科书式的 **`VSS = 0` 而 `EVPI = 610.9 > 0`** 边界案例（均值确定模型给出的第一阶段方案恰好已是随机规划最优解，但提前预知未来情景仍有价值）。
+- **Archetype 3 (high leverage, S=32 scenarios)**: `VSS = 650.7` CNY, `EVPI = 6,456.1` CNY. Component partial EVPI shows that advance knowledge of **medical severity** (4,589 CNY) and the **income-shock distribution** (3,616 CNY) is worth far more than knowing the **interest-rate path** (1,430 CNY) — for fragile households, hedging health and job-loss tails beats trying to predict LPR movements.
+- **Archetype 2 (gig single parent, S=28)**: a textbook boundary case with **`VSS = 0` and `EVPI = 610.9 > 0`** (the mean-model first-stage decision is already optimal for the stochastic problem, yet advance knowledge of the realized scenario still has positive value).
+- CVaR and chance-constrained MILP variants are solved separately and mapped back into the nonlinear twin for out-of-sample testing, because CVaR is nonlinear in scenario probabilities and does not preserve additive `WS ≤ RP ≤ EEV` identities when naively combined with per-scenario WS solves.
 
-### 5. 分布鲁棒优化（DRO）vs CVaR：风险厌恶 ≠ 模糊厌恶
+### 5. Distributionally Robust Optimization vs CVaR: Ambiguity Aversion ≠ Risk Aversion
 
-当外部世界发生结构性分布偏移（长期失业与信贷紧缩、疾病与费用重尾冲击、理赔队列拥塞、复合冲击 4 个独立压力世界）时：
+Stress-tested across 4 independent structural stress worlds (job + medical tail double shock, illness & claim backlog crisis, prolonged job loss & credit crunch, extreme medical thick tail):
 
-| 选择准则 | 选中候选 | 名义期望损失（元/月） | 平均压力后悔值 | 最坏压力后悔值 |
+| Selection criterion | Chosen candidate | Nominal mean loss (CNY/mo) | Mean stress regret | Worst-case stress regret |
 |---|---|---|---|---|
-| 名义均值 / 名义 CVaR95 / 外生几何 Wasserstein | #7 | **94.8**（名义最优） | 819.1 | **2,573.3** |
-| **KL-DRO（歧义半径 ρ=0.5）** | #6 | 348.6（名义较高） | **423.8（−48%）** | **639.1（−75%）** |
+| Nominal mean / Nominal CVaR95 / feature-geometry Wasserstein DRO | #7 | **94.8** (best nominal) | 819.1 | **2,573.3** |
+| **KL-DRO (ambiguity radius ρ=0.5)** | #6 | 348.6 (higher nominal) | **423.8 (−48%)** | **639.1 (−75%)** |
 
-KL-DRO 在最坏压力世界中的后悔值不到名义最优的一半；KL 半径从 `0 → 0.15 → 0.40 → 0.80` 扫描时，最优策略发生清晰相变（`#7 → #7 → #6 → #20`）。
+KL-DRO cuts worst-world regret by nearly three-quarters relative to the nominal optimum; sweeping the KL radius `0 → 0.15 → 0.40 → 0.80` produces a sharp phase transition in the optimal policy (`#7 → #7 → #6 → #20`).
 
-### 6. 公共政策因果推断与预算靶向：朴素统计为何给出反向结论？
+### 6. Causal Inference & Budget-Constrained Policy Targeting: Why Naive Statistics Get the Sign Wrong
 
-把 6 种公共政策工具放进数字孪生，为 8,000 户家庭生成全部反事实潜在结果（获得真实因果效应），再让估计器只看存在严重选择偏差（脆弱家庭更易被救助）的观察性分配，重复 24 次独立随机分配检验：
+Six public policy instruments are simulated inside the twin to generate **all counterfactual potential outcomes for 8,000 households** (exact ground-truth causal effects). Estimators only see heavily confounded observational assignments (fragile households are far more likely to receive aid), repeated over 24 independent assignment draws:
 
-- **朴素未调整对比**在医疗自付减免（工具 2）上的偏差高达 **−4.04pp**（真实效应是降低困境 +0.29pp，朴素却误判为增加困境！），置信区间覆盖率仅 **0.04**；在综合支持包（工具 5）上偏差 **−6.29pp**，覆盖率 **0.00**。
-- **交叉拟合 AIPW** 将各工具偏差压缩至 `±0.25pp` 以内，95% 置信区间覆盖率全部达到 **0.92–1.00**。
+- **Naive unadjusted comparisons** exhibit a bias of **−4.04pp** on medical OOP relief (Option 2; true effect reduces distress by ~0.29pp, yet naive comparison claims it *increases* distress), with **0.04** 95% CI coverage. On the comprehensive package (Option 5), naive bias reaches **−6.29pp** with **0.00** coverage.
+- **Cross-fitted generalized AIPW** compresses biases to within `±0.25pp` and achieves **0.92–1.00** empirical 95% CI coverage across all instruments.
 
-在**多选一政策组合 MILP**（12 个靶向层 × 6 个工具，含申请领取摩擦 `U`、非伤害保护、Empirical-Bayes 收缩、字典序脆弱组公平约束，以及所有可部署方法统一的**上置信成本 UCB 预算约束**）下，对 40% 完全独立留出家庭用真实潜在结果评估：
+Under a **multiple-choice policy portfolio MILP** (12 targeting layers × 6 instruments, take-up friction matrix `U`, non-harm protections, Empirical-Bayes group shrinkage, lexicographic vulnerable-coverage fairness and a uniform **upper-confidence-bound cost budget** for all deployable methods), evaluated on **40% held-out households using ground-truth potential outcomes**:
 
-- 在 40% 参考预算点，**EB-AIPW 因果靶向 MILP** 产生户均社会价值 PV **3,501 元**（月均福利 +58.2 元、脆弱组覆盖率 **100%**、实际预算执行率 **91.4%**），而**朴素观察 MILP** 因误判工具收益而“不敢花钱”，预算执行率仅 **36.7%**、脆弱组覆盖率仅 **48.8%**，社会价值 PV 仅 **2,854 元**；在该紧预算与 UCB 成本纪律下，最优统一非靶向（全民一刀切）政策因平均收益为负选择了基线 0（社会价值 0），而靶向组合通过选择性投放创造了正净收益。
-- 在整条正预算曲线上，EB-AIPW 相对朴素平均社会价值高出约 **+595 PV/户**；全部可部署估计方法的留出预算上限达标率均为 **100%**（修复了早期未做 UCB 时成本侧优化者诅咒导致的 107% 超支）。
-- **诚实的局限同样写入报告**：未收缩 AIPW 在单一 40% 点上的社会价值点估计与 EB 非常接近（3,504 vs 3,501，但支出略高、脆弱覆盖略低、困境改善略弱）；公平覆盖率约束在本模型参数下**实际公平价格（Price of Fairness）为 0**（因为无公平约束最优解本身就已覆盖 100% 脆弱人群），不能外推为现实中公平与效率永不冲突。
+- At the 40% reference budget, **EB-AIPW causal targeting MILP** achieves a social value PV of **3,501 CNY per household** (+58.2 CNY/mo welfare gain, **100%** vulnerable-group offer coverage, **91.4%** realized budget utilization). The **naive observational MILP** — misled into thinking many instruments do harm — spends only **36.7%** of its budget, covers just **48.8%** of vulnerable households, and delivers only **2,854 CNY/household** social value PV. Under tight budget and UCB cost discipline, the best affordable universal non-targeted policy defaults to status quo (0 PV gain), whereas selective targeting creates positive net value.
+- Across the positive budget curve, EB-AIPW beats naive by an average of **+595 PV CNY per household**; all deployable methods achieve **100% holdout budget compliance** (fixing the 107% overspend seen before UCB cost bounds).
+- **Limitations reported alongside positive findings**: unshrunk AIPW is very close to EB at the single 40% point (3,504 vs 3,501 PV, but spending slightly more with slightly lower vulnerable coverage); the realized **Price of Fairness is 0** in this parameterization (the unconstrained optimum already covers 100% of vulnerable groups), which cannot be extrapolated to claim fairness and efficiency never conflict in reality.
 
 ---
 
-## 系统架构与耦合机制
+## System Architecture & Coupling Mechanisms
 
 ```mermaid
 flowchart TB
-    subgraph D["真实公开数据源（快照+SHA256 落盘）"]
-        WB["World Bank API<br/>CPI/增长/失业/预期寿命/45q15/OOP占比/PM2.5"]
-        FRED["FRED 月度序列<br/>CPI同比/短期利率/USDCNY汇率"]
+    subgraph D["Real Public Data Sources (offline snapshots + SHA-256 manifests)"]
+        WB["World Bank API<br/>CPI / growth / unemployment / life expectancy / 45q15 / OOP share / PM2.5"]
+        FRED["FRED monthly series<br/>CPI YoY / short-term interest rate / USD-CNY exchange rate"]
     end
 
-    subgraph C["参数校准层 calibration.py"]
-        HMM["月度 4 状态 Gaussian HMM<br/>Baum-Welch + Dirichlet正则 + 匈牙利标签规范"]
-        BR["岭约束桥接回归<br/>状态份额 -> 年度增长/失业"]
-        EVT["Lognormal-GPD 拼接极值尾部<br/>ξ≈0.34 + Bootstrap CI"]
-        MT["Gompertz-Makeham 生命表<br/>LE0 误差 < 0.001 岁"]
-        PCAL["公共医保共付二分校准<br/>精确匹配 OOP = 32.17%"]
+    subgraph C["Calibration Layer (calibration.py)"]
+        HMM["Monthly 4-state Gaussian HMM<br/>Baum-Welch + Dirichlet prior + Hungarian label canonicalization"]
+        BR["Ridge-regularized bridge regression<br/>regime shares -> annual growth & unemployment"]
+        EVT["Spliced Lognormal-GPD extreme tail<br/>xi ~ 0.34 + bootstrap CI"]
+        MT["Gompertz-Makeham life tables<br/>life expectancy error < 0.001 yr"]
+        PCAL["Public health coinsurance bisection<br/>matches OOP share = 32.17%"]
     end
 
     D --> C
@@ -148,103 +164,106 @@ flowchart TB
     WB --> BR
     WB --> PCAL
 
-    subgraph S["CRN 情景库 scenarios.py"]
-        MC["Markov 宏观状态路径"]
-        COP["高斯 Copula + Student-t 肥尾冲击<br/>失业/健康/资产相关联动"]
-        LQ["Lindley 理赔工作量积压队列<br/>常态遍历稳定 + 洪峰脉冲超载"]
+    subgraph S["Common-Random-Number Scenario Bank (scenarios.py)"]
+        MC["Markov macro regime paths"]
+        COP["Gaussian copula + Student-t fat-tail shocks<br/>correlated job / health / asset factors"]
+        LQ["Lindley claim workload backlog queue<br/>ergodic baseline + burst overload episodes"]
     end
 
     C --> S
 
-    subgraph T["家庭全生命周期耦合引擎 twin.py（按月向量化）"]
-        DEM["人口/健康转移<br/>慢病-失能-死亡 + 脆弱度"]
-        LAB["就业/失业持续期/技能工资<br/>社保缴费/累计个税/养老金"]
-        INS["商保核保/等待期/免赔额封顶<br/>失效重购与理赔核定-到账分离"]
-        FIN["现金预算瀑布 alloc_priority<br/>欠费分期/消费信贷/浮动房贷重定价"]
-        HOUSE["主动售房实物期权 vs 非自愿法拍<br/>房租/驱逐/搬家成本"]
-        AUD["双轨恒等式审计<br/>现金轨 + 应计净资产轨 vs 资产负债表"]
+    subgraph T["Household Life-Cycle Engine (twin.py, vectorized monthly)"]
+        DEM["Demographics & health transitions<br/>chronic / disability / mortality + frailty"]
+        LAB["Employment spells, wages, skills<br/>social contributions / cumulative tax / pensions"]
+        INS["Commercial underwriting, waiting periods, deductibles/caps<br/>lapses, claim approval vs delayed cash settlement"]
+        FIN["Priority cash waterfall alloc_priority<br/>arrears workout / consumer credit / floating mortgage repricing"]
+        HOUSE["Voluntary home sale real option vs forced foreclosure<br/>rent / eviction / moving costs"]
+        AUD["Dual-ledger audit<br/>cash identity + accrual net worth vs balance sheet"]
         DEM --> LAB --> INS --> FIN --> HOUSE --> AUD
     end
 
     S --> T
     C --> T
 
-    subgraph M["决策、因果与不确定性工具箱（全部直接调用同一 twin.py）"]
-        CE["交叉熵 CE 14维全局策略优化"]
-        MPC["分层 k-means 滚动随机 MPC"]
-        MILP["精确两阶段随机 MILP<br/>CVaR / 机会约束 / VSS / EVPI / Partial EVPI"]
-        DRO["Wasserstein 对偶 LP 与 KL 指数倾斜 DRO"]
-        CAU["交叉拟合 AIPW / DR-learner CATE<br/>EB 收缩 + UCB预算-公平政策组合 MILP"]
-        SOB["Morris + 24维直接 Sobol S1/ST<br/>结构模型集合后悔相图"]
+    subgraph M["Decision, Causal & Uncertainty Toolkit (all call the SAME twin.py)"]
+        CE["Cross-entropy CE over 14D policies"]
+        MPC["Stratified k-means rolling stochastic MPC"]
+        MILP["Exact two-stage stochastic MILP<br/>CVaR / chance constraints / VSS / EVPI / partial EVPI"]
+        DRO["Wasserstein dual transport LP & KL exponential-tilting DRO"]
+        CAU["Cross-fitted AIPW / DR-learner CATE<br/>EB shrinkage + UCB-budget & fairness menu MILP"]
+        SOB["Morris + 24D surrogate-free Sobol S1/ST<br/>model-ensemble regret phase diagram"]
     end
 
     T --> M
-    M --> OUT["results/tables/*.json + 12张PNG + 自包含交互报告 docs/index.html"]
-    AUD --> VER["独立审计 audit.py + 59项pytest定理测试"]
+    M --> OUT["results/tables/*.json + 12 zh & 12 en PNGs + bilingual HTML reports"]
+    AUD --> VER["Independent audit (audit.py) + pytest theorem & invariance suite"]
     T --> VER
 ```
 
 ---
 
-## 仓库结构与模块索引
+## Repository Layout & Module Index
 
 ```text
 household-resilience-twin/
-├── README.md                         # 本文件（中文主体 + English summary）
+├── README.md                         # English README (this file)
+├── README.zh-CN.md                   # Chinese README (简体中文)
 ├── LICENSE                           # MIT License
 ├── Makefile                          # make test / audit / smoke / reproduce / figures / report
-├── pyproject.toml                    # 打包与 pytest 配置（含 src 路径、告警过滤）
-├── requirements.txt                  # 依赖列表
-├── .github/workflows/ci.yml          # GitHub Actions：双 Python 版本 pytest+audit & 清洁室 quick 全流程
+├── pyproject.toml                    # Packaging and pytest configuration
+├── requirements.txt                  # Dependency list
+├── .github/workflows/ci.yml          # CI: py3.11 & py3.12 pytest+audit, clean-room quick pipeline + bilingual checks
 ├── src/resilience_twin/
-│   ├── config.py                     # 全部制度、保险、税社保、家庭画像参数（显式可调）
-│   ├── data.py                       # World Bank / FRED 下载、并发抓取、离线快照与溯源
-│   ├── calibration.py                # Gaussian HMM (Baum-Welch)、桥接、GPD 极值、生命表、OOP 二分校准
-│   ├── distributions.py              # Lognormal-GPD 拼接分布（ppf/cdf/expected shortfall）
-│   ├── queueing.py                   # Lindley 积压、虚拟等待时间、M/M/1 P-K、Erlang-C
-│   ├── scenarios.py                  # CRN 情景库（Markov、Copula、Student-t、理赔队列、压力扭曲）
-│   ├── policies.py                   # 14维策略编码/解码、启发式规则、6种公共政策环境
-│   ├── twin.py                       # 核心月度耦合仿真、双轨审计、CRN 联合评估与多进程 fork 接口
-│   ├── metrics.py                    # 精确 CVaR（RU 公式）、Wilson 区间、Gini、配对 Bootstrap
-│   ├── optimize.py                   # 交叉熵全局策略优化（CE）
-│   ├── mpc.py                        # k-means 分层滚动随机模型预测控制（MPC）
-│   ├── stochastic_programming.py     # 两阶段随机 MILP（期望/CVaR/机会约束、VSS/EVPI、部分 EVPI、OOS 映射）
-│   ├── dro.py                        # Wasserstein DRO（对偶+可选原始强对偶核验）与 KL DRO（指数倾斜二分）
-│   ├── causal.py                     # 潜在结果反事实模拟、交叉拟合 AIPW、IPW、重叠 ESS、DR-learner
-│   ├── policy_design.py              # 12层靶向、EB 收缩、UCB 预算、字典序公平 MILP 与留出真实评估
-│   ├── sensitivity.py                # Morris、Saltelli-2010/Jansen Sobol、模型集合与风险调整后悔
-│   ├── pipeline.py                   # 模块化可断点续跑流水线（各阶段独立落盘）
-│   ├── audit.py                      # 独立交叉验证审计（外部重算资产负债表等 7 大类）
-│   ├── figures.py                    # 12 张出版级图表生成器（严格读取持久化 JSON）
-│   ├── report.py                     # 自包含离线交互式 HTML 报告生成器
-│   ├── cli.py / __main__.py           # 命令行入口（python -m resilience_twin ...）
-├── tests/                            # 5 个测试文件，59 项单元/定理/不变量测试
+│   ├── config.py                     # All institutional, insurance, tax/social and archetype parameters
+│   ├── data.py                       # World Bank / FRED concurrent download, offline snapshots & provenance
+│   ├── calibration.py                # Gaussian HMM (Baum-Welch), bridge, GPD EVT, life tables, OOP calibration
+│   ├── distributions.py              # Spliced Lognormal-GPD distribution (pdf/cdf/ppf/expected shortfall)
+│   ├── queueing.py                   # Lindley backlog, virtual waiting time, M/M/1 P-K, Erlang-C
+│   ├── scenarios.py                  # CRN scenario bank (Markov, copula, Student-t, claim queue, stress warps)
+│   ├── policies.py                   # 14D policy encoding/decoding, heuristic rules, 6 public policy environments
+│   ├── twin.py                       # Core monthly coupled simulation, dual ledger, CRN & fork-parallel interfaces
+│   ├── metrics.py                    # Exact CVaR (RU formula), Wilson intervals, Gini, paired bootstrap
+│   ├── optimize.py                   # Cross-entropy global policy optimization (CE)
+│   ├── mpc.py                        # k-means stratified rolling stochastic MPC
+│   ├── stochastic_programming.py     # Two-stage stochastic MILP (EV/CVaR/chance, VSS/EVPI, partial EVPI, OOS mapping)
+│   ├── dro.py                        # Wasserstein DRO (dual + primal strong-duality check) & KL DRO
+│   ├── causal.py                     # Potential-outcome simulation, cross-fitted AIPW, IPW, ESS, DR-learner
+│   ├── policy_design.py              # 12-layer targeting, EB shrinkage, UCB budgets, lexicographic fairness MILP
+│   ├── sensitivity.py                # Morris, Saltelli-2010/Jansen Sobol, model ensemble & risk-adjusted regret
+│   ├── pipeline.py                   # Modular resumable pipeline (independent stage caching)
+│   ├── audit.py                      # Independent cross-verification audit (7 categories)
+│   ├── i18n.py                       # Shared Chinese–English label dictionaries
+│   ├── figures.py                    # 12-figure generator (supports lang='zh' and lang='en')
+│   ├── report.py / report_en.py      # Self-contained bilingual interactive HTML report builder
+│   ├── cli.py / __main__.py           # CLI entry points (python -m resilience_twin ...)
+├── tests/                            # Unit, theorem, invariance, cross-language and artifact tests
 ├── scripts/
-│   ├── run_all.py                    # 便捷脚本入口
-│   └── verify_all.py                 # 一键编译检查 + pytest + 独立审计
+│   ├── run_all.py                    # Convenience pipeline script
+│   └── verify_all.py                 # One-shot compile check + pytest + independent audit
 ├── data/
-│   ├── raw/                          # 原始 World Bank / FRED JSON 快照与 provenance manifest（入库）
-│   └── processed/                    # 整理后的 CSV 指标表（含中国宏观序列）
+│   ├── raw/                          # Raw World Bank / FRED JSON snapshots & provenance manifests (committed)
+│   └── processed/                    # Processed CSV indicator tables
 ├── docs/
-│   ├── index.html                    # 自包含交互式报告（GitHub Pages /docs 源）
-│   ├── MATHEMATICAL_MODEL.md         # 完整数学建模技术说明书（与代码逐行对应）
-│   ├── VALIDATION_AND_VERIFICATION.md# 独立审计实测数据与 14 个真实纠错案例全过程
-│   └── ETHICS_AND_LIMITATIONS.md     # 伦理声明、参数边界与模型局限
+│   ├── index.html                    # English self-contained interactive report (GitHub Pages root)
+│   ├── zh/index.html                 # Chinese self-contained interactive report (GitHub Pages /zh/)
+│   ├── MATHEMATICAL_MODEL.md         # Full 11-chapter mathematical model specification (Chinese)
+│   ├── VALIDATION_AND_VERIFICATION.md# Audit metrics and 14 real defect case studies (Chinese)
+│   └── ETHICS_AND_LIMITATIONS.md     # Ethical statement, parameter boundaries & limitations (Chinese)
 └── results/
-    ├── macro_calibration.json        # 宏观 HMM/EVT/桥接校准结果
-    ├── mortality_calibration.json    # 生命表拟合参数与诊断
-    ├── public_health_calibration.json# 公共医保自付比例校准结果
-    ├── tables/                       # 全部阶段 JSON 结果、基线 CSV、独立审计 JSON（入库）
-    └── figures/                      # 12 张高清实验图（入库）
+    ├── macro_calibration.json        # Macro HMM / EVT / bridge calibration output
+    ├── mortality_calibration.json    # Life-table fit parameters and diagnostics
+    ├── public_health_calibration.json# Public health OOP share calibration
+    ├── tables/                       # All stage JSONs, baseline CSVs, audit JSON (committed)
+    └── figures/                      # 12 Chinese figures + figures/en/ with 12 English figures (committed)
 ```
 
 ---
 
-## 快速开始与完整复现
+## Quick Start & Full Reproduction
 
-### 1. 环境安装（Python ≥ 3.11，已在 3.13 上开发测试）
+### 1. Environment (Python ≥ 3.11, developed and tested on 3.13 and CI-tested on 3.11/3.12)
 
-推荐使用项目内隔离虚拟环境，不污染系统 Python：
+Use an isolated virtual environment inside the project directory:
 
 ```bash
 git clone https://github.com/Jason-Muxin-Han/household-resilience-twin.git
@@ -253,117 +272,88 @@ cd household-resilience-twin
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 标准 PyPI 安装；国内用户可加镜像参数加速：-i https://pypi.tuna.tsinghua.edu.cn/simple
 pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-依赖均为成熟开源科学计算包：`numpy`、`scipy`（含 HiGHS MILP 求解器）、`pandas`、`matplotlib`、`scikit-learn`，开发依赖 `pytest`。
+Dependencies are standard scientific Python libraries: `numpy`, `scipy` (bundles the HiGHS MILP solver), `pandas`, `matplotlib`, `scikit-learn`, plus `pytest` for development.
 
-### 2. 一键测试与核对（秒级完成）
+### 2. One-Command Testing & Independent Audit (runs in seconds)
 
 ```bash
-# 运行 59 项单元、统计定理与物理不变量测试（约 6 秒）
-pytest -q
-
-# 运行独立交叉审计（外部资产负债表重算、CRN/制度不变性、强对偶、Ishigami 求积基准）
-python -m resilience_twin audit
-
-# 或一键运行编译检查 + pytest + 独立审计
-python scripts/verify_all.py
+pytest -q                                    # Unit, statistical theorem & physical invariance tests (~8 s)
+python -m resilience_twin audit              # Independent audit (external balance-sheet recomputation, strong duality, quadrature benchmarks)
+python scripts/verify_all.py                 # Compile check + pytest + independent audit in one shot
 ```
 
-### 3. 使用命令行分阶段运行或全流程复现
+### 3. CLI Stages & Full Reproduction
 
-所有命令默认**离线运行**（使用仓库自带的 `data/raw/` 真实数据快照），无需翻墙或访问外部 API：
+All commands default to **offline execution** using the bundled `data/raw/` real-data snapshots — no API keys or external network calls required.
 
-| 命令 | 功能 | 典型耗时（参考） |
+| Command | Function | Typical runtime (reference) |
 |---|---|---|
-| `python -m resilience_twin calibrate` | 重新校准月度 HMM 状态、桥接、GPD 尾部与医保自付比例（加 `--download` 刷新 API 最新数据） | <10 秒（离线） |
-| `python -m resilience_twin baseline` | 7 类家庭 10 年基线对比、预防消融臂、净资产扇形图数据 | ~30 秒 |
-| `python -m resilience_twin optimize-ce --arch 3 2 0` | 对画像 3/2/0 做 14 维交叉熵策略优化 | ~26–60 秒 |
-| `python -m resilience_twin optimize-oos --arch 3` | 单画像独立 OOS 对比：MPC vs CE（两种起点协议）vs 启发式，含配对 Bootstrap CI | ~15–20 秒/画像 |
-| `python -m resilience_twin stochastic --arch 3` | 两阶段随机 MILP（VSS/EVPI、CVaR、机会约束、部分 EVPI 及非线性 OOS 检验） | ~15–25 秒 |
-| `python -m resilience_twin dro` | Wasserstein / KL DRO 压力世界后悔分析 | ~15–35 秒 |
-| `python -m resilience_twin causal --r-assignments 24` | 因果估计基准（24 次随机分配）+ DR-learner 靶向曲线（复用潜在结果缓存） | ~1 秒（有缓存）/ ~50 秒（无缓存） |
-| `python -m resilience_twin policy-design` | EB 收缩 + UCB 预算 + 公平 MILP 政策组合设计及留出真实评估 | ~2 秒 |
-| `python -m resilience_twin sensitivity --step all` | 24 维 Morris + Sobol + 模型集合（默认 8 进程 fork 并行） | 视核数 ~60–200 秒 |
-| `python -m resilience_twin explorer-grid` | 预计算交互式策略实验室所需的 4 维响应网格 | ~20 秒 |
-| `python -m resilience_twin figures` | 从持久化 JSON 重新渲染全部 12 张图 | ~5 秒 |
-| `python -m resilience_twin report` | 生成自包含交互报告 `docs/index.html` | <1 秒 |
+| `python -m resilience_twin calibrate` | Re-calibrate monthly HMM, bridge, GPD tail and OOP coinsurance (add `--download` to refresh from live APIs) | <10 s (offline) |
+| `python -m resilience_twin baseline` | 10-year baseline across 7 archetypes, prevention ablation and fan-chart data | ~30 s |
+| `python -m resilience_twin optimize-ce --arch 3 2 0` | 14D cross-entropy optimization for archetypes 3/2/0 | ~26–60 s |
+| `python -m resilience_twin optimize-oos --arch 3` | Single-archetype OOS benchmark (MPC vs CE under two starting protocols vs heuristics) with paired bootstrap CIs | ~15–20 s / archetype |
+| `python -m resilience_twin stochastic --arch 3` | Two-stage stochastic MILP (VSS/EVPI, CVaR, chance, partial EVPI, nonlinear OOS test) | ~15–25 s |
+| `python -m resilience_twin dro` | Wasserstein / KL DRO stress-world regret analysis | ~15–35 s |
+| `python -m resilience_twin causal --r-assignments 24` | Causal benchmark (24 random assignment draws) + DR-learner targeting curves | ~1 s (cached) / ~50 s (uncached) |
+| `python -m resilience_twin policy-design` | EB shrinkage + UCB budget + fairness policy menu MILP and holdout evaluation | ~2 s |
+| `python -m resilience_twin sensitivity --step all` | 24D Morris + Sobol + model ensemble (8-process fork parallelism by default) | ~60–200 s depending on cores |
+| `python -m resilience_twin explorer-grid` | Pre-compute the 4D response grid for the interactive explorer | ~20 s |
+| `python -m resilience_twin figures [--lang both\|zh\|en]` | Render 12 figures from persisted JSON (`both` = zh + en sets; default `both`) | ~5–10 s |
+| `python -m resilience_twin report [--lang both\|en\|zh]` | Build interactive reports `docs/index.html` (English) and `docs/zh/index.html` (Chinese) | <1 s |
 
-**Sobol 断点续跑分片模式**（适合受限环境）：
+**Resumable chunked Sobol mode** (useful in sandboxed or time-limited environments):
 ```bash
 python -m resilience_twin sensitivity --step morris
-python -m resilience_twin sensitivity --step main --part 0   # 依次运行 --part 0,1,2,3
-python -m resilience_twin sensitivity --step half --part 0   # 依次运行 --part 0,1
+python -m resilience_twin sensitivity --step main --part 0   # run parts 0, 1, 2, 3
+python -m resilience_twin sensitivity --step half --part 0   # run parts 0, 1
 python -m resilience_twin sensitivity --step assemble
 ```
 
-**完整一键复现与 Make 命令**：
+**Full pipeline and Makefile targets**:
 ```bash
-make smoke       # 精简规模清洁跑通全流程（约 3–4 分钟，适合 CI/新机器快速验收）
-make reproduce   # 全尺寸正式实验复现（全部默认规模）
-make report      # 重新生成 HTML 报告
-
-# 或直接使用脚本
+make smoke       # Clean quick-mode run end-to-end (~3–5 min), produces both reports & both figure sets
+make reproduce   # Full-scale formal experiments
+make report      # Rebuild both interactive HTML reports
 python scripts/run_all.py --mode full
 ```
 
-> 提示：并行全局敏感性与部分仿真在多核机器上表现更佳；代码在 CLI 中默认将 BLAS/OpenMP 设为单线程（`OMP_NUM_THREADS=1`），避免大量小矩阵运算时的线程同步抖动，同时用进程级 fork 并行跑参数批次以获得近线性加速。若 CPU 核数较少，可在 `sensitivity.py` 调用时调整 `n_jobs`。
+> **Parallelism note**: The CLI sets BLAS/OpenMP to single-threaded (`OMP_NUM_THREADS=1`) to avoid thread-scheduling jitter on many small matrix operations, and uses process-level `fork` parallelism across parameter batches for near-linear scaling on multi-core machines. Adjust `n_jobs` in `sensitivity.py` for low-core machines.
 
 ---
 
-## 数据真实性与可复现承诺
+## Data Provenance & Reproducibility Guarantees
 
-- **真实数据内置**：`data/raw/worldbank_snapshot.json`（包含 World Bank 多国多指标 1990–2025 原始 JSON 响应，共 98 个国家×指标组合，下载过程零失败）与 `data/raw/fred_monthly_snapshot.json`（FRED 中国月度 CPI、短期利率、汇率）均已随仓库分发，并附抓取时间戳与接口 URL 溯源清单（`provenance_manifest.json`、`fred_provenance_manifest.json`）及 SHA-256 哈希。独立审计会重新计算文件哈希与校准记录核对。
-- **因果与政策跨阶段数据一致性**：`stage_causal.json` 与 `stage_policy_design.json` 均带有同一潜在结果数据集的 `potential_outcomes_dataset_sha256` 指纹，测试强制断言两者相等。
-- **结果零手抄**：图表（`figures.py`）和交互报告（`report.py`）只从持久化 JSON 读取数字，不硬编码实验输出值。
-- **负面结果不删改**：报告中完整保留了“规划启发式伤害单亲户”“DR-learner 跑输基线启发式”“朴素规则在某些画像平均福利不低但尾部极惨”“公平价格在本参数下为 0”等不符合直觉或不符合预期叙事的实验结果。
-
----
-
-## 自我检查核对与纠错实录
-
-本项目的质量不依赖“相信作者代码写得对”，而是建立在**主动攻击自己代码**的验证机制上。开发过程中由自检测试与独立审计共捕获并修复了 **14 个真实缺陷**，其中最典型的几个：
-
-1. **CVaR 尾部方向写反（严重数学 bug）**：误取了最大的前 α 比例（前 95%）数据均值而非最差 `(1−α)` 尾部，导致单调性公理被破坏并削弱了优化器尾部惩罚。由独立 CVaR 单调性审计捕获，修复后 CE 对画像 3 的困境压制从 3.12% 进一步降到 0.87%。
-2. **MPC 被错误除以 120 月分母**：MPC 运行 60 个月却用了默认 120 月年金折现因子，导致福利看起来被拦腰砍半。对比 PV 分子与月均值分母比值当场定位。
-3. **初始抽样批大小依赖污染 CRN**：共用单一随机流按 `(n,)`、`(n,9)` 顺序抽样使第 i 户初值取决于批次大小，让不同候选策略面对不同初始家庭。通过分块不变性测试与 `sys.settrace` 逐行值追踪定位，改为子种子流 + 初始池复制，相关不变量差异全部降到严格 `0.0`。
-4. **Sobol 三层采样与估计陷阱**：两条独立 Sobol 序列逐行配对相关达 −0.75；GF(2) 方向数高维低样本列相关在任意加扰下固定；互补差方 S1 的 24 维公共波动项——全部通过理论推导与 500 次受控 Monte Carlo 定位，最终用局部扰动 Saltelli-2010 + Jansen ST + 种子正交筛选达到解析基准误差 < 0.01。
-5. **无债百万资产家庭的“鬼法拍”**：浮点尾差 `1e-13` 元与分母 `max(应付,1)` 钳制制造 100% 逾期伪影——逐户追踪结清前资产负债表揪出。
-
-完整清单与逐项修复前/后数据对比请阅读 **[`docs/VALIDATION_AND_VERIFICATION.md`](docs/VALIDATION_AND_VERIFICATION.md)**。
+- **Bundled real snapshots**: `data/raw/worldbank_snapshot.json` (98 country-indicator combinations, 1990–2025, zero failed series in the original pull) and `data/raw/fred_monthly_snapshot.json` (China monthly CPI, short-term interest rate and FX) ship with the repository together with fetch timestamps, API URLs and SHA-256 manifests (`provenance_manifest.json`, `fred_provenance_manifest.json`). The independent audit re-hashes these files and verifies them against recorded provenance.
+- **Cross-stage causal data identity**: both `stage_causal.json` and `stage_policy_design.json` carry the same `potential_outcomes_dataset_sha256` fingerprint, enforced by a pytest assertion.
+- **Zero hand-copied outputs**: figures (`figures.py`) and HTML reports (`report.py` / `report_en.py`) read numbers exclusively from persisted JSON results.
+- **Unfiltered negative results**: outcomes that contradict neat narratives — planner rules hurting single parents, DR-learner losing to a simple risk heuristic on some curves, naive rules showing decent average welfare alongside terrible tail distress, and Price of Fairness equal to zero in this calibration — are explicitly reported and visualized.
 
 ---
 
-## 文档导航、伦理边界与免责声明
+## Self-Verification & Bug-Hunt Chronicle
 
-- 📐 **[数学建模技术说明书](docs/MATHEMATICAL_MODEL.md)**：11 章完整推导与公式，覆盖 HMM/EVT/生命表校准、Lindley 队列、家庭月度状态转移与预算瀑布、双轨账本恒等式、福利与 CVaR、CE/MPC、两阶段随机 MILP 与 VSS/EVPI 定理、Wasserstein/KL 强对偶与指数倾斜恒等式、AIPW/EB 收缩/字典序公平 MILP、Saltelli/Jansen Sobol 公式及并行 CRN 工程。
-- ✅ **[验证与纠错报告](docs/VALIDATION_AND_VERIFICATION.md)**：三层验证体系、全部实测残差与不变量指标、14 个真实缺陷复盘。
-- ⚖️ **[伦理声明、局限与负责任使用](docs/ETHICS_AND_LIMITATIONS.md)**：**必读**。明确区分了“真实公开数据校准的参数”与“按公开量级设定但未做微观调查识别的行为参数”；说明公共政策模拟的内部有效性不等于现实外部因果有效性；披露目标函数偏好权重、离散结局方差分解与 DRO 歧义集几何的局限性。
-- **免责声明**：本仓库仅用于数学建模方法研究与教育目的，不构成针对任何个人或机构的金融、保险、税务、医疗或公共政策专业建议。
+Quality here rests on **actively attacking the code with independent tests**, not trusting internal accumulators. Self-verification caught and fixed **14 real defects** during development (all documented with before/after metrics in `docs/VALIDATION_AND_VERIFICATION.md` and locked in by regression tests). The most consequential examples:
+
+1. **Inverted CVaR tail fraction (critical mathematical bug)**: `cvar_upper` averaged the top `α·n` observations (top 95%) instead of the worst `(1−α)` tail, breaking monotonicity (`CVaR(0.99) < CVaR(0.95)`) and weakening tail penalties in CE and MPC. Caught by an independent CVaR axiom audit; after fixing to the exact Rockafellar–Uryasev tail order-statistic formula and invalidating affected caches, CE distress for Archetype 3 dropped further from 3.12% to **0.87%**.
+2. **MPC welfare halved by wrong annuity denominator**: MPC simulated 60 months but called `_summarize` with default `months_run=120`, dividing a 60-month PV by a 120-month annuity factor. Found by comparing `welfare_pv` and `welfare_monthly_eq`; fixed by deriving elapsed months from `discount_time_years` and passing `T_total` explicitly.
+3. **Initial-state sampling broke CRN prefix consistency**: drawing `(n,)` and `(n,9)` sequentially from a single RNG stream made household `i`'s initial health and assets depend on batch size `n`, giving different policy candidates different starting families (an artificial `ΣS1≈1.66` variance artifact). Fixed with per-field `SeedSequence` substreams plus shared initial-pool row replication — prefix, chunk-size and permutation differences are now **strictly 0**.
+4. **Three distinct Sobol sampling/estimation traps**: pairing two independent Sobol nets row-by-row (correlation −0.75), algebraic GF(2) direction-number correlations in high dimensions, and a 24-term shared noise offset in complementary squared-difference S1. All were isolated with theory and 500-replication controlled Monte Carlo experiments, leading to screened single-sequence 2k-dimensional Sobol designs with Saltelli-2010 local-perturbation S1 and Jansen ST (Ishigami quadrature error < 0.01).
+5. **Phantom foreclosures on debt-free millionaires**: `1e-13` CNY floating-point principal dust combined with `max(due, 1.0)` denominator clamping created fake 100% delinquency flags. Located by tracing pre-foreclosure balance sheets month by month.
+6. **Optimizer's curse on policy fiscal cost**: without cost uncertainty bounds, MILP targeted options with downward-biased cost noise and overspent to 107.4% on holdout. Uniform cost UCB (`mean + 1.28·SE`) brought holdout budget compliance to **100%**.
 
 ---
 
-## English Summary
+## Documentation, Scope & Ethics
 
-**Household Resilience Twin** is a coupled, auditable, monthly microsimulation and stochastic decision platform for studying household financial fragility over the life cycle and public safety-net policy design.
+> **Language note on deep-dive Markdown docs**: The English online report (Tab 10: *Equations, Scope & Ethics*, plus all 10 experiment tabs) provides a complete English exposition of the equations, methods, results and limitations. The three long-form Markdown technical documents below are currently written in Chinese.
 
-- **Unified nonlinear dynamics**: Seven diverse household archetypes (mortgage-burdened young families, sandwich-generation caregivers, gig single parents without formal social insurance, near-retirees with care burdens, high-income dual earners, formal-worker renters, etc.) evolve under a calibrated 4-state monthly macro HMM, correlated employment/health shocks with Student-t fat tails, a spliced Lognormal–GPD medical severity law, Gompertz–Makeham mortality matched to World Bank life tables to <0.001 years error, Lindley claim-settlement backlog queues (ergodic baseline with epidemic-like overload bursts), commercial insurance underwriting/waiting-periods/deductibles/caps/lapses with delayed cash settlement, floating-rate mortgage repricing and prepayment, credit constraints and priority-based budget allocation. Every simulated month satisfies dual-track cash and accrual net-worth identities to machine precision (max external balance-sheet vs accrual difference ≈ `1.7e-8` CNY over 43,200 household-months).
-- **Decision & inference toolkit** (all calling the *same* nonlinear twin):
-  - Cross-entropy global optimization over a 14D policy vector and stratified rolling-horizon stochastic MPC with k-means vulnerability clustering and terminal bequest valuation;
-  - Exact two-stage stochastic MILP via HiGHS (expected cost, Rockafellar–Uryasev CVaR, chance constraints, rigorous `WS ≤ RP ≤ EEV` bounds, VSS/EVPI with identity residual `0.0`, and component partial EVPI);
-  - Distributionally robust optimization over Wasserstein transport (dual LP verified against primal LP to `<1e-5`) and KL-divergence (exact exponential tilting via bisection);
-  - Causal policy benchmarking on digital-twin potential outcomes with confounded assignment: cross-fitted generalized AIPW (bias ±0.25pp, 95% CI coverage 0.92–1.00 vs naive biases up to −6.3pp and coverage 0.00), overlap ESS diagnostics, DR-learner CATE policy-value curves, Empirical-Bayes group shrinkage, and a lexicographic fairness + UCB chance-budget multiple-choice MILP evaluated strictly on a 40% holdout using ground-truth potential outcomes;
-  - Surrogate-free 24D Morris + Sobol global sensitivity (Saltelli-2010 local-perturbation S1 and Jansen ST on screened single-sequence 2k-dimensional Sobol designs, multi-process fork evaluation with verified prefix/chunk/permutation CRN invariance), plus a structural medical-tail model ensemble regret analysis.
-- **Verification & honesty**: 59 pytest tests covering mathematical theorems and physical invariants, an independent audit module recomputing balance sheets externally from stock fields, a clean-room end-to-end smoke CI job on GitHub Actions, and an openly documented chronicle of 14 real bugs caught and fixed by self-verification.
-
-```bash
-pip install -e ".[dev]"
-pytest -q
-python -m resilience_twin audit
-python -m resilience_twin all --mode quick   # offline clean-room reproduction in minutes
-```
-
-**License**: MIT. For research and methodological demonstration only — not financial, insurance, or policy advice.
+- 📐 **[Mathematical Model Specification (Chinese)](docs/MATHEMATICAL_MODEL.md)**: 11 chapters of derivations corresponding line-by-line to code — HMM/EVT/life-table calibration, Lindley queues, monthly household transitions and budget waterfall, dual-ledger identities, welfare & CVaR, CE/MPC, two-stage stochastic MILP and VSS/EVPI theorems, Wasserstein/KL strong duality and exponential tilting, AIPW/EB/lexicographic-fairness MILP, and Saltelli/Jansen Sobol formulas with parallel CRN engineering.
+- ✅ **[Verification & Bug-Hunt Report (Chinese)](docs/VALIDATION_AND_VERIFICATION.md)**: three-layer verification framework, measured residuals and invariance metrics, and all 14 real defect case studies.
+- ⚖️ **[Ethics, Scope & Responsible Use (Chinese)](docs/ETHICS_AND_LIMITATIONS.md)**: **Important to read.** Distinguishes parameters calibrated from real public data (macro HMM, OOP share, life expectancy, PM2.5) from behavioral parameters set at plausible orders of magnitude but **not econometrically identified from micro household surveys** (e.g., CFPS/CHFS). Explains why internal causal validity in simulated potential outcomes does not equal external empirical causal validity for real-world policy, and discusses normative shadow prices, discrete-outcome variance decomposition and ambiguity-set geometry.
+- **Key scope boundary**: Results are best interpreted as **mechanism directions, relative rankings and sensitivity structures**, not as official actuarial predictions of absolute default probabilities for Chinese households.
+- **Disclaimer**: For mathematical modeling methodology research and educational purposes only. Nothing in this repository constitutes financial, insurance, tax, medical or public-policy advice.
+- **License**: MIT License.

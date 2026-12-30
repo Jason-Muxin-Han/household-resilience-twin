@@ -1,5 +1,7 @@
 # 伦理声明、模型局限与负责任使用指南（Ethics, Limitations & Responsible Use）
 
+> **English readers**: Section 10 (*Equations, Scope & Ethics*) of the [English interactive report](https://jason-muxin-han.github.io/household-resilience-twin/) summarizes calibration tiers, normative weights, interpolation limits and ethical boundaries in English, as does the final section of [README.md](../README.md). The full statement below is in Chinese.
+
 本文件是使用本仓库模型、代码和结果前必须阅读的必要说明。**本项目不是持牌金融、保险、医疗或税务建议工具，不能直接用于替代个人财务规划、精算定价或现实公共政策的最终决策依据。**
 
 ---

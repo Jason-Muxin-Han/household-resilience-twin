@@ -11,8 +11,17 @@ from .config import ARCHETYPES, PROJECT_ROOT, RESULTS_DIR
 from .pipeline import FIGURES_DIR, RESULTS_DIR as RES, TABLES_DIR, load_json, sha256_file
 
 
+_R_LANG = "zh"
+
+
+def _t(zh: str, en: str) -> str:
+    return en if _R_LANG == "en" else zh
+
+
 def _b64_img(name: str) -> str:
-    p = FIGURES_DIR / name
+    p = (FIGURES_DIR / "en" / name) if _R_LANG == "en" else (FIGURES_DIR / name)
+    if not p.exists():
+        p = FIGURES_DIR / name
     if not p.exists():
         return ""
     return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
@@ -32,7 +41,7 @@ def _table(headers: list[str], rows: list[list[Any]], title: str = "") -> str:
         tds = "".join(f"<td>{html.escape(str(c))}</td>" for c in r)
         trs.append(f"<tr>{tds}</tr>")
     t_id = f"t_{abs(hash((title, len(rows), tuple(headers)))) % 10**9}"
-    title_html = f'<div class="tbl-head"><h4>{html.escape(title)}</h4><div class="tbl-tools"><input class="tbl-search" placeholder="筛选表格…" oninput="filterTable(\'{t_id}\', this.value)"><button onclick="downloadCSV(\'{t_id}\', \'{html.escape(title)}\')">导出 CSV</button></div></div>' if title else ""
+    title_html = f'<div class="tbl-head"><h4>{html.escape(title)}</h4><div class="tbl-tools"><input class="tbl-search" placeholder="{_t("筛选表格…", "Filter table…")}" oninput="filterTable(\'{t_id}\', this.value)"><button onclick="downloadCSV(\'{t_id}\', \'{html.escape(title)}\')">{_t("导出 CSV", "Export CSV")}</button></div></div>' if title else ""
     return f'{title_html}<div class="tbl-wrap"><table id="{t_id}" class="dtable"><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
 
 
@@ -320,6 +329,7 @@ a { color: var(--brand2); text-decoration: none; }
 .topbar .brand { font-weight: 700; font-size: 15px; color: var(--ink); }
 .topbar nav a { margin-left: 14px; font-size: 13px; color: var(--muted); }
 .topbar button { background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 12px; }
+.topbar a.lang-switch { margin-left: 10px; padding: 4px 10px; border: 1px solid var(--brand2); border-radius: 6px; color: var(--brand2); font-weight: 600; font-size: 12.5px; }
 .hero { max-width: 1240px; margin: 0 auto; padding: 36px 24px 18px; }
 .hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.5px; color: var(--ink); }
 .hero .subtitle { font-size: 16px; color: var(--muted); max-width: 980px; margin: 0 0 20px; }
@@ -489,7 +499,7 @@ function getLabInputs(){
 
 function updateLab(){
   const inp = getLabInputs();
-  document.getElementById('val-cb').innerText = inp.cb.toFixed(1) + ' 个月';
+  document.getElementById('val-cb').innerText = inp.cb.toFixed(1) + UI.monthsUnit;
   document.getElementById('val-pp').innerText = (inp.pp * 100).toFixed(0) + '%';
   document.getElementById('val-dt').innerText = inp.dt.toFixed(2);
   const g = EXPLORER_GRID.archetypes[inp.arch];
@@ -503,26 +513,26 @@ function updateLab(){
   const wRef = interp3(g.welfare, shape, ref.cb, ref.pp, ref.dt);
 
   document.getElementById('m-d').innerText = (d * 100).toFixed(2) + '%';
-  document.getElementById('m-w').innerText = Math.round(w).toLocaleString() + ' 元';
+  document.getElementById('m-w').innerText = Math.round(w).toLocaleString() + ' ' + UI.cnyUnit;
   document.getElementById('m-fc').innerText = (fc * 100).toFixed(2) + '%';
-  document.getElementById('m-hc').innerText = Math.round(hc).toLocaleString() + ' 元/月';
+  document.getElementById('m-hc').innerText = Math.round(hc).toLocaleString() + UI.cnyPerMonthUnit;
 
   const dd = (d - dRef) * 100;
   const dw = w - wRef;
   const ddEl = document.getElementById('d-d');
-  ddEl.innerText = '较规划参考 Δ困境: ' + (dd >= 0 ? '+' : '') + dd.toFixed(2) + ' 个百分点';
+  ddEl.innerText = UI.deltaDLbl + (dd >= 0 ? '+' : '') + dd.toFixed(2) + ' ' + UI.ppUnit;
   ddEl.className = 'd ' + (dd <= 0 ? 'pos' : 'neg');
   const dwEl = document.getElementById('d-w');
-  dwEl.innerText = '较规划参考 Δ福利: ' + (dw >= 0 ? '+' : '') + Math.round(dw).toLocaleString() + ' 元/月';
+  dwEl.innerText = UI.deltaWLbl + (dw >= 0 ? '+' : '') + Math.round(dw).toLocaleString() + ' ' + UI.cnyPerMonthUnit;
   dwEl.className = 'd ' + (dw >= 0 ? 'pos' : 'neg');
 
   const bars = [
-    {lbl: '灾难困境概率', v: d, ref: dRef, max: Math.max(0.5, d, dRef) * 1.15, col: '#C53030', fmt: v => (v*100).toFixed(2) + '%'},
-    {lbl: '月均福利当量', v: w, ref: wRef, max: Math.max(w, wRef) * 1.1, col: '#2B6CB0', fmt: v => Math.round(v).toLocaleString()},
-    {lbl: '非自愿法拍率', v: fc, ref: ref.fc_nearest, max: Math.max(0.02, fc, ref.fc_nearest) * 1.15, col: '#805AD5', fmt: v => (v*100).toFixed(2) + '%'}
+    {lbl: UI.barD, v: d, ref: dRef, max: Math.max(0.5, d, dRef) * 1.15, col: '#C53030', fmt: v => (v*100).toFixed(2) + '%'},
+    {lbl: UI.barW, v: w, ref: wRef, max: Math.max(w, wRef) * 1.1, col: '#2B6CB0', fmt: v => Math.round(v).toLocaleString()},
+    {lbl: UI.barFc, v: fc, ref: ref.fc_nearest, max: Math.max(0.02, fc, ref.fc_nearest) * 1.15, col: '#805AD5', fmt: v => (v*100).toFixed(2) + '%'}
   ];
   document.getElementById('lab-bars').innerHTML = bars.map(b =>
-    '<div class="cbar-row"><div class="lbl"><span>' + b.lbl + '</span><span><strong>' + b.fmt(b.v) + '</strong>（规划参考 ' + b.fmt(b.ref) + '）</span></div>' +
+    '<div class="cbar-row"><div class="lbl"><span>' + b.lbl + '</span><span><strong>' + b.fmt(b.v) + '</strong> ' + UI.refOpen + b.fmt(b.ref) + UI.refClose + '</span></div>' +
     '<div class="cbar-track"><div class="cbar-fill" style="width:' + Math.min(100, 100 * b.v / b.max) + '%;background:' + b.col + '"></div></div></div>'
   ).join('');
 }
@@ -534,8 +544,37 @@ document.addEventListener('DOMContentLoaded', function(){
 """
 
 
-def build_html_report() -> Path:
-    tabs = _build_tabs_data()
+UI_LABELS_ZH = {
+    "monthsUnit": " 个月", "cnyUnit": "元", "cnyPerMonthUnit": " 元/月",
+    "deltaDLbl": "较规划参考 Δ困境: ", "deltaWLbl": "较规划参考 Δ福利: ", "ppUnit": "个百分点",
+    "barD": "灾难困境概率", "barW": "月均福利当量", "barFc": "非自愿法拍率",
+    "refOpen": "（规划参考 ", "refClose": "）",
+}
+
+UI_LABELS_EN = {
+    "monthsUnit": " mo", "cnyUnit": "CNY", "cnyPerMonthUnit": " CNY/mo",
+    "deltaDLbl": "vs planner Δdistress: ", "deltaWLbl": "vs planner Δwelfare: ", "ppUnit": "pp",
+    "barD": "Catastrophic distress probability", "barW": "Monthly welfare equivalent", "barFc": "Involuntary foreclosure rate",
+    "refOpen": "(planner ref: ", "refClose": ")",
+}
+
+
+def build_html_report(lang: str = "en") -> Path:
+    """Build self-contained interactive report in English (`lang='en'`) or Chinese (`lang='zh'`).
+
+    - English output: docs/index.html (GitHub Pages root) and results/report.html
+    - Chinese output: docs/zh/index.html (GitHub Pages /zh/) and results/report_zh.html
+    Both include a language-switch link in the top bar and require zero external CDNs.
+    """
+    global _R_LANG
+    if lang not in ("en", "zh"):
+        raise ValueError(f"Unsupported report language: {lang}")
+    _R_LANG = lang
+    if lang == "en":
+        from .report_en import build_en_tabs
+        tabs = build_en_tabs(_table, _fig_block, _fmt, load_json, TABLES_DIR)
+    else:
+        tabs = _build_tabs_data()
     grid = load_json(TABLES_DIR / "stage_explorer_grid.json")
     ce = load_json(TABLES_DIR / "stage_optimize_ce.json")["by_archetype"]
     from .policies import planner_heuristic_matrix
@@ -593,7 +632,8 @@ def build_html_report() -> Path:
 
     explorer_json = {
         "axis_names": grid["axis_names"], "axes": grid["axes"], "shape": grid["shape"],
-        "archetypes": grid["archetypes"], "planner_refs": planner_refs,
+        "archetypes": {k: {kk: vv for kk, vv in v.items() if kk != "name_cn"} for k, v in grid["archetypes"].items()},
+        "planner_refs": planner_refs,
     }
 
     audit = load_json(TABLES_DIR / "audit_verification.json")
@@ -610,7 +650,9 @@ def build_html_report() -> Path:
     )
     # Ensure selectMedPlan initial active button matches default selection (1).
 
-    nav_links = "".join(f'<a href="#sec-tabs" onclick="document.querySelector(\'.tabs button[data-tab=\\"{k}\\"]\').click()">{v["label"][:2]}</a>' for k, v in tabs.items())
+    ui_json = json.dumps(UI_LABELS_EN if lang == "en" else UI_LABELS_ZH, ensure_ascii=False)
+    js_code = f"const UI = {ui_json};\n" + js_code
+    # mp_short_labels computed after mp_names definition below
 
     tab_btns = "".join(
         f'<button class="{"active" if i == 0 else ""}" data-tab="{k}" onclick="showTab(\'{k}\', this)">{html.escape(v["label"])}</button>'
@@ -621,93 +663,142 @@ def build_html_report() -> Path:
         panes.append(f'<div id="pane-{k}" class="tab-pane {"active" if i == 0 else ""}"><h3>{html.escape(v["label"])}</h3><div class="intro">{v["intro"]}</div>{v["body"]}</div>')
 
     mp_names = {0: "档位 0（高额免赔百万医疗型）", 1: "档位 1（中端补充医疗）", 2: "档位 2（低免赔高覆盖）"}
+    mp_short_labels = ["Tier 0", "Tier 1", "Tier 2"] if lang == "en" else [mp_names[i].split("（")[0] for i in range(3)]
+    from .i18n import ARCH_FULL_EN
+    arch_options_html = "".join(
+        f'<option value="{k}" {"selected" if k == "3" else ""}>{html.escape(ARCH_FULL_EN[int(k)] if lang == "en" else v["name_cn"])}</option>'
+        for k, v in grid["archetypes"].items()
+    )
+    mp_seg_html = "".join(
+        f'<button class="{"active" if i == 1 else ""}" data-mp="{i}" onclick="selectMedPlan({i})">{mp_short_labels[i]}</button>'
+        for i in range(3)
+    )
+    ui = {
+        "lab_title": _t("🎛️ 交互式家庭策略实验室（浏览器本地实时插值，无需联网/服务器）", "🎛️ Interactive Household Policy Explorer (local browser interpolation, offline-ready)"),
+        "lab_desc": _t(
+            "选择一种家庭画像并拖动策略滑块：页面在后台已用完整数字孪生预先模拟好的 4 维响应网格节点之间做<strong>精确三维线性插值</strong>（医疗险档位在离散切片上精确切换），即时给出 5 年风险与福利指标。注意：这是基于 128 条共同随机数路径均值的<strong>响应面插值</strong>，非每次拖动重跑随机模拟；未扫动的参数固定在该画像的规划启发式基线。",
+            "Choose a household archetype and move the policy sliders: the page performs <strong>exact trilinear interpolation</strong> over a 4D response grid pre-simulated offline with the full nonlinear twin (medical insurance tier switches exactly between discrete slices) to show 5-year risk and welfare metrics instantly. Note: this is a <strong>response-surface interpolation</strong> of means over 128 common-random-number paths per grid node, not a fresh Monte Carlo run on each drag; unswept parameters stay at that archetype's planner-heuristic baseline.",
+        ),
+        "arch_label": _t("家庭画像", "Household archetype"),
+        "mp_label": _t("商业医疗险档位（离散切换精确节点）", "Commercial medical insurance tier (exact discrete slice)"),
+        "mp_desc": _t("档位 0 免赔额高、保费低；档位 2 免赔额低、报销比例与保费较高", "Tier 0: high deductible, low premium; Tier 2: low deductible, higher reimbursement and premium"),
+        "cb_label": _t("目标现金缓冲月数", "Target cash buffer"),
+        "cb_init": _t("6.0 个月", "6.0 mo"),
+        "pp_label": _t("提前还贷倾向（月度闲置资金用于提前还贷比例）", "Mortgage prepayment propensity (share of monthly surplus used for prepayment)"),
+        "dt_label": _t("主动售房降杠杆压力阈值", "Voluntary home-sale stress trigger"),
+        "m_d": _t("5 年灾难性财务困境概率", "5-year catastrophic financial distress probability"),
+        "m_w": _t("月均福利当量（折现等价）", "Monthly welfare equivalent (present-value annuity)"),
+        "m_fc": _t("非自愿住房法拍概率", "Involuntary home foreclosure probability"),
+        "m_fc_sub": _t("越低越好", "Lower is better"),
+        "m_hc": _t("尾部急性困境损失 CVaR95", "Tail acute hardship loss CVaR95"),
+        "m_hc_sub": _t("最差 5% 路径月均损失", "Mean monthly loss in worst 5% of paths"),
+        "lab_note": _t(
+            "提示：参考基准为该画像的<strong>规划启发式参数在响应面上的精确插值值</strong>（医疗险按规划档位就近整数档对齐）。想深入理解为何“提前还贷倾向高”在高杠杆家庭上往往适得其反，拖动滑块观察现金缓冲与售房阈值的联动。",
+            "Reference baseline: the <strong>exact interpolated value of this archetype's planner-heuristic parameters</strong> on the response surface (with its planner medical tier rounded to the nearest discrete tier). To see why high prepayment propensity often backfires for leveraged households, move the sliders and watch the interaction with cash buffer and sale trigger.",
+        ),
+        "all_exp_title": _t("📊 全部实验模块与核对证据", "📊 All Experimental Modules & Verification Evidence"),
+        "all_exp_desc": _t("点击下方标签切换模块；点击任意表格列头可按数值或中文排序；支持关键词筛选与 CSV 导出。", "Click tabs to switch modules; click any table header to sort numerically or alphabetically; keyword search and CSV export supported."),
+        "other_lang_href": "../index.html" if lang == "zh" else "./zh/index.html",
+        "footer_line1": _t(
+            "Household Resilience Twin · MIT License · 本报告为自包含静态页面（无外部 CDN 请求），所有数据来源于仓库 results/tables/ 中可复现实验 JSON。",
+            "Household Resilience Twin · MIT License · Self-contained static page (zero external CDN requests); every number comes from reproducible experiment JSONs in results/tables/.",
+        ),
+        "footer_line2_zh": "生成方式：在仓库根目录执行",
+        "footer_line2_en": "Rebuild this report:",
+        "footer_line2b_zh": "；完整重现实验：",
+        "footer_line2b_en": "Full experiment reproduction:",
+    }
 
     html_doc = f"""<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="{("en" if lang == "en" else "zh-CN")}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Household Resilience Twin · 家庭全生命周期抗风险数字孪生</title>
+<title>{_t("Household Resilience Twin · 家庭全生命周期抗风险数字孪生", "Household Resilience Twin · Life-Cycle Household Risk Digital Twin")}</title>
 <style>{CSS}</style>
 </head>
 <body>
 <div class="topbar">
   <span class="brand">🛡️ Household Resilience Twin</span>
   <nav>
-    <a href="#sec-lab">策略实验室</a>
-    <a href="#sec-tabs">全部实验</a>
-    <a href="https://github.com/Jason-Muxin-Han/household-resilience-twin">GitHub 源码</a>
+    <a href="#sec-explorer">{_t("策略实验室", "Policy Explorer")}</a>
+    <a href="#sec-tabs">{_t("全部实验", "All Experiments")}</a>
+    <a href="https://github.com/Jason-Muxin-Han/household-resilience-twin">{_t("GitHub 源码", "GitHub Repo")}</a>
+    <a class="lang-switch" href="__OTHER_LANG_HREF__">{_t("简体中文", "English")}</a>
   </nav>
-  <button onclick="toggleTheme()">🌗 切换深浅主题</button>
+  <button onclick="toggleTheme()">{_t("🌗 切换深浅主题", "🌗 Light / Dark theme")}</button>
 </div>
 
 <div class="hero">
-  <h1>家庭全生命周期抗风险数字孪生（Household Resilience Twin）</h1>
-  <p class="subtitle">融合宏观经济状态切换、就业与工资风险、健康重尾冲击、商业保险与理赔队列延迟、房贷与流动性约束的<strong>月度耦合随机动力系统</strong>，配合<strong>交叉熵全局优化、滚动随机 MPC、精确两阶段随机 MILP、Wasserstein/KL 分布鲁棒优化、交叉拟合因果推断与 24 维直接 Sobol 全局敏感性</strong>，同时回答“普通家庭怎样守住财务安全底线”与“有限公共财政怎样精准救助”两个层面的问题。</p>
+  <h1>{_t("家庭全生命周期抗风险数字孪生（Household Resilience Twin）", "Household Resilience Twin — Life-Cycle Financial Resilience Digital Twin")}</h1>
+  <p class="subtitle">{_t(
+        "融合宏观经济状态切换、就业与工资风险、健康重尾冲击、商业保险与理赔队列延迟、房贷与流动性约束的<strong>月度耦合随机动力系统</strong>，配合<strong>交叉熵全局优化、滚动随机 MPC、精确两阶段随机 MILP、Wasserstein/KL 分布鲁棒优化、交叉拟合因果推断与 24 维直接 Sobol 全局敏感性</strong>，同时回答“普通家庭怎样守住财务安全底线”与“有限公共财政怎样精准救助”两个层面的问题。",
+        "A <strong>monthly, coupled stochastic dynamical system</strong> integrating macro regime switching, job and wage risk, fat-tailed health shocks, commercial insurance with claim-settlement queue delays, and mortgage/liquidity constraints — paired with <strong>cross-entropy global optimization, rolling stochastic MPC, exact two-stage stochastic MILP, Wasserstein/KL distributionally robust optimization, cross-fitted causal inference and surrogate-free 24D Sobol global sensitivity</strong>. It addresses two practical questions at once: how ordinary households protect their financial floor, and how a limited public budget can target relief most effectively."
+    )}</p>
   <div class="kpi-grid">
-    <div class="kpi"><div class="v">{audit['all_checks_passed'] and '7 / 7 通过' or '未全通过'}</div><div class="k">独立交叉审计（{audit['ledger_audit']['household_months_audited']:,} 户·月账本重算，最大现金残差 {audit['ledger_audit']['max_internal_cash_residual_cny']:.1e} 元）</div></div>
-    <div class="kpi"><div class="v">7 类画像 × 14 维决策</div><div class="k">向量化家庭生命周期模拟（含 9 槽位成员结构、社保/商保/房贷/照护耦合）</div></div>
-    <div class="kpi"><div class="v">24 维直接 Sobol</div><div class="k">无代理模型方差分解（含多进程 fork 评估，Ishigami 解析基准校验）</div></div>
-    <div class="kpi"><div class="v">World Bank + FRED</div><div class="k">真实公开数据快照内置 + SHA-256 清单，断网也能完整复现校准</div></div>
+    <div class="kpi"><div class="v">{audit['all_checks_passed'] and _t('7 / 7 通过', '7 / 7 PASS') or _t('未全通过', 'FAILED')}</div><div class="k">{_t(f"独立交叉审计（{audit['ledger_audit']['household_months_audited']:,} 户·月账本重算，最大现金残差 {audit['ledger_audit']['max_internal_cash_residual_cny']:.1e} 元）", f"Independent cross-audit ({audit['ledger_audit']['household_months_audited']:,} household-months recomputed externally; max cash residual {audit['ledger_audit']['max_internal_cash_residual_cny']:.1e} CNY)")}</div></div>
+    <div class="kpi"><div class="v">{_t('7 类画像 × 14 维决策', '7 archetypes × 14D policies')}</div><div class="k">{_t('向量化家庭生命周期模拟（含 9 槽位成员结构、社保/商保/房贷/照护耦合）', 'Vectorized life-cycle simulation (9 member slots; social & commercial insurance, mortgages and care coupled)')}</div></div>
+    <div class="kpi"><div class="v">{_t('24 维直接 Sobol', '24D surrogate-free Sobol')}</div><div class="k">{_t('无代理模型方差分解（含多进程 fork 评估，Ishigami 解析基准校验）', 'Direct variance decomposition on the full twin (multiprocess fork evaluation, Ishigami benchmark verified)')}</div></div>
+    <div class="kpi"><div class="v">World Bank + FRED</div><div class="k">{_t('真实公开数据快照内置 + SHA-256 清单，断网也能完整复现校准', 'Bundled real-data snapshots with SHA-256 manifests; full offline calibration reproducibility')}</div></div>
   </div>
 </div>
 
 <div class="container">
   <section class="panel" id="sec-explorer">
-    <h2>🎛️ 交互式家庭策略实验室（浏览器本地实时插值，无需联网/服务器）</h2>
-    <p style="color:var(--muted); font-size:13.5px; margin-top:0">选择一种家庭画像并拖动策略滑块：页面在后台已用完整数字孪生预先模拟好的 4 维响应网格节点之间做<strong>精确三维线性插值</strong>（医疗险档位在离散切片上精确切换），即时给出 5 年风险与福利指标。注意：这是基于 128 条共同随机数路径均值的<strong>响应面插值</strong>，非每次拖动重跑随机模拟；未扫动的参数固定在该画像的规划启发式基线。</p>
+    <h2>{ui["lab_title"]}</h2>
+    <p style="color:var(--muted); font-size:13.5px; margin-top:0">{ui["lab_desc"]}</p>
     <div class="lab-grid">
       <div>
         <div class="ctrl">
-          <label>家庭画像</label>
+          <label>{ui["arch_label"]}</label>
           <select id="lab-arch" onchange="updateLab()">
-            {''.join(f'<option value="{k}" {"selected" if k=="3" else ""}>{html.escape(v["name_cn"])}</option>' for k, v in grid["archetypes"].items())}
+            {arch_options_html}
           </select>
         </div>
         <div class="ctrl">
-          <label>商业医疗险档位（离散切换精确节点）</label>
+          <label>{ui["mp_label"]}</label>
           <div class="seg">
-            {''.join(f'<button class="{"active" if i==1 else ""}" data-mp="{i}" onclick="selectMedPlan({i})">{mp_names[i].split("（")[0]}</button>' for i in range(3))}
+            {mp_seg_html}
           </div>
-          <div id="mp-desc" style="font-size:11.5px; color:var(--muted); margin-top:5px">档位 0 免赔额高、保费低；档位 2 免赔额低、报销比例与保费较高</div>
+          <div id="mp-desc" style="font-size:11.5px; color:var(--muted); margin-top:5px">{ui["mp_desc"]}</div>
         </div>
         <div class="ctrl">
-          <label><span>目标现金缓冲月数</span><span id="val-cb">6.0 个月</span></label>
+          <label><span>{ui["cb_label"]}</span><span id="val-cb">{ui["cb_init"]}</span></label>
           <input type="range" id="sl-cb" min="1" max="12" step="0.1" value="6">
         </div>
         <div class="ctrl">
-          <label><span>提前还贷倾向（月度闲置资金用于提前还贷比例）</span><span id="val-pp">20%</span></label>
+          <label><span>{ui["pp_label"]}</span><span id="val-pp">20%</span></label>
           <input type="range" id="sl-pp" min="0" max="1" step="0.01" value="0.2">
         </div>
         <div class="ctrl">
-          <label><span>主动售房降杠杆压力阈值</span><span id="val-dt">0.45</span></label>
+          <label><span>{ui["dt_label"]}</span><span id="val-dt">0.45</span></label>
           <input type="range" id="sl-dt" min="0.25" max="0.85" step="0.01" value="0.45">
         </div>
       </div>
       <div>
         <div class="metric-cards">
-          <div class="mcard"><div class="t">5 年灾难性财务困境概率</div><div class="n" id="m-d">—</div><div class="d" id="d-d">—</div></div>
-          <div class="mcard"><div class="t">月均福利当量（折现等价）</div><div class="n" id="m-w">—</div><div class="d" id="d-w">—</div></div>
-          <div class="mcard"><div class="t">非自愿住房法拍概率</div><div class="n" id="m-fc">—</div><div class="d">越低越好</div></div>
-          <div class="mcard"><div class="t">尾部急性困境损失 CVaR95</div><div class="n" id="m-hc">—</div><div class="d">最差 5% 路径月均损失</div></div>
+          <div class="mcard"><div class="t">{ui["m_d"]}</div><div class="n" id="m-d">—</div><div class="d" id="d-d">—</div></div>
+          <div class="mcard"><div class="t">{ui["m_w"]}</div><div class="n" id="m-w">—</div><div class="d" id="d-w">—</div></div>
+          <div class="mcard"><div class="t">{ui["m_fc"]}</div><div class="n" id="m-fc">—</div><div class="d">{ui["m_fc_sub"]}</div></div>
+          <div class="mcard"><div class="t">{ui["m_hc"]}</div><div class="n" id="m-hc">—</div><div class="d">{ui["m_hc_sub"]}</div></div>
         </div>
         <div id="lab-bars" style="margin-top:18px"></div>
-        <div class="note-box" style="font-size:12.5px">提示：参考基准为该画像的<strong>规划启发式参数在响应面上的精确插值值</strong>（医疗险按规划档位就近整数档对齐）。想深入理解为何“提前还贷倾向高”在高杠杆家庭上往往适得其反，拖动滑块观察现金缓冲与售房阈值的联动。</div>
+        <div class="note-box" style="font-size:12.5px">{ui["lab_note"]}</div>
       </div>
     </div>
   </section>
 
   <section class="panel" id="sec-tabs">
-    <h2>📊 全部实验模块与核对证据</h2>
-    <p style="color:var(--muted); font-size:13px; margin-top:-6px">点击下方标签切换模块；点击任意表格列头可按数值或中文排序；支持关键词筛选与 CSV 导出。</p>
+    <h2>{ui["all_exp_title"]}</h2>
+    <p style="color:var(--muted); font-size:13px; margin-top:-6px">{ui["all_exp_desc"]}</p>
     <div class="tabs">{tab_btns}</div>
     {''.join(panes)}
   </section>
 </div>
 
 <footer>
-  Household Resilience Twin · MIT License · 本报告为自包含静态页面（无外部 CDN 请求），所有数据来源于仓库 results/tables/ 中可复现实验 JSON。<br>
-  生成方式：在仓库根目录执行 <code>python -m resilience_twin report</code>；完整重现实验：<code>python -m resilience_twin all --mode full</code>。
+  {ui["footer_line1"]}<br>
+  {_t("生成方式：在仓库根目录执行", "Rebuild:")} <code>python -m resilience_twin report</code>{_t("；完整重现实验：", "; full reproduction:")} <code>python -m resilience_twin all --mode full</code>。
 </footer>
 <script>
 const EXPLORER_GRID = {json.dumps(explorer_json, ensure_ascii=False)};
@@ -716,9 +807,27 @@ const EXPLORER_GRID = {json.dumps(explorer_json, ensure_ascii=False)};
 </body>
 </html>
 """
-    out_docs = PROJECT_ROOT / "docs" / "index.html"
-    out_docs.parent.mkdir(parents=True, exist_ok=True)
-    out_docs.write_text(html_doc, encoding="utf-8")
-    out_res = RES / "report.html"
-    out_res.write_text(html_doc, encoding="utf-8")
-    return out_docs
+    docs_dir = PROJECT_ROOT / "docs"
+    if lang == "en":
+        out_docs = docs_dir / "index.html"
+        out_docs.parent.mkdir(parents=True, exist_ok=True)
+        # Primary Pages file: language switch goes to ./zh/index.html; local results copy points into ../docs/zh/index.html.
+        docs_html = html_doc.replace("__OTHER_LANG_HREF__", "./zh/index.html")
+        out_docs.write_text(docs_html, encoding="utf-8")
+        out_res = RES / "report.html"
+        out_res.write_text(html_doc.replace("__OTHER_LANG_HREF__", "../docs/zh/index.html"), encoding="utf-8")
+        return out_docs
+    else:
+        out_docs = docs_dir / "zh" / "index.html"
+        out_docs.parent.mkdir(parents=True, exist_ok=True)
+        out_docs.write_text(html_doc.replace("__OTHER_LANG_HREF__", "../index.html"), encoding="utf-8")
+        out_res = RES / "report_zh.html"
+        out_res.write_text(html_doc.replace("__OTHER_LANG_HREF__", "../docs/index.html"), encoding="utf-8")
+        return out_docs
+
+
+def build_all_reports() -> dict[str, Path]:
+    """Generate English (default Pages root) and Chinese (/zh/) interactive reports."""
+    en_path = build_html_report("en")
+    zh_path = build_html_report("zh")
+    return {"en": en_path, "zh": zh_path}
