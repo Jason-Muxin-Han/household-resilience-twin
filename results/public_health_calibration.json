@@ -1,0 +1,9 @@
+{
+  "target_oop_share": 0.3217354584,
+  "achieved_oop_share": 0.32173545839999995,
+  "public_coinsurance_mult": 0.21338703592843886,
+  "bracket_lo_oop_share": 0.2764153699137304,
+  "bracket_hi_oop_share": 0.9334490975101271,
+  "converged": true,
+  "error_pp": -5.551115123125783e-15
+}

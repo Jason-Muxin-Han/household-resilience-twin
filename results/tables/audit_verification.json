@@ -1,0 +1,85 @@
+{
+  "elapsed_seconds": 2.4755899906158447,
+  "all_checks_passed": true,
+  "data_provenance": {
+    "snapshots_present": true,
+    "sha256_match_stage_record": true,
+    "passed": true
+  },
+  "ledger_audit": {
+    "household_months_audited": 43200,
+    "paths_audited": 600,
+    "horizon_months": 72,
+    "max_external_nw_vs_accrual_abs_cny": 1.6763806343078613e-08,
+    "max_external_nw_vs_accrual_rel_err": 2.5676373594843296e-15,
+    "max_internal_cash_residual_cny": 3.4924596548080444e-10,
+    "max_internal_nw_residual_cny": 1.862645149230957e-08,
+    "max_nonnegative_stock_violation_cny": 0.0,
+    "passed": true
+  },
+  "crn_and_institutional_invariances": {
+    "prefix_consistency_max_abs_diff": 0.0,
+    "chunk_size_invariance_max_abs_diff": 0.0,
+    "repeatability_max_abs_diff": 0.0,
+    "permutation_equivariance_max_abs_diff": 0.0,
+    "nonparticipant_ui_expansion_max_welfare_pv_diff_cny": 0.0,
+    "passed": true
+  },
+  "stochastic_and_accounting_laws": {
+    "hmm_row_sum_max_err": 2.220446049250313e-16,
+    "hmm_stationary_dist_residual": 2.7755575615628914e-17,
+    "hmm_stationary_min_prob": 0.13852427418178137,
+    "em_loglik_min_step_diff_30iter": 0.0,
+    "mortality_survival_monotone": true,
+    "mortality_life_expectancy_male_years": 75.24941595874255,
+    "wb_male_life_expectancy_anchor_years": 75.249,
+    "lindley_recursion_max_abs_err": 0.0,
+    "gpd_tail_cdf_ppf_max_abs_err": 3.3306690738754696e-16,
+    "mm1_pk_vs_exact_abs_err": 0.0,
+    "erlang_c_values_within_0_1": true,
+    "cvar_monotonicity_and_coherence_passed": true,
+    "paired_bootstrap_estimate_close_to_1_5": true,
+    "passed": true
+  },
+  "dro_duality_and_limits": {
+    "wasserstein_max_dual_primal_gap_cny": 1.1368683772161603e-13,
+    "wasserstein_epsilon0_equals_empirical_mean_abs_err": 7.105427357601002e-15,
+    "wasserstein_monotone_in_radius": true,
+    "kl_radius0_value_minus_mean": 7.105427357601002e-15,
+    "kl_monotone_in_radius": true,
+    "kl_divergence_constraint_respected": true,
+    "passed": true
+  },
+  "sobol_ishigami_benchmark": {
+    "analytic_S1_from_quadrature": [
+      0.31390519114781273,
+      0.4424111447900423,
+      1.150605729867015e-29
+    ],
+    "analytic_ST_from_quadrature": [
+      0.5575888552099577,
+      0.44241114479004207,
+      0.24368366406214625
+    ],
+    "estimated_S1_N2048": [
+      0.3119156858535366,
+      0.44212055402737,
+      -0.009774746838844052
+    ],
+    "estimated_ST_N2048": [
+      0.5649267767897643,
+      0.44210584451465545,
+      0.24367406339100922
+    ],
+    "max_abs_S1_error_vs_quadrature": 0.009774746838844052,
+    "max_abs_ST_error_vs_quadrature": 0.007337921579806617,
+    "design_max_abs_AB_correlation": 0.0,
+    "passed": true
+  },
+  "persisted_stage_invariants": {
+    "two_stage_milp_WS_RP_EEV_and_identity_passed": true,
+    "sobol_S1_le_ST_consistency_passed": true,
+    "policy_design_ucb_holdout_budget_compliance_passed": true,
+    "passed": true
+  }
+}

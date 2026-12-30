@@ -1,0 +1,427 @@
+{
+  "ambiguity_radius_sensitivity": {
+    "wasserstein_radii": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      3.5
+    ],
+    "wasserstein_argmin_by_radius": {
+      "0.00": 7,
+      "0.50": 7,
+      "1.00": 7,
+      "2.00": 7,
+      "3.50": 7
+    },
+    "kl_radii": [
+      0.0,
+      0.05,
+      0.15,
+      0.4,
+      0.8
+    ],
+    "kl_argmin_by_radius": {
+      "0.00": 7,
+      "0.05": 7,
+      "0.15": 7,
+      "0.40": 6,
+      "0.80": 20
+    }
+  },
+  "archetype_id": 3,
+  "horizon_months": 60,
+  "n_candidates": 24,
+  "S_nominal": 600,
+  "S_stress_per_world": 400,
+  "cluster_support_size": 80,
+  "wasserstein_epsilon": 2.5,
+  "kl_radius": 0.5,
+  "selections": {
+    "nominal_mean": {
+      "chosen_candidate_index": 7,
+      "policy_vector": [
+        3.0,
+        2.5,
+        4.0,
+        0.1,
+        1.7049,
+        0.1711,
+        0.6516,
+        0.0654,
+        0.0693,
+        0.5725,
+        0.0219,
+        0.3319,
+        0.1128,
+        0.0888
+      ],
+      "nominal_training_mean_loss": 94.80471637148821,
+      "nominal_training_cvar95_loss": 1617.8902049700876,
+      "stress_mean_loss_by_world": [
+        2053.367917225611,
+        128.45630677804863,
+        4909.100285001884,
+        69.89937279517599
+      ],
+      "regret_vs_world_best_by_world": [
+        703.233105041598,
+        0.0,
+        2573.3448946201975,
+        0.0
+      ],
+      "mean_stress_regret": 819.1444999154489,
+      "worst_case_stress_regret": 2573.3448946201975,
+      "worst_case_stress_mean_loss": 4909.100285001884
+    },
+    "nominal_cvar95": {
+      "chosen_candidate_index": 7,
+      "policy_vector": [
+        3.0,
+        2.5,
+        4.0,
+        0.1,
+        1.7049,
+        0.1711,
+        0.6516,
+        0.0654,
+        0.0693,
+        0.5725,
+        0.0219,
+        0.3319,
+        0.1128,
+        0.0888
+      ],
+      "nominal_training_mean_loss": 94.80471637148821,
+      "nominal_training_cvar95_loss": 1617.8902049700876,
+      "stress_mean_loss_by_world": [
+        2053.367917225611,
+        128.45630677804863,
+        4909.100285001884,
+        69.89937279517599
+      ],
+      "regret_vs_world_best_by_world": [
+        703.233105041598,
+        0.0,
+        2573.3448946201975,
+        0.0
+      ],
+      "mean_stress_regret": 819.1444999154489,
+      "worst_case_stress_regret": 2573.3448946201975,
+      "worst_case_stress_mean_loss": 4909.100285001884
+    },
+    "wasserstein_dro": {
+      "chosen_candidate_index": 7,
+      "policy_vector": [
+        3.0,
+        2.5,
+        4.0,
+        0.1,
+        1.7049,
+        0.1711,
+        0.6516,
+        0.0654,
+        0.0693,
+        0.5725,
+        0.0219,
+        0.3319,
+        0.1128,
+        0.0888
+      ],
+      "nominal_training_mean_loss": 94.80471637148821,
+      "nominal_training_cvar95_loss": 1617.8902049700876,
+      "stress_mean_loss_by_world": [
+        2053.367917225611,
+        128.45630677804863,
+        4909.100285001884,
+        69.89937279517599
+      ],
+      "regret_vs_world_best_by_world": [
+        703.233105041598,
+        0.0,
+        2573.3448946201975,
+        0.0
+      ],
+      "mean_stress_regret": 819.1444999154489,
+      "worst_case_stress_regret": 2573.3448946201975,
+      "worst_case_stress_mean_loss": 4909.100285001884
+    },
+    "kl_dro": {
+      "chosen_candidate_index": 6,
+      "policy_vector": [
+        2.0,
+        1.5,
+        5.0,
+        0.4,
+        5.0,
+        0.45,
+        0.05,
+        0.03,
+        0.6,
+        0.6,
+        0.01,
+        0.42,
+        0.65,
+        0.08
+      ],
+      "nominal_training_mean_loss": 348.6274796333315,
+      "nominal_training_cvar95_loss": 2168.7718846592356,
+      "stress_mean_loss_by_world": [
+        1350.134812184013,
+        767.5697374824994,
+        2886.470382826932,
+        575.2203545282184
+      ],
+      "regret_vs_world_best_by_world": [
+        0.0,
+        639.1134307044507,
+        550.7149924452456,
+        505.32098173304246
+      ],
+      "mean_stress_regret": 423.78735122068474,
+      "worst_case_stress_regret": 639.1134307044507,
+      "worst_case_stress_mean_loss": 2886.470382826932
+    }
+  },
+  "stress_worlds": [
+    {
+      "world_name": "就业与医疗尾部双杀",
+      "best_candidate_in_world": 6,
+      "best_world_mean_loss": 1350.134812184013
+    },
+    {
+      "world_name": "重症发生与理赔积压危机",
+      "best_candidate_in_world": 7,
+      "best_world_mean_loss": 128.45630677804863
+    },
+    {
+      "world_name": "长期失业与信用收缩情景",
+      "best_candidate_in_world": 19,
+      "best_world_mean_loss": 2335.7553903816865
+    },
+    {
+      "world_name": "医疗费用极端厚尾情景",
+      "best_candidate_in_world": 7,
+      "best_world_mean_loss": 69.89937279517599
+    }
+  ],
+  "candidate_nominal_summary": [
+    {
+      "k": 0,
+      "nominal_mean_loss": 664.2089526956184,
+      "nominal_cvar95": 4680.771033985559,
+      "w_dro_objective": 7430.3770726256425,
+      "kl_dro_objective": 4796.039594507306,
+      "welfare_monthly_eq_mean": 14687.799110338421,
+      "distress_mean": 0.016666666666666666
+    },
+    {
+      "k": 1,
+      "nominal_mean_loss": 590.7453614061452,
+      "nominal_cvar95": 4065.4868175979623,
+      "w_dro_objective": 4058.7553678095082,
+      "kl_dro_objective": 3217.133038291506,
+      "welfare_monthly_eq_mean": 14540.233657021752,
+      "distress_mean": 0.021666666666666667
+    },
+    {
+      "k": 2,
+      "nominal_mean_loss": 514.2897246163436,
+      "nominal_cvar95": 5158.072664218181,
+      "w_dro_objective": 1639.4466417947594,
+      "kl_dro_objective": 3503.748853854712,
+      "welfare_monthly_eq_mean": 14275.336744189772,
+      "distress_mean": 0.04
+    },
+    {
+      "k": 3,
+      "nominal_mean_loss": 361.1620534911514,
+      "nominal_cvar95": 6636.160219274913,
+      "w_dro_objective": 1391.5099073458841,
+      "kl_dro_objective": 3958.071021070493,
+      "welfare_monthly_eq_mean": 13848.087011798656,
+      "distress_mean": 0.055
+    },
+    {
+      "k": 4,
+      "nominal_mean_loss": 550.9172740889171,
+      "nominal_cvar95": 5813.0942592424935,
+      "w_dro_objective": 2467.7990807347314,
+      "kl_dro_objective": 3743.214339590988,
+      "welfare_monthly_eq_mean": 14295.838112028943,
+      "distress_mean": 0.04666666666666667
+    },
+    {
+      "k": 5,
+      "nominal_mean_loss": 528.5046860613434,
+      "nominal_cvar95": 2999.606834673982,
+      "w_dro_objective": 2707.305893231646,
+      "kl_dro_objective": 3171.672555016957,
+      "welfare_monthly_eq_mean": 14004.118774710938,
+      "distress_mean": 0.006666666666666667
+    },
+    {
+      "k": 6,
+      "nominal_mean_loss": 348.6274796333315,
+      "nominal_cvar95": 2168.7718846592356,
+      "w_dro_objective": 1586.051339782797,
+      "kl_dro_objective": 2908.143415148828,
+      "welfare_monthly_eq_mean": 13805.140959978082,
+      "distress_mean": 0.006666666666666667
+    },
+    {
+      "k": 7,
+      "nominal_mean_loss": 94.80471637148821,
+      "nominal_cvar95": 1617.8902049700876,
+      "w_dro_objective": 690.4774488543973,
+      "kl_dro_objective": 2974.6483333741226,
+      "welfare_monthly_eq_mean": 13325.047658554675,
+      "distress_mean": 0.008333333333333333
+    },
+    {
+      "k": 8,
+      "nominal_mean_loss": 951.7737804727919,
+      "nominal_cvar95": 8041.486972921904,
+      "w_dro_objective": 5295.519681308342,
+      "kl_dro_objective": 4345.4282303090895,
+      "welfare_monthly_eq_mean": 14549.586062479304,
+      "distress_mean": 0.11833333333333333
+    },
+    {
+      "k": 9,
+      "nominal_mean_loss": 544.863787968464,
+      "nominal_cvar95": 3724.466622616837,
+      "w_dro_objective": 1614.99678340539,
+      "kl_dro_objective": 3714.9602767421857,
+      "welfare_monthly_eq_mean": 14399.279342520784,
+      "distress_mean": 0.013333333333333334
+    },
+    {
+      "k": 10,
+      "nominal_mean_loss": 1473.607440983315,
+      "nominal_cvar95": 8478.693462472775,
+      "w_dro_objective": 5882.71468007806,
+      "kl_dro_objective": 4931.765359845667,
+      "welfare_monthly_eq_mean": 14484.966861306646,
+      "distress_mean": 0.18
+    },
+    {
+      "k": 11,
+      "nominal_mean_loss": 538.7493682226417,
+      "nominal_cvar95": 3436.067541844903,
+      "w_dro_objective": 1166.3851811375187,
+      "kl_dro_objective": 3708.4561745957753,
+      "welfare_monthly_eq_mean": 14061.037979463748,
+      "distress_mean": 0.008333333333333333
+    },
+    {
+      "k": 12,
+      "nominal_mean_loss": 719.5003471455873,
+      "nominal_cvar95": 6455.230846508922,
+      "w_dro_objective": 5172.245637446577,
+      "kl_dro_objective": 4006.658020339416,
+      "welfare_monthly_eq_mean": 14721.888637017442,
+      "distress_mean": 0.045
+    },
+    {
+      "k": 13,
+      "nominal_mean_loss": 1613.7681571037458,
+      "nominal_cvar95": 9323.955492282244,
+      "w_dro_objective": 5877.317219301446,
+      "kl_dro_objective": 5794.789074600196,
+      "welfare_monthly_eq_mean": 14601.85669636208,
+      "distress_mean": 0.21
+    },
+    {
+      "k": 14,
+      "nominal_mean_loss": 701.20974995436,
+      "nominal_cvar95": 5682.394577171,
+      "w_dro_objective": 5391.680404885681,
+      "kl_dro_objective": 3523.9701258938553,
+      "welfare_monthly_eq_mean": 14804.643785102138,
+      "distress_mean": 0.03833333333333333
+    },
+    {
+      "k": 15,
+      "nominal_mean_loss": 662.1625484158486,
+      "nominal_cvar95": 5163.771300593563,
+      "w_dro_objective": 1652.6129655875172,
+      "kl_dro_objective": 4357.16806689079,
+      "welfare_monthly_eq_mean": 14743.328801966067,
+      "distress_mean": 0.023333333333333334
+    },
+    {
+      "k": 16,
+      "nominal_mean_loss": 1551.531498672655,
+      "nominal_cvar95": 8715.91112655749,
+      "w_dro_objective": 5628.8697535139345,
+      "kl_dro_objective": 5458.5245990260155,
+      "welfare_monthly_eq_mean": 13609.62722561891,
+      "distress_mean": 0.27666666666666667
+    },
+    {
+      "k": 17,
+      "nominal_mean_loss": 557.6873846218778,
+      "nominal_cvar95": 3778.2354406461377,
+      "w_dro_objective": 2700.9419016892816,
+      "kl_dro_objective": 3895.494513398311,
+      "welfare_monthly_eq_mean": 13917.14932863996,
+      "distress_mean": 0.018333333333333333
+    },
+    {
+      "k": 18,
+      "nominal_mean_loss": 1828.7371604677514,
+      "nominal_cvar95": 9892.497193221141,
+      "w_dro_objective": 6715.806877343099,
+      "kl_dro_objective": 5873.572054281296,
+      "welfare_monthly_eq_mean": 13554.871100848539,
+      "distress_mean": 0.24666666666666667
+    },
+    {
+      "k": 19,
+      "nominal_mean_loss": 696.5016051801673,
+      "nominal_cvar95": 5006.580116304288,
+      "w_dro_objective": 7430.660378331266,
+      "kl_dro_objective": 4815.479909296825,
+      "welfare_monthly_eq_mean": 14644.807720340372,
+      "distress_mean": 0.02
+    },
+    {
+      "k": 20,
+      "nominal_mean_loss": 543.5596978121522,
+      "nominal_cvar95": 3004.3395939096067,
+      "w_dro_objective": 4054.9401035088713,
+      "kl_dro_objective": 2984.106425669575,
+      "welfare_monthly_eq_mean": 14284.669754343822,
+      "distress_mean": 0.008333333333333333
+    },
+    {
+      "k": 21,
+      "nominal_mean_loss": 1372.346550248649,
+      "nominal_cvar95": 8316.221756180657,
+      "w_dro_objective": 5570.514570049812,
+      "kl_dro_objective": 4984.582669991241,
+      "welfare_monthly_eq_mean": 14779.730300205505,
+      "distress_mean": 0.18166666666666667
+    },
+    {
+      "k": 22,
+      "nominal_mean_loss": 1340.0084588906716,
+      "nominal_cvar95": 8514.325377848128,
+      "w_dro_objective": 5931.0314233394965,
+      "kl_dro_objective": 5573.9469861975185,
+      "welfare_monthly_eq_mean": 13588.976936862979,
+      "distress_mean": 0.25166666666666665
+    },
+    {
+      "k": 23,
+      "nominal_mean_loss": 1643.5171802850223,
+      "nominal_cvar95": 8950.394669052263,
+      "w_dro_objective": 6040.970809420859,
+      "kl_dro_objective": 5501.3519808779965,
+      "welfare_monthly_eq_mean": 13651.824275492883,
+      "distress_mean": 0.21166666666666667
+    }
+  ],
+  "elapsed_seconds": 37.30150771141052
+}

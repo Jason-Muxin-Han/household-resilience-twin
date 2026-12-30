@@ -1,0 +1,518 @@
+{
+  "horizon_months": 60,
+  "objective_config": {
+    "mode": "welfare",
+    "distress_shadow_price": 2000.0,
+    "cvar_weight": 0.25,
+    "cvar_alpha": 0.95
+  },
+  "by_archetype": {
+    "3": {
+      "archetype_id": 3,
+      "name_cn": "高杠杆新市民家庭",
+      "best_score_cny_month_eq": -13787.036928832751,
+      "best_policy": [
+        2.0,
+        2.5,
+        4.0,
+        0.0,
+        0.1523089755684821,
+        0.3951736121436783,
+        0.23726923101358427,
+        0.006157599277780618,
+        0.5347007100034047,
+        0.8661255527178462,
+        0.019319532126370286,
+        0.4753266175679792,
+        0.4936883849013936,
+        0.19069077825431685
+      ],
+      "best_policy_dict": {
+        "medical_plan": 2.0,
+        "ci_multiple": 2.5,
+        "life_multiple": 4.0,
+        "di_ratio": 0.0,
+        "cash_buffer_months": 0.1523089755684821,
+        "equity_share": 0.3951736121436783,
+        "prepay_propensity": 0.23726923101358427,
+        "training_budget_share": 0.006157599277780618,
+        "formal_care_share": 0.5347007100034047,
+        "consumption_flexibility": 0.8661255527178462,
+        "preventive_spend_share": 0.019319532126370286,
+        "downsize_trigger": 0.4753266175679792,
+        "credit_access_limit": 0.4936883849013936,
+        "rebalance_band": 0.19069077825431685
+      },
+      "best_x_unit": [
+        0.7280874269623548,
+        0.8013761519451217,
+        0.3718634630412978,
+        0.0,
+        0.008461609753804562,
+        0.4649101319337392,
+        0.23726923101358427,
+        0.06157599277780617,
+        0.5347007100034047,
+        0.8661255527178462,
+        0.4829883031592571,
+        0.3187756683054167,
+        0.4936883849013936,
+        0.9482821014128714
+      ],
+      "history": [
+        {
+          "iteration": 1.0,
+          "iter_best": -13053.052489230167,
+          "best_so_far": -13053.052489230167,
+          "elite_mean_score": -12850.883215439346,
+          "population_mean_score": -11706.072526804122,
+          "mean_sigma": 0.2075899025687802
+        },
+        {
+          "iteration": 2.0,
+          "iter_best": -13261.149252793262,
+          "best_so_far": -13261.149252793262,
+          "elite_mean_score": -13118.699343140854,
+          "population_mean_score": -12560.870685557022,
+          "mean_sigma": 0.17555346976809577
+        },
+        {
+          "iteration": 3.0,
+          "iter_best": -13329.463598388345,
+          "best_so_far": -13329.463598388345,
+          "elite_mean_score": -13231.068733152595,
+          "population_mean_score": -13005.51433917979,
+          "mean_sigma": 0.1483465965128842
+        },
+        {
+          "iteration": 4.0,
+          "iter_best": -13527.429857884514,
+          "best_so_far": -13527.429857884514,
+          "elite_mean_score": -13483.26947730871,
+          "population_mean_score": -13253.445648476447,
+          "mean_sigma": 0.1268722710912004
+        },
+        {
+          "iteration": 5.0,
+          "iter_best": -13616.26189802566,
+          "best_so_far": -13616.26189802566,
+          "elite_mean_score": -13521.235309521691,
+          "population_mean_score": -13365.928797477887,
+          "mean_sigma": 0.10040697849061854
+        },
+        {
+          "iteration": 6.0,
+          "iter_best": -13673.419322887366,
+          "best_so_far": -13673.419322887366,
+          "elite_mean_score": -13634.357901247593,
+          "population_mean_score": -13484.372394132937,
+          "mean_sigma": 0.08308172751933394
+        },
+        {
+          "iteration": 7.0,
+          "iter_best": -13745.267600358247,
+          "best_so_far": -13745.267600358247,
+          "elite_mean_score": -13682.823886732924,
+          "population_mean_score": -13530.368767589796,
+          "mean_sigma": 0.07366493907280433
+        },
+        {
+          "iteration": 8.0,
+          "iter_best": -13739.454256196746,
+          "best_so_far": -13745.267600358247,
+          "elite_mean_score": -13699.67244806223,
+          "population_mean_score": -13596.383800901567,
+          "mean_sigma": 0.062659122364681
+        },
+        {
+          "iteration": 9.0,
+          "iter_best": -13737.648871335025,
+          "best_so_far": -13745.267600358247,
+          "elite_mean_score": -13700.95737108777,
+          "population_mean_score": -13575.80046029827,
+          "mean_sigma": 0.059963379485739876
+        },
+        {
+          "iteration": 10.0,
+          "iter_best": -13787.036928832751,
+          "best_so_far": -13787.036928832751,
+          "elite_mean_score": -13723.221957342637,
+          "population_mean_score": -13632.280341375526,
+          "mean_sigma": 0.05795538839326176
+        }
+      ],
+      "evaluations": 240,
+      "elapsed_seconds": 7.801914691925049,
+      "planner_policy_dict": {
+        "medical_plan": 2.0,
+        "ci_multiple": 1.5,
+        "life_multiple": 9.0,
+        "di_ratio": 0.5,
+        "cash_buffer_months": 6.0,
+        "equity_share": 0.65,
+        "prepay_propensity": 0.12,
+        "training_budget_share": 0.03,
+        "formal_care_share": 0.55,
+        "consumption_flexibility": 0.6,
+        "preventive_spend_share": 0.01,
+        "downsize_trigger": 0.55,
+        "credit_access_limit": 0.35,
+        "rebalance_band": 0.08
+      },
+      "naive_policy_dict": {
+        "medical_plan": 1.0,
+        "ci_multiple": 0.0,
+        "life_multiple": 1.0,
+        "di_ratio": 0.0,
+        "cash_buffer_months": 2.5,
+        "equity_share": 0.62,
+        "prepay_propensity": 0.65,
+        "training_budget_share": 0.012,
+        "formal_care_share": 0.35,
+        "consumption_flexibility": 0.2,
+        "preventive_spend_share": 0.003,
+        "downsize_trigger": 0.8,
+        "credit_access_limit": 0.95,
+        "rebalance_band": 0.15
+      }
+    },
+    "2": {
+      "archetype_id": 2,
+      "name_cn": "灵活就业单亲带娃家庭",
+      "best_score_cny_month_eq": -3416.5837970919256,
+      "best_policy": [
+        2.0,
+        2.5,
+        10.0,
+        0.0,
+        0.7027700514743089,
+        0.7201763450023388,
+        0.1071947265596362,
+        0.0051793266376944855,
+        0.37950477877227173,
+        0.918167122168131,
+        0.03320816486230164,
+        0.4547726256645045,
+        1.0,
+        0.05906459769889923
+      ],
+      "best_policy_dict": {
+        "medical_plan": 2.0,
+        "ci_multiple": 2.5,
+        "life_multiple": 10.0,
+        "di_ratio": 0.0,
+        "cash_buffer_months": 0.7027700514743089,
+        "equity_share": 0.7201763450023388,
+        "prepay_propensity": 0.1071947265596362,
+        "training_budget_share": 0.0051793266376944855,
+        "formal_care_share": 0.37950477877227173,
+        "consumption_flexibility": 0.918167122168131,
+        "preventive_spend_share": 0.03320816486230164,
+        "downsize_trigger": 0.4547726256645045,
+        "credit_access_limit": 1.0,
+        "rebalance_band": 0.05906459769889923
+      },
+      "best_x_unit": [
+        0.7381518711665863,
+        0.785941535678566,
+        0.7942871957990489,
+        0.04475109155799134,
+        0.03904278063746161,
+        0.8472662882380457,
+        0.1071947265596362,
+        0.05179326637694485,
+        0.37950477877227173,
+        0.918167122168131,
+        0.830204121557541,
+        0.28140477393546276,
+        1.0,
+        0.2170255427716623
+      ],
+      "history": [
+        {
+          "iteration": 1.0,
+          "iter_best": -2101.3071151936692,
+          "best_so_far": -2101.3071151936692,
+          "elite_mean_score": -1835.1911367211856,
+          "population_mean_score": -1361.802578240769,
+          "mean_sigma": 0.23415511542336406
+        },
+        {
+          "iteration": 2.0,
+          "iter_best": -3019.929467323226,
+          "best_so_far": -3019.929467323226,
+          "elite_mean_score": -2411.774632700698,
+          "population_mean_score": -1740.3214656162156,
+          "mean_sigma": 0.19564338075704132
+        },
+        {
+          "iteration": 3.0,
+          "iter_best": -2781.2208294539505,
+          "best_so_far": -3019.929467323226,
+          "elite_mean_score": -2676.398267386533,
+          "population_mean_score": -2287.27449840266,
+          "mean_sigma": 0.1653000798464574
+        },
+        {
+          "iteration": 4.0,
+          "iter_best": -3149.295898194716,
+          "best_so_far": -3149.295898194716,
+          "elite_mean_score": -2978.5903837845995,
+          "population_mean_score": -2540.8469274195986,
+          "mean_sigma": 0.1424024366559214
+        },
+        {
+          "iteration": 5.0,
+          "iter_best": -3176.7491442455876,
+          "best_so_far": -3176.7491442455876,
+          "elite_mean_score": -3148.4207189440303,
+          "population_mean_score": -2946.1766201507658,
+          "mean_sigma": 0.09222994229810925
+        },
+        {
+          "iteration": 6.0,
+          "iter_best": -3174.648068596125,
+          "best_so_far": -3176.7491442455876,
+          "elite_mean_score": -3165.4522580422536,
+          "population_mean_score": -3085.236937664982,
+          "mean_sigma": 0.08193718987031894
+        },
+        {
+          "iteration": 7.0,
+          "iter_best": -3305.932856845183,
+          "best_so_far": -3305.932856845183,
+          "elite_mean_score": -3270.8693839208836,
+          "population_mean_score": -3179.038734605623,
+          "mean_sigma": 0.07446712312470356
+        },
+        {
+          "iteration": 8.0,
+          "iter_best": -3363.7919392065396,
+          "best_so_far": -3363.7919392065396,
+          "elite_mean_score": -3342.655452022832,
+          "population_mean_score": -3226.7287950166515,
+          "mean_sigma": 0.06859014876481648
+        },
+        {
+          "iteration": 9.0,
+          "iter_best": -3376.1863592260333,
+          "best_so_far": -3376.1863592260333,
+          "elite_mean_score": -3365.1832674987563,
+          "population_mean_score": -3298.867818942678,
+          "mean_sigma": 0.05840441187119888
+        },
+        {
+          "iteration": 10.0,
+          "iter_best": -3416.5837970919256,
+          "best_so_far": -3416.5837970919256,
+          "elite_mean_score": -3399.829140906065,
+          "population_mean_score": -3305.2035017790163,
+          "mean_sigma": 0.056017862946380656
+        }
+      ],
+      "evaluations": 240,
+      "elapsed_seconds": 20.354067087173462,
+      "planner_policy_dict": {
+        "medical_plan": 1.0,
+        "ci_multiple": 1.0,
+        "life_multiple": 5.0,
+        "di_ratio": 0.5,
+        "cash_buffer_months": 6.0,
+        "equity_share": 0.65,
+        "prepay_propensity": 0.12,
+        "training_budget_share": 0.03,
+        "formal_care_share": 0.55,
+        "consumption_flexibility": 0.6,
+        "preventive_spend_share": 0.01,
+        "downsize_trigger": 0.55,
+        "credit_access_limit": 0.35,
+        "rebalance_band": 0.08
+      },
+      "naive_policy_dict": {
+        "medical_plan": 0.0,
+        "ci_multiple": 0.0,
+        "life_multiple": 1.0,
+        "di_ratio": 0.0,
+        "cash_buffer_months": 2.5,
+        "equity_share": 0.62,
+        "prepay_propensity": 0.65,
+        "training_budget_share": 0.012,
+        "formal_care_share": 0.35,
+        "consumption_flexibility": 0.2,
+        "preventive_spend_share": 0.003,
+        "downsize_trigger": 0.8,
+        "credit_access_limit": 0.95,
+        "rebalance_band": 0.15
+      }
+    },
+    "0": {
+      "archetype_id": 0,
+      "name_cn": "城市青年首套房家庭",
+      "best_score_cny_month_eq": -25831.930562825022,
+      "best_policy": [
+        2.0,
+        3.0,
+        9.0,
+        0.2,
+        0.6500230117711763,
+        0.8492774421503206,
+        0.05625715647734396,
+        0.01943766501989292,
+        0.48576110494602087,
+        0.5660379336958954,
+        0.0,
+        0.4895613522865452,
+        0.6476396401768999,
+        0.05781743160661902
+      ],
+      "best_policy_dict": {
+        "medical_plan": 2.0,
+        "ci_multiple": 3.0,
+        "life_multiple": 9.0,
+        "di_ratio": 0.2,
+        "cash_buffer_months": 0.6500230117711763,
+        "equity_share": 0.8492774421503206,
+        "prepay_propensity": 0.05625715647734396,
+        "training_budget_share": 0.01943766501989292,
+        "formal_care_share": 0.48576110494602087,
+        "consumption_flexibility": 0.5660379336958954,
+        "preventive_spend_share": 0.0,
+        "downsize_trigger": 0.4895613522865452,
+        "credit_access_limit": 0.6476396401768999,
+        "rebalance_band": 0.05781743160661902
+      },
+      "best_x_unit": [
+        0.6445182016426455,
+        0.9868949534552607,
+        0.773504233240331,
+        0.24619138212934194,
+        0.036112389542843126,
+        0.9991499319415537,
+        0.05625715647734396,
+        0.1943766501989292,
+        0.48576110494602087,
+        0.5660379336958954,
+        0.0,
+        0.3446570041573549,
+        0.6476396401768999,
+        0.21009684225899455
+      ],
+      "history": [
+        {
+          "iteration": 1.0,
+          "iter_best": -25612.2801040022,
+          "best_so_far": -25612.2801040022,
+          "elite_mean_score": -25496.372252239635,
+          "population_mean_score": -25225.562250401825,
+          "mean_sigma": 0.19023469495408238
+        },
+        {
+          "iteration": 2.0,
+          "iter_best": -25652.379508204893,
+          "best_so_far": -25652.379508204893,
+          "elite_mean_score": -25545.04053089594,
+          "population_mean_score": -25432.86296248993,
+          "mean_sigma": 0.14918205015146827
+        },
+        {
+          "iteration": 3.0,
+          "iter_best": -25803.91833614068,
+          "best_so_far": -25803.91833614068,
+          "elite_mean_score": -25676.271487234757,
+          "population_mean_score": -25536.84830896702,
+          "mean_sigma": 0.11949303990551649
+        },
+        {
+          "iteration": 4.0,
+          "iter_best": -25795.645836687912,
+          "best_so_far": -25803.91833614068,
+          "elite_mean_score": -25736.98531451598,
+          "population_mean_score": -25656.173673240806,
+          "mean_sigma": 0.08875484439746685
+        },
+        {
+          "iteration": 5.0,
+          "iter_best": -25787.013810875684,
+          "best_so_far": -25803.91833614068,
+          "elite_mean_score": -25760.312408259393,
+          "population_mean_score": -25715.291053420544,
+          "mean_sigma": 0.08138513546343248
+        },
+        {
+          "iteration": 6.0,
+          "iter_best": -25810.374446962516,
+          "best_so_far": -25810.374446962516,
+          "elite_mean_score": -25791.6368624784,
+          "population_mean_score": -25746.140019776223,
+          "mean_sigma": 0.06766730441727738
+        },
+        {
+          "iteration": 7.0,
+          "iter_best": -25827.468617230712,
+          "best_so_far": -25827.468617230712,
+          "elite_mean_score": -25811.17503266136,
+          "population_mean_score": -25776.053238761564,
+          "mean_sigma": 0.060800940693252224
+        },
+        {
+          "iteration": 8.0,
+          "iter_best": -25818.27083370878,
+          "best_so_far": -25827.468617230712,
+          "elite_mean_score": -25810.751605446116,
+          "population_mean_score": -25779.60080200832,
+          "mean_sigma": 0.050883597777336705
+        },
+        {
+          "iteration": 9.0,
+          "iter_best": -25827.04401106263,
+          "best_so_far": -25827.468617230712,
+          "elite_mean_score": -25822.622907651003,
+          "population_mean_score": -25797.080963234937,
+          "mean_sigma": 0.04683357007038336
+        },
+        {
+          "iteration": 10.0,
+          "iter_best": -25831.930562825022,
+          "best_so_far": -25831.930562825022,
+          "elite_mean_score": -25821.9307993051,
+          "population_mean_score": -25800.875081695773,
+          "mean_sigma": 0.0482168996986181
+        }
+      ],
+      "evaluations": 240,
+      "elapsed_seconds": 29.81356382369995,
+      "planner_policy_dict": {
+        "medical_plan": 2.0,
+        "ci_multiple": 1.5,
+        "life_multiple": 8.0,
+        "di_ratio": 0.5,
+        "cash_buffer_months": 6.0,
+        "equity_share": 0.65,
+        "prepay_propensity": 0.12,
+        "training_budget_share": 0.03,
+        "formal_care_share": 0.55,
+        "consumption_flexibility": 0.6,
+        "preventive_spend_share": 0.01,
+        "downsize_trigger": 0.55,
+        "credit_access_limit": 0.35,
+        "rebalance_band": 0.08
+      },
+      "naive_policy_dict": {
+        "medical_plan": 1.0,
+        "ci_multiple": 0.0,
+        "life_multiple": 1.0,
+        "di_ratio": 0.0,
+        "cash_buffer_months": 2.5,
+        "equity_share": 0.62,
+        "prepay_propensity": 0.65,
+        "training_budget_share": 0.012,
+        "formal_care_share": 0.35,
+        "consumption_flexibility": 0.2,
+        "preventive_spend_share": 0.003,
+        "downsize_trigger": 0.8,
+        "credit_access_limit": 0.95,
+        "rebalance_band": 0.15
+      }
+    }
+  }
+}

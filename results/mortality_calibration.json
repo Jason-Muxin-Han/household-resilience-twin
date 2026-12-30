@@ -1,0 +1,27 @@
+{
+  "male_A": 1.0000000000286479e-06,
+  "male_B": 2.8143059904688538e-05,
+  "male_C": 0.10194120171485462,
+  "female_A": 1.0000000000000023e-06,
+  "female_B": 1.0014313072827822e-05,
+  "female_C": 0.10827036493102313,
+  "diagnostics": {
+    "male": {
+      "target_le0": 75.249,
+      "sim_le0": 75.24941595874255,
+      "target_45q15": 0.11102200000000001,
+      "sim_45q15": 0.11103568698142585,
+      "prior_slope_C": 0.096,
+      "cost": 0.028293449229572182
+    },
+    "female": {
+      "target_le0": 80.966,
+      "sim_le0": 80.96649730896821,
+      "target_45q15": 0.055973,
+      "sim_45q15": 0.056002679435128044,
+      "prior_slope_C": 0.099,
+      "cost": 0.06896680298004206
+    },
+    "slope_prior_note": "Weak Gaussian prior on Gompertz C regularizes 2 empirical mortality moments per sex into 3 parameters."
+  }
+}

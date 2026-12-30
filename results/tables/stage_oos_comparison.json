@@ -1,0 +1,1583 @@
+{
+  "protocol_notes": {
+    "fixed_vintage": "All strategies start from the exact same seasoned initial contracts (planner vintage); compares ongoing cash/credit/care/prepay/career/downsize dynamics without initial underwriting selection effects.",
+    "own_underwritten_initial_bundle": "CE-own-initial-bundle starts with its chosen insurance plan and sum insured underwritten at t=0 (seasoned 12-month tenure), showing total value of full insurance-bundle optimization."
+  },
+  "by_archetype": {
+    "3": {
+      "archetype_id": 3,
+      "name_cn": "高杠杆新市民家庭",
+      "horizon_months": 60,
+      "n_banks": 3,
+      "S_per_bank": 384,
+      "total_oos_paths": 1152,
+      "run_mpc": true,
+      "elapsed_seconds": 18.60921287536621,
+      "summary": {
+        "mpc": {
+          "welfare_monthly_eq_mean": 14322.983088478893,
+          "welfare_se": 157.91909162011441,
+          "distress_mean": 0.033854166666666664,
+          "distress_ci95_halfwidth": 0.010443768544793649,
+          "hardship_monthly_eq_mean": 456.9255247818077,
+          "hardship_cvar95_monthly": 4069.4234845755473,
+          "foreclosure_mean": 0.020833333333333332,
+          "lapses_per_hh_mean": 0.06944444444444445,
+          "terminal_net_worth_real_median": 717147.8650673415,
+          "audit_max_abs_err": 2.3283064365386963e-09
+        },
+        "ce_fixed_vintage": {
+          "welfare_monthly_eq_mean": 14091.108884988815,
+          "welfare_se": 148.48708448293232,
+          "distress_mean": 0.008680555555555556,
+          "distress_ci95_halfwidth": 0.005356861336101362,
+          "hardship_monthly_eq_mean": 334.6678958859127,
+          "hardship_cvar95_monthly": 1888.0155164228,
+          "foreclosure_mean": 0.001736111111111111,
+          "lapses_per_hh_mean": 0.014756944444444444,
+          "terminal_net_worth_real_median": 729865.1621518652,
+          "audit_max_abs_err": 2.561137080192566e-09
+        },
+        "ce_own_initial_bundle": {
+          "welfare_monthly_eq_mean": 14114.402662066897,
+          "welfare_se": 148.90015488794964,
+          "distress_mean": 0.008680555555555556,
+          "distress_ci95_halfwidth": 0.005356861336101362,
+          "hardship_monthly_eq_mean": 334.3992049263731,
+          "hardship_cvar95_monthly": 1888.1250204465036,
+          "foreclosure_mean": 0.001736111111111111,
+          "lapses_per_hh_mean": 0.014756944444444444,
+          "terminal_net_worth_real_median": 734522.7156813786,
+          "audit_max_abs_err": 2.0954757928848267e-09
+        },
+        "planner": {
+          "welfare_monthly_eq_mean": 14136.02814459701,
+          "welfare_se": 159.02574763775405,
+          "distress_mean": 0.049479166666666664,
+          "distress_ci95_halfwidth": 0.012523388116344219,
+          "hardship_monthly_eq_mean": 538.9828953205282,
+          "hardship_cvar95_monthly": 5276.062207923745,
+          "foreclosure_mean": 0.03298611111111111,
+          "lapses_per_hh_mean": 0.0842013888888889,
+          "terminal_net_worth_real_median": 713732.5476296407,
+          "audit_max_abs_err": 1.979060471057892e-09
+        },
+        "naive": {
+          "welfare_monthly_eq_mean": 14316.159866327658,
+          "welfare_se": 169.7741731676985,
+          "distress_mean": 0.1736111111111111,
+          "distress_ci95_halfwidth": 0.021873124490929804,
+          "hardship_monthly_eq_mean": 1436.1026982325932,
+          "hardship_cvar95_monthly": 8342.28738696671,
+          "foreclosure_mean": 0.1519097222222222,
+          "lapses_per_hh_mean": 0.1501736111111111,
+          "terminal_net_worth_real_median": 725719.5295995924,
+          "audit_max_abs_err": 2.0954757928848267e-09
+        }
+      },
+      "paired_vs_planner": {
+        "ce_fixed_vintage_vs_planner": {
+          "welfare_diff_mean_cny_mo": -44.91925960819414,
+          "welfare_diff_ci95": [
+            -175.57615447665367,
+            80.7881541408224
+          ],
+          "distress_diff_pp": -4.079861111111111,
+          "distress_diff_ci95_pp": [
+            -5.208333333333333,
+            -2.8645833333333335
+          ],
+          "distress_reduction_pp": 4.079861111111111
+        },
+        "ce_own_initial_bundle_vs_planner": {
+          "welfare_diff_mean_cny_mo": -21.625482530112222,
+          "welfare_diff_ci95": [
+            -146.08519635208458,
+            112.76730533826425
+          ],
+          "distress_diff_pp": -4.079861111111111,
+          "distress_diff_ci95_pp": [
+            -5.208333333333333,
+            -2.8645833333333335
+          ],
+          "distress_reduction_pp": 4.079861111111111
+        },
+        "mpc_vs_planner": {
+          "welfare_diff_mean_cny_mo": 186.95494388188257,
+          "welfare_diff_ci95": [
+            130.6742080935803,
+            242.16005764002375
+          ],
+          "distress_diff_pp": -1.5625,
+          "distress_diff_ci95_pp": [
+            -2.345920138888889,
+            -0.6944444444444444
+          ],
+          "distress_reduction_pp": 1.5625
+        }
+      },
+      "mpc_first_bank_history": [
+        {
+          "checkpoint_month": 0.0,
+          "execution_end_month": 12.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.09114583333333333,
+            0.19270833333333334,
+            0.0390625,
+            0.6770833333333334
+          ],
+          "planning_objective_mean_iter0": -14296.577200512467,
+          "planning_objective_mean_last": -15503.204082541102,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.6000000000000002,
+              "cash_buffer_months": 4.81163566292975,
+              "equity_share": 0.734306740741455,
+              "prepay_propensity": 0.1078757355709847,
+              "training_budget_share": 0.0,
+              "formal_care_share": 0.8128775808365495,
+              "consumption_flexibility": 0.3866162609984709,
+              "preventive_spend_share": 0.011431321486420905,
+              "downsize_trigger": 0.5262312754517046,
+              "credit_access_limit": 0.3530920885060181,
+              "rebalance_band": 0.0846673185023363
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 9.0,
+              "di_ratio": 0.30000000000000004,
+              "cash_buffer_months": 8.040335044592808,
+              "equity_share": 0.769947707439086,
+              "prepay_propensity": 0.046150253675777075,
+              "training_budget_share": 0.02472116275513827,
+              "formal_care_share": 0.5246257630804646,
+              "consumption_flexibility": 0.01206641421106909,
+              "preventive_spend_share": 0.015840809048280564,
+              "downsize_trigger": 0.519873037170937,
+              "credit_access_limit": 0.31431552813173047,
+              "rebalance_band": 0.10434198507003342
+            },
+            "2": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 8.002460876792313,
+              "equity_share": 0.8092891822950375,
+              "prepay_propensity": 0.1377476967878542,
+              "training_budget_share": 0.010446896949770947,
+              "formal_care_share": 0.6096461730680438,
+              "consumption_flexibility": 0.547705853773053,
+              "preventive_spend_share": 0.011340103306107777,
+              "downsize_trigger": 0.5118211899970577,
+              "credit_access_limit": 0.1456161240718567,
+              "rebalance_band": 0.06363997172852123
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 9.0,
+              "di_ratio": 0.4,
+              "cash_buffer_months": 5.157714162810406,
+              "equity_share": 0.5620841023143349,
+              "prepay_propensity": 0.22175880493699252,
+              "training_budget_share": 0.018084759781050373,
+              "formal_care_share": 0.7889966145664211,
+              "consumption_flexibility": 0.5915023119394284,
+              "preventive_spend_share": 0.014954670753578599,
+              "downsize_trigger": 0.5121163392349752,
+              "credit_access_limit": 0.6598184732922191,
+              "rebalance_band": 0.13136544935096953
+            }
+          },
+          "realized_liquid_mean_real": 88531.41741310997,
+          "realized_cum_distress_rate": 0.0026041666666666665,
+          "audit_max_abs_err": 9.313225746154785e-10
+        },
+        {
+          "checkpoint_month": 12.0,
+          "execution_end_month": 24.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.3958333333333333,
+            0.328125,
+            0.10416666666666667,
+            0.171875
+          ],
+          "planning_objective_mean_iter0": -15511.436112990097,
+          "planning_objective_mean_last": -16472.383809842046,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 8.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 5.942420786293639,
+              "equity_share": 0.7144627043705896,
+              "prepay_propensity": 0.2708589818120884,
+              "training_budget_share": 0.027943081339095073,
+              "formal_care_share": 0.5583967021632634,
+              "consumption_flexibility": 0.6153389168043608,
+              "preventive_spend_share": 0.010407785433925834,
+              "downsize_trigger": 0.5850289856002263,
+              "credit_access_limit": 0.5881059328771879,
+              "rebalance_band": 0.06346138383514976
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 8.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 3.898237457233244,
+              "equity_share": 0.7132143899381765,
+              "prepay_propensity": 0.24825445778102617,
+              "training_budget_share": 0.005754362057024551,
+              "formal_care_share": 0.8050639213064467,
+              "consumption_flexibility": 0.5598940787847729,
+              "preventive_spend_share": 0.0049129910278303554,
+              "downsize_trigger": 0.5159946262184821,
+              "credit_access_limit": 0.27838929671163604,
+              "rebalance_band": 0.08788024082177927
+            },
+            "2": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 12.0,
+              "di_ratio": 0.4,
+              "cash_buffer_months": 4.096860176390744,
+              "equity_share": 0.6527931715919241,
+              "prepay_propensity": 0.2882475601212179,
+              "training_budget_share": 0.020906528284593294,
+              "formal_care_share": 0.46999251201767045,
+              "consumption_flexibility": 0.32671559540047124,
+              "preventive_spend_share": 0.014205578326102804,
+              "downsize_trigger": 0.5688074017271967,
+              "credit_access_limit": 0.35608642630603876,
+              "rebalance_band": 0.08229510444212657
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 12.0,
+              "di_ratio": 0.3999999999999999,
+              "cash_buffer_months": 8.577294751702158,
+              "equity_share": 0.581783331256888,
+              "prepay_propensity": 0.07447599325904289,
+              "training_budget_share": 0.031015009424854776,
+              "formal_care_share": 0.643769908940324,
+              "consumption_flexibility": 0.39455150828801944,
+              "preventive_spend_share": 0.021974094488632294,
+              "downsize_trigger": 0.556824579937648,
+              "credit_access_limit": 0.46939933566246017,
+              "rebalance_band": 0.06478373768329328
+            }
+          },
+          "realized_liquid_mean_real": 126938.37417909053,
+          "realized_cum_distress_rate": 0.005208333333333333,
+          "audit_max_abs_err": 1.280568540096283e-09
+        },
+        {
+          "checkpoint_month": 24.0,
+          "execution_end_month": 36.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.06510416666666667,
+            0.7213541666666666,
+            0.0026041666666666665,
+            0.2109375
+          ],
+          "planning_objective_mean_iter0": -10988.781160909326,
+          "planning_objective_mean_last": -11372.874199348673,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.4000000000000001,
+              "cash_buffer_months": 6.948211976932026,
+              "equity_share": 0.5020773744578498,
+              "prepay_propensity": 0.08789327739399583,
+              "training_budget_share": 0.02116386414429179,
+              "formal_care_share": 0.3868693746999245,
+              "consumption_flexibility": 0.5000031015155293,
+              "preventive_spend_share": 0.02860773773580615,
+              "downsize_trigger": 0.4953215673932575,
+              "credit_access_limit": 0.3975246163770258,
+              "rebalance_band": 0.08987101757498457
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 9.0,
+              "di_ratio": 0.3999999999999999,
+              "cash_buffer_months": 0.9778712537408939,
+              "equity_share": 0.5372862769979693,
+              "prepay_propensity": 0.21514136927024038,
+              "training_budget_share": 0.02472526211893641,
+              "formal_care_share": 0.5625577349638207,
+              "consumption_flexibility": 0.668487982874872,
+              "preventive_spend_share": 0.01005460260450942,
+              "downsize_trigger": 0.5410655100861366,
+              "credit_access_limit": 0.3897396344314754,
+              "rebalance_band": 0.05217995590012404
+            },
+            "2": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.5,
+              "life_multiple": 9.0,
+              "di_ratio": 0.4,
+              "cash_buffer_months": 5.46501104011098,
+              "equity_share": 0.7057829621091004,
+              "prepay_propensity": 0.0,
+              "training_budget_share": 0.04892119088497482,
+              "formal_care_share": 0.8008793062931988,
+              "consumption_flexibility": 0.2990310051871525,
+              "preventive_spend_share": 0.007203197635352208,
+              "downsize_trigger": 0.6282511473785448,
+              "credit_access_limit": 0.21055710904593816,
+              "rebalance_band": 0.1336212189872277
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.5,
+              "life_multiple": 9.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 4.495452561221136,
+              "equity_share": 0.41959393976485343,
+              "prepay_propensity": 0.02705251354109137,
+              "training_budget_share": 0.023448482574550095,
+              "formal_care_share": 0.6254251672026989,
+              "consumption_flexibility": 0.26995445892753495,
+              "preventive_spend_share": 0.013374647621831522,
+              "downsize_trigger": 0.5107905835321063,
+              "credit_access_limit": 0.3857402574045175,
+              "rebalance_band": 0.062041381695652806
+            }
+          },
+          "realized_liquid_mean_real": 184189.58604411408,
+          "realized_cum_distress_rate": 0.015625,
+          "audit_max_abs_err": 1.6298145055770874e-09
+        },
+        {
+          "checkpoint_month": 36.0,
+          "execution_end_month": 48.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.5625,
+            0.07552083333333333,
+            0.140625,
+            0.22135416666666666
+          ],
+          "planning_objective_mean_iter0": -11112.46861605148,
+          "planning_objective_mean_last": -12243.418984826803,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 11.0,
+              "di_ratio": 0.5999999999999999,
+              "cash_buffer_months": 0.0,
+              "equity_share": 0.7439696328418687,
+              "prepay_propensity": 0.07085890196802037,
+              "training_budget_share": 0.0273916365561287,
+              "formal_care_share": 0.5378361697693689,
+              "consumption_flexibility": 0.4665696756617077,
+              "preventive_spend_share": 0.01381779169108057,
+              "downsize_trigger": 0.5326320415818664,
+              "credit_access_limit": 0.43203922351444185,
+              "rebalance_band": 0.08087101641476854
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 7.0,
+              "di_ratio": 0.40000000000000013,
+              "cash_buffer_months": 6.3380803469901545,
+              "equity_share": 0.7627534060262005,
+              "prepay_propensity": 0.15670047625315706,
+              "training_budget_share": 0.009484534461758277,
+              "formal_care_share": 0.6039307518207295,
+              "consumption_flexibility": 0.5258641801024361,
+              "preventive_spend_share": 0.010510403504632108,
+              "downsize_trigger": 0.4334490443888465,
+              "credit_access_limit": 0.29026717987640327,
+              "rebalance_band": 0.0801597580052341
+            },
+            "2": {
+              "medical_plan": 3.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 9.0,
+              "di_ratio": 0.3000000000000001,
+              "cash_buffer_months": 6.761900369621615,
+              "equity_share": 0.6247195699964196,
+              "prepay_propensity": 0.24879040733472402,
+              "training_budget_share": 0.001569586663822652,
+              "formal_care_share": 0.7622978931546486,
+              "consumption_flexibility": 0.8288044444681304,
+              "preventive_spend_share": 0.008663593073300538,
+              "downsize_trigger": 0.5810066958192507,
+              "credit_access_limit": 0.19373511748555555,
+              "rebalance_band": 0.13635800242409757
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 10.0,
+              "di_ratio": 0.6000000000000001,
+              "cash_buffer_months": 7.915387957369564,
+              "equity_share": 0.827700114255946,
+              "prepay_propensity": 0.20398508499729828,
+              "training_budget_share": 0.016731056992789373,
+              "formal_care_share": 0.7551198641152357,
+              "consumption_flexibility": 0.3619593785047877,
+              "preventive_spend_share": 0.026383083472567993,
+              "downsize_trigger": 0.6240026127521282,
+              "credit_access_limit": 0.3427665437481382,
+              "rebalance_band": 0.13639447825724765
+            }
+          },
+          "realized_liquid_mean_real": 250465.9911336757,
+          "realized_cum_distress_rate": 0.018229166666666668,
+          "audit_max_abs_err": 1.862645149230957e-09
+        },
+        {
+          "checkpoint_month": 48.0,
+          "execution_end_month": 60.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.4375,
+            0.1171875,
+            0.0026041666666666665,
+            0.4427083333333333
+          ],
+          "planning_objective_mean_iter0": -22231.714376729436,
+          "planning_objective_mean_last": -22539.085396707294,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 9.0,
+              "di_ratio": 0.3999999999999999,
+              "cash_buffer_months": 0.4474474699270453,
+              "equity_share": 0.7728301974771389,
+              "prepay_propensity": 0.12484178804404691,
+              "training_budget_share": 0.025315015973049103,
+              "formal_care_share": 0.5211261585315048,
+              "consumption_flexibility": 0.5323639038036073,
+              "preventive_spend_share": 0.01602572556834925,
+              "downsize_trigger": 0.5200378662619319,
+              "credit_access_limit": 0.16427913493870103,
+              "rebalance_band": 0.07160063259252983
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 9.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 1.687803978550548,
+              "equity_share": 0.5627291873136585,
+              "prepay_propensity": 0.11865765066001048,
+              "training_budget_share": 0.01393271663948974,
+              "formal_care_share": 0.745993108537712,
+              "consumption_flexibility": 0.5438431868522755,
+              "preventive_spend_share": 0.0,
+              "downsize_trigger": 0.6114258203328614,
+              "credit_access_limit": 0.4196505259061073,
+              "rebalance_band": 0.16281721145722752
+            },
+            "2": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 7.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 3.421455257027158,
+              "equity_share": 0.4614587306036874,
+              "prepay_propensity": 0.20331677086509695,
+              "training_budget_share": 0.035851506813207555,
+              "formal_care_share": 0.8751862435648184,
+              "consumption_flexibility": 0.23314005471309127,
+              "preventive_spend_share": 0.007761942887845744,
+              "downsize_trigger": 0.5522013035549247,
+              "credit_access_limit": 0.4439129421365258,
+              "rebalance_band": 0.058071148974581446
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 11.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 7.271253646555322,
+              "equity_share": 0.6710480209719262,
+              "prepay_propensity": 0.13498377577891427,
+              "training_budget_share": 0.014551597064959895,
+              "formal_care_share": 0.9475660718157746,
+              "consumption_flexibility": 0.26525245337166775,
+              "preventive_spend_share": 0.0,
+              "downsize_trigger": 0.4948267436524647,
+              "credit_access_limit": 0.5814151362707181,
+              "rebalance_band": 0.10570804925066726
+            }
+          },
+          "realized_liquid_mean_real": 303620.8528996427,
+          "realized_cum_distress_rate": 0.020833333333333332,
+          "audit_max_abs_err": 1.862645149230957e-09
+        }
+      ]
+    },
+    "2": {
+      "archetype_id": 2,
+      "name_cn": "灵活就业单亲带娃家庭",
+      "horizon_months": 60,
+      "n_banks": 3,
+      "S_per_bank": 384,
+      "total_oos_paths": 1152,
+      "run_mpc": true,
+      "elapsed_seconds": 18.231852054595947,
+      "summary": {
+        "mpc": {
+          "welfare_monthly_eq_mean": 7433.838212074576,
+          "welfare_se": 122.28890317925517,
+          "distress_mean": 0.21961805555555555,
+          "distress_ci95_halfwidth": 0.023906580408498277,
+          "hardship_monthly_eq_mean": 2455.6138319670445,
+          "hardship_cvar95_monthly": 21564.057431224996,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.5373263888888888,
+          "terminal_net_worth_real_median": 193251.25855141407,
+          "audit_max_abs_err": 1.1641532182693481e-09
+        },
+        "ce_fixed_vintage": {
+          "welfare_monthly_eq_mean": 7780.516040591614,
+          "welfare_se": 120.00734914385512,
+          "distress_mean": 0.18489583333333334,
+          "distress_ci95_halfwidth": 0.022418159284956253,
+          "hardship_monthly_eq_mean": 2013.7215421901828,
+          "hardship_cvar95_monthly": 19920.09763128198,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.4600694444444444,
+          "terminal_net_worth_real_median": 183999.40179543948,
+          "audit_max_abs_err": 2.561137080192566e-09
+        },
+        "ce_own_initial_bundle": {
+          "welfare_monthly_eq_mean": 7818.172489265161,
+          "welfare_se": 119.62005221494029,
+          "distress_mean": 0.18229166666666666,
+          "distress_ci95_halfwidth": 0.022295255388642916,
+          "hardship_monthly_eq_mean": 1981.1340392795157,
+          "hardship_cvar95_monthly": 19686.693823473193,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.4548611111111111,
+          "terminal_net_worth_real_median": 186153.500305121,
+          "audit_max_abs_err": 1.3969838619232178e-09
+        },
+        "planner": {
+          "welfare_monthly_eq_mean": 7308.9364460754405,
+          "welfare_se": 125.12416771653575,
+          "distress_mean": 0.2404513888888889,
+          "distress_ci95_halfwidth": 0.024678642330722766,
+          "hardship_monthly_eq_mean": 2804.08704246628,
+          "hardship_cvar95_monthly": 23175.700092980296,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.6189236111111112,
+          "terminal_net_worth_real_median": 196916.29144478677,
+          "audit_max_abs_err": 1.1641532182693481e-09
+        },
+        "naive": {
+          "welfare_monthly_eq_mean": 7461.488411404377,
+          "welfare_se": 122.96956589389258,
+          "distress_mean": 0.19791666666666666,
+          "distress_ci95_halfwidth": 0.02300810029439679,
+          "hardship_monthly_eq_mean": 2348.165777465558,
+          "hardship_cvar95_monthly": 21092.417654948193,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.4409722222222222,
+          "terminal_net_worth_real_median": 197606.83286173543,
+          "audit_max_abs_err": 5.238689482212067e-10
+        }
+      },
+      "paired_vs_planner": {
+        "ce_fixed_vintage_vs_planner": {
+          "welfare_diff_mean_cny_mo": 471.57959451617353,
+          "welfare_diff_ci95": [
+            399.51777889688174,
+            551.0586121908943
+          ],
+          "distress_diff_pp": -5.555555555555555,
+          "distress_diff_ci95_pp": [
+            -7.03125,
+            -4.166666666666667
+          ],
+          "distress_reduction_pp": 5.555555555555555
+        },
+        "ce_own_initial_bundle_vs_planner": {
+          "welfare_diff_mean_cny_mo": 509.23604318971996,
+          "welfare_diff_ci95": [
+            433.4859474957306,
+            603.8657535920757
+          ],
+          "distress_diff_pp": -5.815972222222222,
+          "distress_diff_ci95_pp": [
+            -7.293836805555555,
+            -4.511718750000003
+          ],
+          "distress_reduction_pp": 5.815972222222222
+        },
+        "mpc_vs_planner": {
+          "welfare_diff_mean_cny_mo": 124.90176599913613,
+          "welfare_diff_ci95": [
+            94.93486599472233,
+            156.5683136998159
+          ],
+          "distress_diff_pp": -2.0833333333333335,
+          "distress_diff_ci95_pp": [
+            -3.0403645833333335,
+            -1.2152777777777777
+          ],
+          "distress_reduction_pp": 2.0833333333333335
+        }
+      },
+      "mpc_first_bank_history": [
+        {
+          "checkpoint_month": 0.0,
+          "execution_end_month": 12.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.2760416666666667,
+            0.5807291666666666,
+            0.078125,
+            0.06510416666666667
+          ],
+          "planning_objective_mean_iter0": -1665.8995586696267,
+          "planning_objective_mean_last": -2145.888706786796,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 0.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 4.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 4.936009570562426,
+              "equity_share": 0.5892113544863316,
+              "prepay_propensity": 0.408497481565635,
+              "training_budget_share": 0.02670273891063148,
+              "formal_care_share": 0.47587999667870395,
+              "consumption_flexibility": 0.385814133325068,
+              "preventive_spend_share": 0.014366760017245935,
+              "downsize_trigger": 0.5842678867845015,
+              "credit_access_limit": 0.4753280420921212,
+              "rebalance_band": 0.07955003931472923
+            },
+            "1": {
+              "medical_plan": 1.0,
+              "ci_multiple": 0.5,
+              "life_multiple": 9.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 3.458886328490224,
+              "equity_share": 0.6448290626915189,
+              "prepay_propensity": 0.1762661278603825,
+              "training_budget_share": 0.015298707348576437,
+              "formal_care_share": 0.7485122572827487,
+              "consumption_flexibility": 0.6342591292165194,
+              "preventive_spend_share": 0.005292925008222724,
+              "downsize_trigger": 0.5516853010733233,
+              "credit_access_limit": 0.6561538587806632,
+              "rebalance_band": 0.06365217233886224
+            },
+            "2": {
+              "medical_plan": 1.0,
+              "ci_multiple": 0.5,
+              "life_multiple": 5.0,
+              "di_ratio": 0.40000000000000013,
+              "cash_buffer_months": 4.386824279111155,
+              "equity_share": 0.734810869013972,
+              "prepay_propensity": 0.06813488404842885,
+              "training_budget_share": 0.01864928290146452,
+              "formal_care_share": 0.38763336831753603,
+              "consumption_flexibility": 0.7147659298472953,
+              "preventive_spend_share": 0.007708611250758942,
+              "downsize_trigger": 0.5717558467926076,
+              "credit_access_limit": 0.5004440335867487,
+              "rebalance_band": 0.09871903360121465
+            },
+            "3": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 5.0,
+              "di_ratio": 0.4000000000000001,
+              "cash_buffer_months": 3.4098763862454136,
+              "equity_share": 0.5286039484418129,
+              "prepay_propensity": 0.15832708588659683,
+              "training_budget_share": 0.03451437800669319,
+              "formal_care_share": 0.22280317752646833,
+              "consumption_flexibility": 0.7517659443071824,
+              "preventive_spend_share": 0.013122675716543233,
+              "downsize_trigger": 0.6092059389406441,
+              "credit_access_limit": 0.5055881187747464,
+              "rebalance_band": 0.11964889341114646
+            }
+          },
+          "realized_liquid_mean_real": 87636.0903793897,
+          "realized_cum_distress_rate": 0.0078125,
+          "audit_max_abs_err": 8.731149137020111e-11
+        },
+        {
+          "checkpoint_month": 12.0,
+          "execution_end_month": 24.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.5546875,
+            0.12760416666666666,
+            0.2604166666666667,
+            0.057291666666666664
+          ],
+          "planning_objective_mean_iter0": 1043.3971223347808,
+          "planning_objective_mean_last": 450.1254831904125,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 4.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 4.720999839829724,
+              "equity_share": 0.7617182622345702,
+              "prepay_propensity": 0.33742757061977097,
+              "training_budget_share": 0.009503915185348233,
+              "formal_care_share": 0.6644665937413604,
+              "consumption_flexibility": 0.7098801870469049,
+              "preventive_spend_share": 0.010603703436368269,
+              "downsize_trigger": 0.5758807201944494,
+              "credit_access_limit": 0.5938341081491292,
+              "rebalance_band": 0.056295499173329086
+            },
+            "1": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 10.536922645355164,
+              "equity_share": 0.6532138084127267,
+              "prepay_propensity": 0.18978204826124978,
+              "training_budget_share": 0.04602721160993782,
+              "formal_care_share": 0.6223095912319138,
+              "consumption_flexibility": 0.5805446704577748,
+              "preventive_spend_share": 0.0,
+              "downsize_trigger": 0.5356260321566539,
+              "credit_access_limit": 0.776227895427237,
+              "rebalance_band": 0.057650908775323084
+            },
+            "2": {
+              "medical_plan": 0.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 10.0,
+              "di_ratio": 0.3,
+              "cash_buffer_months": 5.237571730704885,
+              "equity_share": 0.5966643852702881,
+              "prepay_propensity": 0.2958336502033885,
+              "training_budget_share": 0.009142255998128984,
+              "formal_care_share": 0.6275489658615004,
+              "consumption_flexibility": 0.489539326235442,
+              "preventive_spend_share": 0.007944955698787629,
+              "downsize_trigger": 0.4199031787471943,
+              "credit_access_limit": 0.5426409974227115,
+              "rebalance_band": 0.10187057394901684
+            },
+            "3": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 4.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 9.321426437313557,
+              "equity_share": 0.6158395518146997,
+              "prepay_propensity": 0.236964137655181,
+              "training_budget_share": 0.04856121127102879,
+              "formal_care_share": 0.6666473295653733,
+              "consumption_flexibility": 0.4669541444445485,
+              "preventive_spend_share": 0.019225363489972128,
+              "downsize_trigger": 0.5908694035533822,
+              "credit_access_limit": 0.6074433490341136,
+              "rebalance_band": 0.14667666421504394
+            }
+          },
+          "realized_liquid_mean_real": 103368.99165060383,
+          "realized_cum_distress_rate": 0.08854166666666667,
+          "audit_max_abs_err": 1.4551915228366852e-10
+        },
+        {
+          "checkpoint_month": 24.0,
+          "execution_end_month": 36.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.22916666666666666,
+            0.19270833333333334,
+            0.08854166666666667,
+            0.4895833333333333
+          ],
+          "planning_objective_mean_iter0": 214.81349310479146,
+          "planning_objective_mean_last": -328.96009451165185,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 3.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 7.630267456461093,
+              "equity_share": 0.43590533122996794,
+              "prepay_propensity": 0.011130145650691634,
+              "training_budget_share": 0.02037149502259482,
+              "formal_care_share": 0.402086486001612,
+              "consumption_flexibility": 0.513915174797373,
+              "preventive_spend_share": 0.020647777562466465,
+              "downsize_trigger": 0.5144777219640574,
+              "credit_access_limit": 0.5293711804851288,
+              "rebalance_band": 0.07868087698547874
+            },
+            "1": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 3.6342736191731233,
+              "equity_share": 0.5675562581942404,
+              "prepay_propensity": 0.0,
+              "training_budget_share": 0.012641780676815956,
+              "formal_care_share": 0.09406557012250703,
+              "consumption_flexibility": 0.6446988630351239,
+              "preventive_spend_share": 0.008046183436796136,
+              "downsize_trigger": 0.48457348773985964,
+              "credit_access_limit": 0.741630670596436,
+              "rebalance_band": 0.060892044754920806
+            },
+            "2": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 5.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 6.882037314296989,
+              "equity_share": 0.7007517301512929,
+              "prepay_propensity": 0.09751213957456654,
+              "training_budget_share": 0.0041847337983120115,
+              "formal_care_share": 0.5683848538124975,
+              "consumption_flexibility": 0.7445667611309339,
+              "preventive_spend_share": 0.016376305746935046,
+              "downsize_trigger": 0.5293809568964637,
+              "credit_access_limit": 0.3463098330285364,
+              "rebalance_band": 0.071943479248613
+            },
+            "3": {
+              "medical_plan": 1.0,
+              "ci_multiple": 0.5,
+              "life_multiple": 8.0,
+              "di_ratio": 0.6,
+              "cash_buffer_months": 2.641091708300273,
+              "equity_share": 0.7022411678945105,
+              "prepay_propensity": 0.1944815011288661,
+              "training_budget_share": 0.006777972577383165,
+              "formal_care_share": 0.5213105874106913,
+              "consumption_flexibility": 0.6676517091587758,
+              "preventive_spend_share": 0.009985860553140104,
+              "downsize_trigger": 0.8155983227516244,
+              "credit_access_limit": 0.6046366162520309,
+              "rebalance_band": 0.10577920772839478
+            }
+          },
+          "realized_liquid_mean_real": 133639.8662346118,
+          "realized_cum_distress_rate": 0.140625,
+          "audit_max_abs_err": 4.656612873077393e-10
+        },
+        {
+          "checkpoint_month": 36.0,
+          "execution_end_month": 48.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.6041666666666666,
+            0.125,
+            0.041666666666666664,
+            0.22916666666666666
+          ],
+          "planning_objective_mean_iter0": 770.9311847577164,
+          "planning_objective_mean_last": 519.4175697810945,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 6.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 8.551357623497594,
+              "equity_share": 0.7517433601137108,
+              "prepay_propensity": 0.04001008587156181,
+              "training_budget_share": 0.0,
+              "formal_care_share": 0.5573068919124554,
+              "consumption_flexibility": 0.6287601399438694,
+              "preventive_spend_share": 0.00934814976336035,
+              "downsize_trigger": 0.5094532691202023,
+              "credit_access_limit": 0.29133435301142085,
+              "rebalance_band": 0.07479675976336554
+            },
+            "1": {
+              "medical_plan": 1.0,
+              "ci_multiple": 0.5,
+              "life_multiple": 3.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 7.281978119391987,
+              "equity_share": 0.753519515375208,
+              "prepay_propensity": 0.10823549103155845,
+              "training_budget_share": 0.009441435939692234,
+              "formal_care_share": 0.6273504693526232,
+              "consumption_flexibility": 0.35676151105698745,
+              "preventive_spend_share": 0.008641743555113145,
+              "downsize_trigger": 0.4688450100024135,
+              "credit_access_limit": 0.22652954619222584,
+              "rebalance_band": 0.07681242432152514
+            },
+            "2": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 4.050981282212011,
+              "equity_share": 0.7242960382413385,
+              "prepay_propensity": 0.41749674102262113,
+              "training_budget_share": 0.032008329615621105,
+              "formal_care_share": 0.5176413499478113,
+              "consumption_flexibility": 0.44437735159184355,
+              "preventive_spend_share": 0.014796895281507643,
+              "downsize_trigger": 0.6168881340641112,
+              "credit_access_limit": 0.8630094253399614,
+              "rebalance_band": 0.13325125365344592
+            },
+            "3": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 7.0,
+              "di_ratio": 0.6,
+              "cash_buffer_months": 6.273428073841679,
+              "equity_share": 0.8353367037409817,
+              "prepay_propensity": 0.20526011913523542,
+              "training_budget_share": 0.01784624650581932,
+              "formal_care_share": 0.7976529329291439,
+              "consumption_flexibility": 0.592597221123536,
+              "preventive_spend_share": 0.027570733110883098,
+              "downsize_trigger": 0.6205626348826866,
+              "credit_access_limit": 0.5465854048168118,
+              "rebalance_band": 0.14543693157320198
+            }
+          },
+          "realized_liquid_mean_real": 165158.81938988212,
+          "realized_cum_distress_rate": 0.19010416666666666,
+          "audit_max_abs_err": 9.313225746154785e-10
+        },
+        {
+          "checkpoint_month": 48.0,
+          "execution_end_month": 60.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.013020833333333334,
+            0.6901041666666666,
+            0.07552083333333333,
+            0.22135416666666666
+          ],
+          "planning_objective_mean_iter0": -8272.638112377062,
+          "planning_objective_mean_last": -8644.133584662286,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 10.0,
+              "di_ratio": 0.30000000000000004,
+              "cash_buffer_months": 7.479997418772648,
+              "equity_share": 0.5434996629747538,
+              "prepay_propensity": 0.03894415568805243,
+              "training_budget_share": 0.004115884940687164,
+              "formal_care_share": 0.6927960598624787,
+              "consumption_flexibility": 0.28580768326130707,
+              "preventive_spend_share": 0.01123244009221473,
+              "downsize_trigger": 0.5247479753437587,
+              "credit_access_limit": 0.47212308431081496,
+              "rebalance_band": 0.1267431565023579
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 4.0,
+              "di_ratio": 0.3,
+              "cash_buffer_months": 4.872416948916751,
+              "equity_share": 0.5400347011563219,
+              "prepay_propensity": 0.3001479588645652,
+              "training_budget_share": 0.01613981785883833,
+              "formal_care_share": 0.9766425529324667,
+              "consumption_flexibility": 0.6194699386554027,
+              "preventive_spend_share": 0.0007547198577518785,
+              "downsize_trigger": 0.6270401960101576,
+              "credit_access_limit": 0.42057648277967746,
+              "rebalance_band": 0.09279808099858981
+            },
+            "2": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 3.0,
+              "di_ratio": 0.6000000000000002,
+              "cash_buffer_months": 3.1867766038252463,
+              "equity_share": 0.45472659283004585,
+              "prepay_propensity": 0.1813010179873561,
+              "training_budget_share": 0.039303664892226524,
+              "formal_care_share": 0.8532774939191153,
+              "consumption_flexibility": 0.21285780707875906,
+              "preventive_spend_share": 0.007949085823437198,
+              "downsize_trigger": 0.5524455362794912,
+              "credit_access_limit": 0.4590514827046035,
+              "rebalance_band": 0.06283817278240991
+            },
+            "3": {
+              "medical_plan": 1.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 7.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 7.271253646555323,
+              "equity_share": 0.6710480209719234,
+              "prepay_propensity": 0.1349837757789142,
+              "training_budget_share": 0.014551597064959879,
+              "formal_care_share": 0.9475660718157752,
+              "consumption_flexibility": 0.26525245337167014,
+              "preventive_spend_share": 0.0,
+              "downsize_trigger": 0.4948267436524656,
+              "credit_access_limit": 0.5814151362707177,
+              "rebalance_band": 0.10570804925066726
+            }
+          },
+          "realized_liquid_mean_real": 195827.74900984296,
+          "realized_cum_distress_rate": 0.2265625,
+          "audit_max_abs_err": 9.313225746154785e-10
+        }
+      ]
+    },
+    "0": {
+      "archetype_id": 0,
+      "name_cn": "城市青年首套房家庭",
+      "horizon_months": 60,
+      "n_banks": 3,
+      "S_per_bank": 384,
+      "total_oos_paths": 1152,
+      "run_mpc": true,
+      "elapsed_seconds": 18.19744086265564,
+      "summary": {
+        "mpc": {
+          "welfare_monthly_eq_mean": 26008.90842222709,
+          "welfare_se": 122.68837369168466,
+          "distress_mean": 0.0,
+          "distress_ci95_halfwidth": 5.774705379690138e-05,
+          "hardship_monthly_eq_mean": 45.01472262582984,
+          "hardship_cvar95_monthly": 298.9317860046536,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.0,
+          "terminal_net_worth_real_median": 2276051.32150593,
+          "audit_max_abs_err": 3.725290298461914e-09
+        },
+        "ce_fixed_vintage": {
+          "welfare_monthly_eq_mean": 26306.112483659395,
+          "welfare_se": 131.03819930058253,
+          "distress_mean": 0.0,
+          "distress_ci95_halfwidth": 5.774705379690138e-05,
+          "hardship_monthly_eq_mean": 52.36988539037265,
+          "hardship_cvar95_monthly": 311.3336063839306,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.0,
+          "terminal_net_worth_real_median": 2341650.6660466394,
+          "audit_max_abs_err": 3.725290298461914e-09
+        },
+        "ce_own_initial_bundle": {
+          "welfare_monthly_eq_mean": 26320.557952535404,
+          "welfare_se": 131.24342187051576,
+          "distress_mean": 0.0,
+          "distress_ci95_halfwidth": 5.774705379690138e-05,
+          "hardship_monthly_eq_mean": 52.55569062040186,
+          "hardship_cvar95_monthly": 314.23857460318277,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.0,
+          "terminal_net_worth_real_median": 2348188.5573834227,
+          "audit_max_abs_err": 3.725290298461914e-09
+        },
+        "planner": {
+          "welfare_monthly_eq_mean": 25849.472197774627,
+          "welfare_se": 120.43590995800892,
+          "distress_mean": 0.0,
+          "distress_ci95_halfwidth": 5.774705379690138e-05,
+          "hardship_monthly_eq_mean": 49.02449954098505,
+          "hardship_cvar95_monthly": 298.77827985920163,
+          "foreclosure_mean": 0.0,
+          "lapses_per_hh_mean": 0.0,
+          "terminal_net_worth_real_median": 2269782.8595286906,
+          "audit_max_abs_err": 3.725290298461914e-09
+        },
+        "naive": {
+          "welfare_monthly_eq_mean": 25860.185270808986,
+          "welfare_se": 119.2956285727202,
+          "distress_mean": 0.0026041666666666665,
+          "distress_ci95_halfwidth": 0.0029430523986623456,
+          "hardship_monthly_eq_mean": 88.0280967415228,
+          "hardship_cvar95_monthly": 865.6748723768522,
+          "foreclosure_mean": 0.001736111111111111,
+          "lapses_per_hh_mean": 0.003472222222222222,
+          "terminal_net_worth_real_median": 2259401.908655852,
+          "audit_max_abs_err": 3.259629011154175e-09
+        }
+      },
+      "paired_vs_planner": {
+        "ce_fixed_vintage_vs_planner": {
+          "welfare_diff_mean_cny_mo": 456.6402858847666,
+          "welfare_diff_ci95": [
+            409.3891723784788,
+            506.6621598680305
+          ],
+          "distress_diff_pp": 0.0,
+          "distress_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "distress_reduction_pp": -0.0
+        },
+        "ce_own_initial_bundle_vs_planner": {
+          "welfare_diff_mean_cny_mo": 471.08575476077385,
+          "welfare_diff_ci95": [
+            422.42706535093345,
+            522.0665552042378
+          ],
+          "distress_diff_pp": 0.0,
+          "distress_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "distress_reduction_pp": -0.0
+        },
+        "mpc_vs_planner": {
+          "welfare_diff_mean_cny_mo": 159.43622445245995,
+          "welfare_diff_ci95": [
+            129.13041469672544,
+            187.60801546355083
+          ],
+          "distress_diff_pp": 0.0,
+          "distress_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "distress_reduction_pp": -0.0
+        }
+      },
+      "mpc_first_bank_history": [
+        {
+          "checkpoint_month": 0.0,
+          "execution_end_month": 12.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.08072916666666667,
+            0.8072916666666666,
+            0.1015625,
+            0.010416666666666666
+          ],
+          "planning_objective_mean_iter0": -29108.84088934964,
+          "planning_objective_mean_last": -29244.06834731797,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 10.0,
+              "di_ratio": 0.30000000000000016,
+              "cash_buffer_months": 1.2163388020533838,
+              "equity_share": 0.7639630660761798,
+              "prepay_propensity": 0.014270671162295289,
+              "training_budget_share": 0.013277328994886548,
+              "formal_care_share": 0.6219401077212927,
+              "consumption_flexibility": 0.46642728498382746,
+              "preventive_spend_share": 0.010592216282270483,
+              "downsize_trigger": 0.4424311479699975,
+              "credit_access_limit": 0.36445473973452586,
+              "rebalance_band": 0.10325153436924414
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 8.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 3.464691780218405,
+              "equity_share": 0.5871127232377429,
+              "prepay_propensity": 0.19540671902706544,
+              "training_budget_share": 0.007143756470191604,
+              "formal_care_share": 0.5684562659773996,
+              "consumption_flexibility": 0.5920157032864929,
+              "preventive_spend_share": 0.0007686010768770808,
+              "downsize_trigger": 0.5951162874616844,
+              "credit_access_limit": 0.3069403286361169,
+              "rebalance_band": 0.12092647181006246
+            },
+            "2": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.4000000000000001,
+              "cash_buffer_months": 8.558068062330452,
+              "equity_share": 0.7666565121999189,
+              "prepay_propensity": 0.16927862986457032,
+              "training_budget_share": 0.005969219053685348,
+              "formal_care_share": 0.45084977900870654,
+              "consumption_flexibility": 0.5424828496658386,
+              "preventive_spend_share": 0.012150278575171458,
+              "downsize_trigger": 0.5717049766169559,
+              "credit_access_limit": 0.09498695478993774,
+              "rebalance_band": 0.057212221110413033
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 3.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.4,
+              "cash_buffer_months": 2.895576031544718,
+              "equity_share": 0.7498205423248986,
+              "prepay_propensity": 0.030003666085243054,
+              "training_budget_share": 0.00021013539903650452,
+              "formal_care_share": 0.7088145877050831,
+              "consumption_flexibility": 0.5739301288473343,
+              "preventive_spend_share": 0.006871753183702565,
+              "downsize_trigger": 0.5132921631636489,
+              "credit_access_limit": 0.1919334841409322,
+              "rebalance_band": 0.0998953709535855
+            }
+          },
+          "realized_liquid_mean_real": 312462.76335765206,
+          "realized_cum_distress_rate": 0.0,
+          "audit_max_abs_err": 1.1641532182693481e-09
+        },
+        {
+          "checkpoint_month": 12.0,
+          "execution_end_month": 24.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.3880208333333333,
+            0.4791666666666667,
+            0.109375,
+            0.0234375
+          ],
+          "planning_objective_mean_iter0": -33855.63898536937,
+          "planning_objective_mean_last": -34042.02879527442,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 7.0,
+              "di_ratio": 0.30000000000000004,
+              "cash_buffer_months": 3.056160693288022,
+              "equity_share": 0.7373722160769718,
+              "prepay_propensity": 0.08029062843868935,
+              "training_budget_share": 0.012341747717956486,
+              "formal_care_share": 0.7562251087581973,
+              "consumption_flexibility": 0.5475935025971489,
+              "preventive_spend_share": 0.00879929908371518,
+              "downsize_trigger": 0.4889734052589912,
+              "credit_access_limit": 0.20720037249841677,
+              "rebalance_band": 0.05915989733423685
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.5,
+              "life_multiple": 7.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 2.266269954656742,
+              "equity_share": 0.5946824902001291,
+              "prepay_propensity": 0.2512721561887945,
+              "training_budget_share": 0.004911881457262052,
+              "formal_care_share": 0.6680916434222574,
+              "consumption_flexibility": 0.5557955742431965,
+              "preventive_spend_share": 0.006793972365237563,
+              "downsize_trigger": 0.5540631476089249,
+              "credit_access_limit": 0.27322873220992167,
+              "rebalance_band": 0.09008539591942742
+            },
+            "2": {
+              "medical_plan": 1.0,
+              "ci_multiple": 3.0,
+              "life_multiple": 12.0,
+              "di_ratio": 0.19999999999999996,
+              "cash_buffer_months": 2.514635914054922,
+              "equity_share": 0.7655230905822973,
+              "prepay_propensity": 0.1882482666089199,
+              "training_budget_share": 0.0,
+              "formal_care_share": 0.5327048086628012,
+              "consumption_flexibility": 0.45409978030491954,
+              "preventive_spend_share": 0.005500211128346864,
+              "downsize_trigger": 0.4961865691277765,
+              "credit_access_limit": 0.4342595601227892,
+              "rebalance_band": 0.12568661697937736
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 10.0,
+              "di_ratio": 0.6000000000000001,
+              "cash_buffer_months": 3.8950492553399183,
+              "equity_share": 0.7067890148706759,
+              "prepay_propensity": 0.10764420807220723,
+              "training_budget_share": 0.02876511355579466,
+              "formal_care_share": 0.7674440131550121,
+              "consumption_flexibility": 0.27993666159037833,
+              "preventive_spend_share": 0.0025682967712524103,
+              "downsize_trigger": 0.4568665650062847,
+              "credit_access_limit": 0.34819148389912624,
+              "rebalance_band": 0.07564203400674578
+            }
+          },
+          "realized_liquid_mean_real": 397917.1823104133,
+          "realized_cum_distress_rate": 0.0,
+          "audit_max_abs_err": 1.862645149230957e-09
+        },
+        {
+          "checkpoint_month": 24.0,
+          "execution_end_month": 36.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.12760416666666666,
+            0.4635416666666667,
+            0.11458333333333333,
+            0.2942708333333333
+          ],
+          "planning_objective_mean_iter0": -33750.673800096585,
+          "planning_objective_mean_last": -33921.45956925498,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 8.634899397613557,
+              "equity_share": 0.6334406301165431,
+              "prepay_propensity": 0.1252553574427204,
+              "training_budget_share": 0.005853717330004507,
+              "formal_care_share": 0.5773439450312301,
+              "consumption_flexibility": 0.6558797055813023,
+              "preventive_spend_share": 0.0,
+              "downsize_trigger": 0.5270178944076064,
+              "credit_access_limit": 0.12337911980357694,
+              "rebalance_band": 0.0905311172711001
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 9.0,
+              "di_ratio": 0.3999999999999999,
+              "cash_buffer_months": 3.09995407812434,
+              "equity_share": 0.6969054529660798,
+              "prepay_propensity": 0.108852490448931,
+              "training_budget_share": 0.031488638467389016,
+              "formal_care_share": 0.7034065302252323,
+              "consumption_flexibility": 0.5763538311235533,
+              "preventive_spend_share": 0.00854277648275986,
+              "downsize_trigger": 0.4708851893288507,
+              "credit_access_limit": 0.4427537782351877,
+              "rebalance_band": 0.026925244101936866
+            },
+            "2": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 7.0,
+              "di_ratio": 0.3000000000000001,
+              "cash_buffer_months": 4.005025017962397,
+              "equity_share": 0.8289125735599995,
+              "prepay_propensity": 0.22356260645304074,
+              "training_budget_share": 0.025300574266623868,
+              "formal_care_share": 0.5474111607748493,
+              "consumption_flexibility": 0.8281985641325685,
+              "preventive_spend_share": 0.018129767668410523,
+              "downsize_trigger": 0.5810349288664599,
+              "credit_access_limit": 0.3668785178071612,
+              "rebalance_band": 0.038020489994397826
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 3.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.29999999999999993,
+              "cash_buffer_months": 4.205490605609042,
+              "equity_share": 0.6354610929124487,
+              "prepay_propensity": 0.21931839045654963,
+              "training_budget_share": 0.026908703936005637,
+              "formal_care_share": 0.7197881218915633,
+              "consumption_flexibility": 0.49314705898138617,
+              "preventive_spend_share": 0.00527363892808043,
+              "downsize_trigger": 0.474843669473584,
+              "credit_access_limit": 0.2999183329654334,
+              "rebalance_band": 0.07580398155824145
+            }
+          },
+          "realized_liquid_mean_real": 499260.6592226569,
+          "realized_cum_distress_rate": 0.0,
+          "audit_max_abs_err": 2.3283064365386963e-09
+        },
+        {
+          "checkpoint_month": 36.0,
+          "execution_end_month": 48.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.7239583333333334,
+            0.14583333333333334,
+            0.125,
+            0.005208333333333333
+          ],
+          "planning_objective_mean_iter0": -47692.218739432115,
+          "planning_objective_mean_last": -47922.49606839962,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.3999999999999999,
+              "cash_buffer_months": 1.5989194841304928,
+              "equity_share": 0.8472449043115864,
+              "prepay_propensity": 0.03601101555163006,
+              "training_budget_share": 0.0070766838327353185,
+              "formal_care_share": 0.4881713744824489,
+              "consumption_flexibility": 0.9188823494308561,
+              "preventive_spend_share": 0.005150779447481343,
+              "downsize_trigger": 0.4913301638925911,
+              "credit_access_limit": 0.6017002565801172,
+              "rebalance_band": 0.12482685228155069
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 6.803554094174968,
+              "equity_share": 0.7607760050018737,
+              "prepay_propensity": 0.1322193324700609,
+              "training_budget_share": 0.009615548572969061,
+              "formal_care_share": 0.573650337903208,
+              "consumption_flexibility": 0.5060780513438292,
+              "preventive_spend_share": 0.008774874219159604,
+              "downsize_trigger": 0.4431717804260296,
+              "credit_access_limit": 0.26502130397424345,
+              "rebalance_band": 0.0812029767521983
+            },
+            "2": {
+              "medical_plan": 3.0,
+              "ci_multiple": 1.0,
+              "life_multiple": 6.0,
+              "di_ratio": 0.30000000000000004,
+              "cash_buffer_months": 4.627971554505385,
+              "equity_share": 0.4487179092665809,
+              "prepay_propensity": 0.06758096175127765,
+              "training_budget_share": 0.03129094076595306,
+              "formal_care_share": 0.4439971649750887,
+              "consumption_flexibility": 0.8018074985889215,
+              "preventive_spend_share": 0.015698798065223205,
+              "downsize_trigger": 0.5192633041228255,
+              "credit_access_limit": 0.6137349406669658,
+              "rebalance_band": 0.03279776187940319
+            },
+            "3": {
+              "medical_plan": 3.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.4,
+              "cash_buffer_months": 7.700651696354323,
+              "equity_share": 0.6683485413170083,
+              "prepay_propensity": 0.13929212679580963,
+              "training_budget_share": 0.017563402028628102,
+              "formal_care_share": 0.7004354685416422,
+              "consumption_flexibility": 0.4332859132368148,
+              "preventive_spend_share": 0.0017579621034435244,
+              "downsize_trigger": 0.47836971218572294,
+              "credit_access_limit": 0.11075911872630062,
+              "rebalance_band": 0.022033577658587773
+            }
+          },
+          "realized_liquid_mean_real": 646722.8423822337,
+          "realized_cum_distress_rate": 0.0,
+          "audit_max_abs_err": 3.259629011154175e-09
+        },
+        {
+          "checkpoint_month": 48.0,
+          "execution_end_month": 60.0,
+          "n_active_clusters": 4.0,
+          "cluster_shares": [
+            0.2552083333333333,
+            0.08854166666666667,
+            0.5729166666666666,
+            0.08333333333333333
+          ],
+          "planning_objective_mean_iter0": -80566.533108457,
+          "planning_objective_mean_last": -80790.04115146503,
+          "chosen_policy_mean_by_cluster": {
+            "0": {
+              "medical_plan": 2.0,
+              "ci_multiple": 2.0,
+              "life_multiple": 8.0,
+              "di_ratio": 0.39999999999999997,
+              "cash_buffer_months": 0.5535238491425023,
+              "equity_share": 0.825623973165375,
+              "prepay_propensity": 0.11032863544998747,
+              "training_budget_share": 0.019286644552693348,
+              "formal_care_share": 0.5505516394557519,
+              "consumption_flexibility": 0.5835532291139298,
+              "preventive_spend_share": 0.015848262902106756,
+              "downsize_trigger": 0.3987408401116447,
+              "credit_access_limit": 0.1627957304842726,
+              "rebalance_band": 0.0655623950951175
+            },
+            "1": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 7.0,
+              "di_ratio": 0.4,
+              "cash_buffer_months": 10.248656308781577,
+              "equity_share": 0.7461908389060273,
+              "prepay_propensity": 0.05713577345896059,
+              "training_budget_share": 0.026096188260248007,
+              "formal_care_share": 1.0,
+              "consumption_flexibility": 0.6840157717060387,
+              "preventive_spend_share": 0.004001446441857616,
+              "downsize_trigger": 0.5882098247509786,
+              "credit_access_limit": 0.4322035077176858,
+              "rebalance_band": 0.11928720115736582
+            },
+            "2": {
+              "medical_plan": 1.0,
+              "ci_multiple": 2.5,
+              "life_multiple": 9.0,
+              "di_ratio": 0.7,
+              "cash_buffer_months": 3.3398877083906697,
+              "equity_share": 0.6832724845327426,
+              "prepay_propensity": 0.2500246331766211,
+              "training_budget_share": 0.0010384777219682524,
+              "formal_care_share": 0.5832609383596594,
+              "consumption_flexibility": 0.5356804334557871,
+              "preventive_spend_share": 0.013127408099837553,
+              "downsize_trigger": 0.6501857583765708,
+              "credit_access_limit": 0.5358149351049775,
+              "rebalance_band": 0.04790954427035611
+            },
+            "3": {
+              "medical_plan": 2.0,
+              "ci_multiple": 1.5,
+              "life_multiple": 10.0,
+              "di_ratio": 0.5,
+              "cash_buffer_months": 7.27125364655532,
+              "equity_share": 0.6710480209719241,
+              "prepay_propensity": 0.13498377577891435,
+              "training_budget_share": 0.014551597064959919,
+              "formal_care_share": 0.9475660718157766,
+              "consumption_flexibility": 0.26525245337166936,
+              "preventive_spend_share": 0.0,
+              "downsize_trigger": 0.4948267436524664,
+              "credit_access_limit": 0.581415136270717,
+              "rebalance_band": 0.10570804925066726
+            }
+          },
+          "realized_liquid_mean_real": 780722.7451043582,
+          "realized_cum_distress_rate": 0.0,
+          "audit_max_abs_err": 3.725290298461914e-09
+        }
+      ]
+    }
+  }
+}

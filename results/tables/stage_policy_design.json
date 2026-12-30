@@ -1,0 +1,3410 @@
+{
+  "curve_level_causal_vs_naive_comparison": {
+    "mean_social_value_advantage_of_eb_aipw_over_naive_pv_per_hh": 595.1193298821536,
+    "fraction_of_positive_budget_points_eb_aipw_beats_naive": 0.6666666666666666,
+    "mean_advantage_of_oracle_over_eb_aipw_pv_per_hh": 1918.5719708320462,
+    "budget_utilization_mean_by_method": {
+      "causal_eb_aipw_fair": 0.7372970324264276,
+      "causal_unshrunk_aipw_fair": 0.9274486034471705,
+      "naive_observational_fair": 0.38938232476821094,
+      "oracle_group_fair": 1.0059314693942525,
+      "causal_eb_no_fairness": 0.7372970324264276,
+      "best_affordable_universal_estimated": 0.27223185305364633
+    },
+    "curve_aggregates": {
+      "causal_eb_aipw_fair": {
+        "mean_holdout_social_value_pv_per_hh": 3318.1015134050954,
+        "mean_holdout_fiscal_cost_pv_per_hh": 7363.71762279837,
+        "mean_holdout_distress_reduction_pp": 0.09434116666666666,
+        "mean_budget_utilization_vs_cap": 0.7372970324264276,
+        "fraction_of_budget_points_within_cap_on_holdout": 1.0,
+        "mean_social_pv_per_1000_cny_realized_fiscal_cost": 506.44250139395723
+      },
+      "causal_unshrunk_aipw_fair": {
+        "mean_holdout_social_value_pv_per_hh": 3967.2370762890223,
+        "mean_holdout_fiscal_cost_pv_per_hh": 8749.48714618019,
+        "mean_holdout_distress_reduction_pp": 0.036193499999999997,
+        "mean_budget_utilization_vs_cap": 0.9274486034471705,
+        "fraction_of_budget_points_within_cap_on_holdout": 1.0,
+        "mean_social_pv_per_1000_cny_realized_fiscal_cost": 506.2659748783091
+      },
+      "naive_observational_fair": {
+        "mean_holdout_social_value_pv_per_hh": 2722.982183522942,
+        "mean_holdout_fiscal_cost_pv_per_hh": 2679.4990932184064,
+        "mean_holdout_distress_reduction_pp": 0.19188750000000002,
+        "mean_budget_utilization_vs_cap": 0.38938232476821094,
+        "fraction_of_budget_points_within_cap_on_holdout": 1.0,
+        "mean_social_pv_per_1000_cny_realized_fiscal_cost": 1014.1556112487388
+      },
+      "oracle_group_fair": {
+        "mean_holdout_social_value_pv_per_hh": 5236.673484237142,
+        "mean_holdout_fiscal_cost_pv_per_hh": 9532.26617984213,
+        "mean_holdout_distress_reduction_pp": 0.13080616666666664,
+        "mean_budget_utilization_vs_cap": 1.0059314693942525,
+        "fraction_of_budget_points_within_cap_on_holdout": 0.5,
+        "mean_social_pv_per_1000_cny_realized_fiscal_cost": 581.0957421067282
+      },
+      "causal_eb_no_fairness": {
+        "mean_holdout_social_value_pv_per_hh": 3318.1015134050954,
+        "mean_holdout_fiscal_cost_pv_per_hh": 7363.71762279837,
+        "mean_holdout_distress_reduction_pp": 0.09434116666666666,
+        "mean_budget_utilization_vs_cap": 0.7372970324264276,
+        "fraction_of_budget_points_within_cap_on_holdout": 1.0,
+        "mean_social_pv_per_1000_cny_realized_fiscal_cost": 506.44250139395723
+      },
+      "best_affordable_universal_estimated": {
+        "mean_holdout_social_value_pv_per_hh": 1798.9081036230882,
+        "mean_holdout_fiscal_cost_pv_per_hh": 3634.3286700576173,
+        "mean_holdout_distress_reduction_pp": 0.043955999999999995,
+        "mean_budget_utilization_vs_cap": 0.27223185305364633,
+        "fraction_of_budget_points_within_cap_on_holdout": 1.0,
+        "mean_social_pv_per_1000_cny_realized_fiscal_cost": 247.48836262992265
+      }
+    }
+  },
+  "horizon_months": 60,
+  "design_sample_n": 4800,
+  "holdout_sample_n": 3200,
+  "strata_count": 12,
+  "strata_labels": [
+    "低收入层·较高流动缓冲·低健康/照护脆弱",
+    "低收入层·较高流动缓冲·高健康/照护脆弱",
+    "低收入层·低流动缓冲·低健康/照护脆弱",
+    "低收入层·低流动缓冲·高健康/照护脆弱",
+    "中收入层·较高流动缓冲·低健康/照护脆弱",
+    "中收入层·较高流动缓冲·高健康/照护脆弱",
+    "中收入层·低流动缓冲·低健康/照护脆弱",
+    "中收入层·低流动缓冲·高健康/照护脆弱",
+    "高收入层·较高流动缓冲·低健康/照护脆弱",
+    "高收入层·较高流动缓冲·高健康/照护脆弱",
+    "高收入层·低流动缓冲·低健康/照护脆弱",
+    "高收入层·低流动缓冲·高健康/照护脆弱"
+  ],
+  "strata_weights_design": [
+    0.0,
+    0.0,
+    0.13395833333333335,
+    0.149375,
+    0.13208333333333333,
+    0.014791666666666667,
+    0.13083333333333333,
+    0.014791666666666667,
+    0.105625,
+    0.31854166666666667,
+    0.0,
+    0.0
+  ],
+  "take_up_probabilities_by_group_option": [
+    [
+      1.0,
+      0.7392,
+      0.6552,
+      0.6215999999999999,
+      0.7223999999999999,
+      0.48719999999999997
+    ],
+    [
+      1.0,
+      0.7392,
+      0.6552,
+      0.6713279999999999,
+      0.7223999999999999,
+      0.48719999999999997
+    ],
+    [
+      1.0,
+      0.7392,
+      0.6552,
+      0.6215999999999999,
+      0.7223999999999999,
+      0.48719999999999997
+    ],
+    [
+      1.0,
+      0.7392,
+      0.6552,
+      0.6713279999999999,
+      0.7223999999999999,
+      0.48719999999999997
+    ],
+    [
+      1.0,
+      0.8271999999999999,
+      0.7332,
+      0.6956,
+      0.8083999999999999,
+      0.5451999999999999
+    ],
+    [
+      1.0,
+      0.8271999999999999,
+      0.7332,
+      0.751248,
+      0.8083999999999999,
+      0.5451999999999999
+    ],
+    [
+      1.0,
+      0.8271999999999999,
+      0.7332,
+      0.6956,
+      0.8083999999999999,
+      0.5451999999999999
+    ],
+    [
+      1.0,
+      0.8271999999999999,
+      0.7332,
+      0.751248,
+      0.8083999999999999,
+      0.5451999999999999
+    ],
+    [
+      1.0,
+      0.88,
+      0.78,
+      0.74,
+      0.86,
+      0.58
+    ],
+    [
+      1.0,
+      0.88,
+      0.78,
+      0.7992,
+      0.86,
+      0.58
+    ],
+    [
+      1.0,
+      0.88,
+      0.78,
+      0.74,
+      0.86,
+      0.58
+    ],
+    [
+      1.0,
+      0.88,
+      0.78,
+      0.7992,
+      0.86,
+      0.58
+    ]
+  ],
+  "reference_budget_universal_comprehensive_pv_per_hh_cny": 18968.86136116524,
+  "social_welfare_shadow_lump_per_averted_distress_pv_cny": 200000.0,
+  "cost_budget_ucb_z_for_estimated_methods": 1.2815515655446004,
+  "cost_budget_model_note": "Deployable MILP methods (EB-AIPW, unshrunk AIPW, naive, no-fairness EB) all enforce the same inner-approximated 90% chance-budget constraint via upper-confidence group cost coefficients mean + z*SE. Oracle benchmark uses exact group mean costs and is an idealized upper bound, not a deployable rule.",
+  "reference_budget_40pct_key_summary_on_holdout": {
+    "causal_eb_aipw_fair": {
+      "holdout_social_value_pv_per_hh": 3500.6084251950333,
+      "holdout_welfare_gain_cny_month": 58.240540733783874,
+      "holdout_distress_reduction_pp": 0.10494949999999999,
+      "holdout_fiscal_cost_pv_per_hh": 6933.386176019757,
+      "vulnerable_offer_coverage": 1.0,
+      "lowest_income_welfare_gain_cny_month": 43.66874618132147,
+      "groups_harmed": 0,
+      "holdout_cost_to_budget_cap_ratio": 0.9137852351821192,
+      "social_value_per_1000_cny_fiscal_cost": 504.89159788942044,
+      "assignment_by_group": [
+        5,
+        5,
+        3,
+        3,
+        3,
+        2,
+        3,
+        5,
+        0,
+        3,
+        5,
+        5
+      ]
+    },
+    "causal_unshrunk_aipw_fair": {
+      "holdout_social_value_pv_per_hh": 3504.3204081192844,
+      "holdout_welfare_gain_cny_month": 58.90931273211253,
+      "holdout_distress_reduction_pp": 0.08791199999999999,
+      "holdout_fiscal_cost_pv_per_hh": 6961.187294587945,
+      "vulnerable_offer_coverage": 0.9562113279390766,
+      "lowest_income_welfare_gain_cny_month": 43.66874618132147,
+      "groups_harmed": 0,
+      "holdout_cost_to_budget_cap_ratio": 0.9174492820164095,
+      "social_value_per_1000_cny_fiscal_cost": 503.4084359206595,
+      "assignment_by_group": [
+        5,
+        5,
+        3,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        3,
+        5,
+        5
+      ]
+    },
+    "naive_observational_fair": {
+      "holdout_social_value_pv_per_hh": 2853.8643845895003,
+      "holdout_welfare_gain_cny_month": 43.317273813611926,
+      "holdout_distress_reduction_pp": 0.20317500000000002,
+      "holdout_fiscal_cost_pv_per_hh": 2785.1643070687587,
+      "vulnerable_offer_coverage": 0.4883388862446454,
+      "lowest_income_welfare_gain_cny_month": 124.65141875459834,
+      "groups_harmed": 0,
+      "holdout_cost_to_budget_cap_ratio": 0.36707057082124045,
+      "social_value_per_1000_cny_fiscal_cost": 1024.666436140367,
+      "assignment_by_group": [
+        3,
+        3,
+        4,
+        4,
+        2,
+        4,
+        3,
+        2,
+        3,
+        0,
+        5,
+        3
+      ]
+    },
+    "oracle_group_fair": {
+      "holdout_social_value_pv_per_hh": 5035.690308872467,
+      "holdout_welfare_gain_cny_month": 83.98440512903596,
+      "holdout_distress_reduction_pp": 0.1452,
+      "holdout_fiscal_cost_pv_per_hh": 8066.679075517693,
+      "vulnerable_offer_coverage": 1.0,
+      "lowest_income_welfare_gain_cny_month": 139.05431366227955,
+      "groups_harmed": 0,
+      "holdout_cost_to_budget_cap_ratio": 1.0631475081620507,
+      "social_value_per_1000_cny_fiscal_cost": 624.2581689106422,
+      "assignment_by_group": [
+        5,
+        5,
+        5,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        3,
+        5,
+        5
+      ]
+    },
+    "causal_eb_no_fairness": {
+      "holdout_social_value_pv_per_hh": 3500.6084251950333,
+      "holdout_welfare_gain_cny_month": 58.240540733783874,
+      "holdout_distress_reduction_pp": 0.10494949999999999,
+      "holdout_fiscal_cost_pv_per_hh": 6933.386176019757,
+      "vulnerable_offer_coverage": 1.0,
+      "lowest_income_welfare_gain_cny_month": 43.66874618132147,
+      "groups_harmed": 0,
+      "holdout_cost_to_budget_cap_ratio": 0.9137852351821192,
+      "social_value_per_1000_cny_fiscal_cost": 504.89159788942044,
+      "assignment_by_group": [
+        5,
+        5,
+        3,
+        3,
+        3,
+        2,
+        3,
+        5,
+        0,
+        3,
+        5,
+        5
+      ]
+    },
+    "best_affordable_universal_estimated": {
+      "holdout_social_value_pv_per_hh": 0.0,
+      "holdout_welfare_gain_cny_month": 0.0,
+      "holdout_distress_reduction_pp": 0.0,
+      "holdout_fiscal_cost_pv_per_hh": 0.0,
+      "vulnerable_offer_coverage": 0.0,
+      "lowest_income_welfare_gain_cny_month": 0.0,
+      "groups_harmed": 0,
+      "holdout_cost_to_budget_cap_ratio": 0.0,
+      "social_value_per_1000_cny_fiscal_cost": 0.0,
+      "assignment_by_group": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "budget_allocation_curve": [
+    {
+      "budget_ratio_to_universal_comprehensive": 0.0,
+      "budget_pv_cny_per_household": 0.0,
+      "chosen_universal_option": 0,
+      "feasible_universal_options": [
+        0
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "budget_ratio_to_universal_comprehensive": 0.15,
+      "budget_pv_cny_per_household": 2845.329204174786,
+      "chosen_universal_option": 0,
+      "feasible_universal_options": [
+        0
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 19.40292208732701,
+          "distress_reduction_vs_status_quo_pp": 0.07997449999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 2016.1907417779375,
+          "social_value_pv_per_hh_cny": 1256.2537008946204,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            0,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            0,
+            2033,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 30.849102649802347,
+          "distress_reduction_vs_status_quo_pp": 0.130662,
+          "mean_fiscal_cost_pv_per_hh_cny": 2644.4423662129307,
+          "social_value_pv_per_hh_cny": 2004.3612652709098,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 82.50365937735948,
+          "lowest_income_tercile_distress_reduction_pp": 0.44766423982869374,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            4,
+            3,
+            2,
+            2,
+            3,
+            2,
+            3,
+            0,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.1496875,
+            0.368125,
+            0.14625,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            479,
+            1178,
+            468,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            82.10380339368622,
+            82.90523148113431,
+            20.155593598246643,
+            22.57615273012532,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 31.816039628940345,
+          "distress_reduction_vs_status_quo_pp": 0.13545,
+          "mean_fiscal_cost_pv_per_hh_cny": 2151.173023966646,
+          "social_value_pv_per_hh_cny": 2068.57117819015,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 85.81650555856031,
+          "lowest_income_tercile_distress_reduction_pp": 0.46406852248394,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            3,
+            4,
+            2,
+            2,
+            3,
+            2,
+            3,
+            0,
+            5,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.1496875,
+            0.36875,
+            0.145625,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            479,
+            1180,
+            466,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            167.38164190675897,
+            20.155593598246643,
+            22.57615273012532,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 24.456361848981874,
+          "distress_reduction_vs_status_quo_pp": 0.08981199999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 2740.804975076822,
+          "social_value_pv_per_hh_cny": 1561.4583619145208,
+          "vulnerable_active_offer_coverage": 0.7772489290813898,
+          "overall_active_offer_share": 0.5103125,
+          "lowest_income_tercile_welfare_gain_cny_month": 41.363852109431036,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": -3.712223272542564e-14,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            0,
+            3,
+            0,
+            2,
+            0,
+            4,
+            0,
+            4,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.4896875,
+            0.0,
+            0.0134375,
+            0.145625,
+            0.35125,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1567,
+            0,
+            43,
+            466,
+            1124,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            82.90523148113431,
+            0.0,
+            22.57615273012532,
+            0.0,
+            -3.712223272542564e-14,
+            0.0,
+            35.958833003849314,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 19.40292208732701,
+          "distress_reduction_vs_status_quo_pp": 0.07997449999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 2016.1907417779375,
+          "social_value_pv_per_hh_cny": 1256.2537008946204,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            0,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            0,
+            2033,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "budget_ratio_to_universal_comprehensive": 0.25,
+      "budget_pv_cny_per_household": 4742.21534029131,
+      "chosen_universal_option": 0,
+      "feasible_universal_options": [
+        0
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 19.40292208732701,
+          "distress_reduction_vs_status_quo_pp": 0.07997449999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 2016.1907417779375,
+          "social_value_pv_per_hh_cny": 1256.2537008946204,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            0,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            0,
+            2033,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 41.77586396547285,
+          "distress_reduction_vs_status_quo_pp": -0.04753750000000001,
+          "mean_fiscal_cost_pv_per_hh_cny": 4464.729261900815,
+          "social_value_pv_per_hh_cny": 2265.3465820253004,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 113.30458159728249,
+          "lowest_income_tercile_distress_reduction_pp": -0.22124197002141324,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            1,
+            2,
+            2,
+            5,
+            3,
+            5,
+            3,
+            0,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.14625,
+            0.2665625,
+            0.2225,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            468,
+            853,
+            712,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            130.4977614700327,
+            96.03761125297544,
+            20.155593598246643,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 43.317273813611926,
+          "distress_reduction_vs_status_quo_pp": 0.20317500000000002,
+          "mean_fiscal_cost_pv_per_hh_cny": 2785.1643070687587,
+          "social_value_pv_per_hh_cny": 2853.8643845895003,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 124.65141875459834,
+          "lowest_income_tercile_distress_reduction_pp": 0.6961027837259101,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            4,
+            4,
+            2,
+            4,
+            3,
+            2,
+            3,
+            0,
+            5,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.13625,
+            0.2225,
+            0.3053125,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            436,
+            712,
+            977,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            82.10380339368622,
+            167.38164190675897,
+            20.155593598246643,
+            34.95151240104547,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 55.82284333715621,
+          "distress_reduction_vs_status_quo_pp": 0.1641375,
+          "mean_fiscal_cost_pv_per_hh_cny": 4714.659295625177,
+          "social_value_pv_per_hh_cny": 3482.3795875662317,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 0.6565625,
+          "lowest_income_tercile_welfare_gain_cny_month": 139.05431366227955,
+          "lowest_income_tercile_distress_reduction_pp": 0.41190578158458235,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            5,
+            4,
+            0,
+            1,
+            0,
+            5,
+            0,
+            4,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3434375,
+            0.0134375,
+            0.0,
+            0.0,
+            0.4815625,
+            0.1615625
+          ],
+          "assignment_counts_holdout": [
+            1099,
+            43,
+            0,
+            0,
+            1541,
+            517
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            110.84804237610985,
+            167.38164190675897,
+            0.0,
+            129.1670453803874,
+            0.0,
+            92.78451607828801,
+            0.0,
+            35.958833003849314,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 19.40292208732701,
+          "distress_reduction_vs_status_quo_pp": 0.07997449999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 2016.1907417779375,
+          "social_value_pv_per_hh_cny": 1256.2537008946204,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            0,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            0,
+            2033,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "budget_ratio_to_universal_comprehensive": 0.4,
+      "budget_pv_cny_per_household": 7587.544544466096,
+      "chosen_universal_option": 0,
+      "feasible_universal_options": [
+        0,
+        4
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 58.240540733783874,
+          "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 6933.386176019757,
+          "social_value_pv_per_hh_cny": 3500.6084251950333,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 0.9034375,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            2,
+            3,
+            5,
+            0,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0965625,
+            0.0,
+            0.0134375,
+            0.8746875,
+            0.0,
+            0.0153125
+          ],
+          "assignment_counts_holdout": [
+            309,
+            0,
+            43,
+            2799,
+            0,
+            49
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            22.57615273012532,
+            3.594992926697868,
+            92.78451607828801,
+            0.0,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 58.90931273211253,
+          "distress_reduction_vs_status_quo_pp": 0.08791199999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 6961.187294587945,
+          "social_value_pv_per_hh_cny": 3504.3204081192844,
+          "vulnerable_active_offer_coverage": 0.9562113279390766,
+          "overall_active_offer_share": 0.8503125,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": -9.027242697498047e-15,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            0,
+            0,
+            4,
+            0,
+            3,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.1496875,
+            0.0,
+            0.0,
+            0.724375,
+            0.1259375,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            479,
+            0,
+            0,
+            2318,
+            403,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            0.0,
+            0.0,
+            -9.027242697498047e-15,
+            0.0,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 43.317273813611926,
+          "distress_reduction_vs_status_quo_pp": 0.20317500000000002,
+          "mean_fiscal_cost_pv_per_hh_cny": 2785.1643070687587,
+          "social_value_pv_per_hh_cny": 2853.8643845895003,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 124.65141875459834,
+          "lowest_income_tercile_distress_reduction_pp": 0.6961027837259101,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            4,
+            4,
+            2,
+            4,
+            3,
+            2,
+            3,
+            0,
+            5,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.13625,
+            0.2225,
+            0.3053125,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            436,
+            712,
+            977,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            82.10380339368622,
+            167.38164190675897,
+            20.155593598246643,
+            34.95151240104547,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 83.98440512903596,
+          "distress_reduction_vs_status_quo_pp": 0.1452,
+          "mean_fiscal_cost_pv_per_hh_cny": 8066.679075517693,
+          "social_value_pv_per_hh_cny": 5035.690308872467,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 0.6565625,
+          "lowest_income_tercile_welfare_gain_cny_month": 139.05431366227955,
+          "lowest_income_tercile_distress_reduction_pp": 0.41190578158458235,
+          "min_group_welfare_change_cny_month": -3.712223272542564e-14,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            5,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.3434375,
+            0.0,
+            0.0,
+            0.3359375,
+            0.174375,
+            0.14625
+          ],
+          "assignment_counts_holdout": [
+            1099,
+            0,
+            0,
+            1075,
+            558,
+            468
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            110.84804237610985,
+            167.38164190675897,
+            0.0,
+            34.95151240104547,
+            0.0,
+            -3.712223272542564e-14,
+            0.0,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 58.240540733783874,
+          "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 6933.386176019757,
+          "social_value_pv_per_hh_cny": 3500.6084251950333,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 0.9034375,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            2,
+            3,
+            5,
+            0,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0965625,
+            0.0,
+            0.0134375,
+            0.8746875,
+            0.0,
+            0.0153125
+          ],
+          "assignment_counts_holdout": [
+            309,
+            0,
+            43,
+            2799,
+            0,
+            49
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            22.57615273012532,
+            3.594992926697868,
+            92.78451607828801,
+            0.0,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 0.0,
+          "distress_reduction_vs_status_quo_pp": 0.0,
+          "mean_fiscal_cost_pv_per_hh_cny": 0.0,
+          "social_value_pv_per_hh_cny": 0.0,
+          "vulnerable_active_offer_coverage": 0.0,
+          "overall_active_offer_share": 0.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 0.0,
+          "lowest_income_tercile_distress_reduction_pp": 0.0,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "population_share_by_instrument": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            3200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "budget_ratio_to_universal_comprehensive": 0.55,
+      "budget_pv_cny_per_household": 10432.873748640883,
+      "chosen_universal_option": 3,
+      "feasible_universal_options": [
+        0,
+        3,
+        4
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 62.3311884682961,
+          "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 7511.6168422261835,
+          "social_value_pv_per_hh_cny": 3731.738371543619,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            0.97125,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            3108,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 84.70413034644193,
+          "distress_reduction_vs_status_quo_pp": -0.0225625,
+          "mean_fiscal_cost_pv_per_hh_cny": 9960.15536234906,
+          "social_value_pv_per_hh_cny": 4740.831252674298,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 113.30458159728249,
+          "lowest_income_tercile_distress_reduction_pp": -0.22124197002141324,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            1,
+            2,
+            2,
+            5,
+            3,
+            5,
+            3,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.14625,
+            0.2665625,
+            0.5584375,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            468,
+            853,
+            1787,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            130.4977614700327,
+            96.03761125297544,
+            20.155593598246643,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 43.317273813611926,
+          "distress_reduction_vs_status_quo_pp": 0.20317500000000002,
+          "mean_fiscal_cost_pv_per_hh_cny": 2785.1643070687587,
+          "social_value_pv_per_hh_cny": 2853.8643845895003,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 124.65141875459834,
+          "lowest_income_tercile_distress_reduction_pp": 0.6961027837259101,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            4,
+            4,
+            2,
+            4,
+            3,
+            2,
+            3,
+            0,
+            5,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.13625,
+            0.2225,
+            0.3053125,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            436,
+            712,
+            977,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            82.10380339368622,
+            167.38164190675897,
+            20.155593598246643,
+            34.95151240104547,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 103.39229644339362,
+          "distress_reduction_vs_status_quo_pp": 0.17104999999999998,
+          "mean_fiscal_cost_pv_per_hh_cny": 10887.273320842776,
+          "social_value_pv_per_hh_cny": 6183.97578123692,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 139.05431366227955,
+          "lowest_income_tercile_distress_reduction_pp": 0.41190578158458235,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            5,
+            1,
+            3,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0153125,
+            0.0,
+            0.4459375,
+            0.2665625,
+            0.2721875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            49,
+            0,
+            1427,
+            853,
+            871
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            110.84804237610985,
+            167.38164190675897,
+            47.692471841522966,
+            25.224227112171977,
+            62.509208632053415,
+            173.93037554437365,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 62.3311884682961,
+          "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 7511.6168422261835,
+          "social_value_pv_per_hh_cny": 3731.738371543619,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            0.97125,
+            0.0,
+            0.02875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            3108,
+            0,
+            92
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 60.56404585919947,
+          "distress_reduction_vs_status_quo_pp": 0.08791199999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 7268.657340115235,
+          "social_value_pv_per_hh_cny": 3597.8162072461764,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            3200,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            25.224227112171977,
+            3.594992926697868,
+            30.919410212922788,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "budget_ratio_to_universal_comprehensive": 0.75,
+      "budget_pv_cny_per_household": 14226.64602087393,
+      "chosen_universal_option": 3,
+      "feasible_universal_options": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 86.46906107048082,
+          "distress_reduction_vs_status_quo_pp": 0.09809949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 12852.460617494206,
+          "social_value_pv_per_hh_cny": 5081.877440951339,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            5,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.3646875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            2033,
+            0,
+            1167
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            199.6387392986904,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 88.51704348659305,
+          "distress_reduction_vs_status_quo_pp": 0.09809949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 13165.409454413322,
+          "social_value_pv_per_hh_cny": 5197.59262756232,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            2,
+            5,
+            3,
+            5,
+            3,
+            5,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.1209375,
+            0.514375,
+            0.0,
+            0.3646875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            387,
+            1646,
+            0,
+            1167
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            20.155593598246643,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            199.6387392986904,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 43.317273813611926,
+          "distress_reduction_vs_status_quo_pp": 0.20317500000000002,
+          "mean_fiscal_cost_pv_per_hh_cny": 2785.1643070687587,
+          "social_value_pv_per_hh_cny": 2853.8643845895003,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 124.65141875459834,
+          "lowest_income_tercile_distress_reduction_pp": 0.6961027837259101,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            4,
+            4,
+            2,
+            4,
+            3,
+            2,
+            3,
+            0,
+            5,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.13625,
+            0.2225,
+            0.3053125,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            436,
+            712,
+            977,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            82.10380339368622,
+            167.38164190675897,
+            20.155593598246643,
+            34.95151240104547,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 123.77506201865708,
+          "distress_reduction_vs_status_quo_pp": 0.11172499999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 14360.36466788706,
+          "social_value_pv_per_hh_cny": 7216.99363914114,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 164.0923847225502,
+          "lowest_income_tercile_distress_reduction_pp": 0.20865096359743038,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            5,
+            5,
+            1,
+            1,
+            5,
+            1,
+            3,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.1496875,
+            0.0,
+            0.4325,
+            0.0,
+            0.4178125
+          ],
+          "assignment_counts_holdout": [
+            0,
+            479,
+            0,
+            1384,
+            0,
+            1337
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            110.84804237610985,
+            217.56524355974787,
+            144.25513407670914,
+            129.1670453803874,
+            62.509208632053415,
+            173.93037554437365,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 86.46906107048082,
+          "distress_reduction_vs_status_quo_pp": 0.09809949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 12852.460617494206,
+          "social_value_pv_per_hh_cny": 5081.877440951339,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            5,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.3646875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            2033,
+            0,
+            1167
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            199.6387392986904,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 60.56404585919947,
+          "distress_reduction_vs_status_quo_pp": 0.08791199999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 7268.657340115235,
+          "social_value_pv_per_hh_cny": 3597.8162072461764,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            3200,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            25.224227112171977,
+            3.594992926697868,
+            30.919410212922788,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "budget_ratio_to_universal_comprehensive": 0.9,
+      "budget_pv_cny_per_household": 17071.975225048718,
+      "chosen_universal_option": 3,
+      "feasible_universal_options": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "holdout_performance": {
+        "causal_eb_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 86.46906107048082,
+          "distress_reduction_vs_status_quo_pp": 0.09809949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 12852.460617494206,
+          "social_value_pv_per_hh_cny": 5081.877440951339,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            5,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.3646875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            2033,
+            0,
+            1167
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            199.6387392986904,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_unshrunk_aipw_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 108.84200294862667,
+          "distress_reduction_vs_status_quo_pp": -0.029412500000000005,
+          "mean_fiscal_cost_pv_per_hh_cny": 15300.999137617084,
+          "social_value_pv_per_hh_cny": 6090.97032208202,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 113.30458159728249,
+          "lowest_income_tercile_distress_reduction_pp": -0.22124197002141324,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            1,
+            2,
+            2,
+            5,
+            3,
+            5,
+            3,
+            5,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.14625,
+            0.2665625,
+            0.2225,
+            0.0,
+            0.3646875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            468,
+            853,
+            712,
+            0,
+            1167
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            130.4977614700327,
+            96.03761125297544,
+            20.155593598246643,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            199.6387392986904,
+            0.0,
+            0.0
+          ]
+        },
+        "naive_observational_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 43.317273813611926,
+          "distress_reduction_vs_status_quo_pp": 0.20317500000000002,
+          "mean_fiscal_cost_pv_per_hh_cny": 2785.1643070687587,
+          "social_value_pv_per_hh_cny": 2853.8643845895003,
+          "vulnerable_active_offer_coverage": 0.4883388862446454,
+          "overall_active_offer_share": 0.6640625,
+          "lowest_income_tercile_welfare_gain_cny_month": 124.65141875459834,
+          "lowest_income_tercile_distress_reduction_pp": 0.6961027837259101,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            4,
+            4,
+            2,
+            4,
+            3,
+            2,
+            3,
+            0,
+            5,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.3359375,
+            0.0,
+            0.13625,
+            0.2225,
+            0.3053125,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            1075,
+            0,
+            436,
+            712,
+            977,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            82.10380339368622,
+            167.38164190675897,
+            20.155593598246643,
+            34.95151240104547,
+            3.594992926697868,
+            22.16734267822224,
+            33.50401097186017,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_group_fair": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 136.87502395582743,
+          "distress_reduction_vs_status_quo_pp": 0.1029125,
+          "mean_fiscal_cost_pv_per_hh_cny": 16423.815744103253,
+          "social_value_pv_per_hh_cny": 7939.543226691572,
+          "vulnerable_active_offer_coverage": 0.9795335554497858,
+          "overall_active_offer_share": 0.9865625,
+          "lowest_income_tercile_welfare_gain_cny_month": 164.0923847225502,
+          "lowest_income_tercile_distress_reduction_pp": 0.20865096359743038,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            5,
+            5,
+            1,
+            0,
+            5,
+            5,
+            1,
+            3,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0134375,
+            0.2175,
+            0.0,
+            0.3359375,
+            0.0,
+            0.433125
+          ],
+          "assignment_counts_holdout": [
+            43,
+            696,
+            0,
+            1075,
+            0,
+            1386
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            110.84804237610985,
+            217.56524355974787,
+            144.25513407670914,
+            0.0,
+            62.509208632053415,
+            92.78451607828801,
+            200.00953933477285,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        },
+        "causal_eb_no_fairness": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 86.46906107048082,
+          "distress_reduction_vs_status_quo_pp": 0.09809949999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 12852.460617494206,
+          "social_value_pv_per_hh_cny": 5081.877440951339,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            5,
+            5,
+            3,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            5,
+            5,
+            5
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            0.6353125,
+            0.0,
+            0.3646875
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            2033,
+            0,
+            1167
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            86.23506808208617,
+            3.594992926697868,
+            92.78451607828801,
+            33.50401097186017,
+            199.6387392986904,
+            0.0,
+            0.0
+          ]
+        },
+        "best_affordable_universal_estimated": {
+          "mean_welfare_gain_vs_status_quo_cny_month": 60.56404585919947,
+          "distress_reduction_vs_status_quo_pp": 0.08791199999999999,
+          "mean_fiscal_cost_pv_per_hh_cny": 7268.657340115235,
+          "social_value_pv_per_hh_cny": 3597.8162072461764,
+          "vulnerable_active_offer_coverage": 1.0,
+          "overall_active_offer_share": 1.0,
+          "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+          "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+          "min_group_welfare_change_cny_month": 0.0,
+          "n_groups_with_negative_welfare_gain": 0,
+          "instrument_assignment_by_group": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "population_share_by_instrument": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "assignment_counts_holdout": [
+            0,
+            0,
+            0,
+            3200,
+            0,
+            0
+          ],
+          "group_welfare_gain_cny_month": [
+            0.0,
+            0.0,
+            4.599938169114641,
+            82.90523148113431,
+            3.2213720696701165,
+            25.224227112171977,
+            3.594992926697868,
+            30.919410212922788,
+            33.50401097186017,
+            127.7864673666056,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "price_of_fairness": [
+    {
+      "budget_ratio": 0.0,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    },
+    {
+      "budget_ratio": 0.15,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    },
+    {
+      "budget_ratio": 0.25,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    },
+    {
+      "budget_ratio": 0.4,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    },
+    {
+      "budget_ratio": 0.55,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    },
+    {
+      "budget_ratio": 0.75,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    },
+    {
+      "budget_ratio": 0.9,
+      "design_estimated_price_pv_per_hh": 0.0,
+      "holdout_realized_fairness_welfare_cost_pv_per_hh": 0.0,
+      "extra_vulnerable_coverage_from_fairness": 0.0,
+      "extra_low_income_welfare_gain_cny_month": 0.0
+    }
+  ],
+  "empirical_bayes_shrinkage_diagnostics": {
+    "1": {
+      "prior_mean": 5747.0134816130485,
+      "observed_var": 3779657954.493065,
+      "noise_var": 5860318903.630546,
+      "signal_tau2": 0.0,
+      "mean_shrink_factor": 0.0
+    },
+    "2": {
+      "prior_mean": 20142.25531177228,
+      "observed_var": 3014653781.17905,
+      "noise_var": 8798717702.535748,
+      "signal_tau2": 0.0,
+      "mean_shrink_factor": 0.0
+    },
+    "3": {
+      "prior_mean": 44799.27941915377,
+      "observed_var": 1616868143.0825114,
+      "noise_var": 5236098400.329106,
+      "signal_tau2": 0.0,
+      "mean_shrink_factor": 0.0
+    },
+    "4": {
+      "prior_mean": -32393.24832272159,
+      "observed_var": 3145980468.1300764,
+      "noise_var": 4480960114.721559,
+      "signal_tau2": 0.0,
+      "mean_shrink_factor": 0.0
+    },
+    "5": {
+      "prior_mean": 70986.12400187078,
+      "observed_var": 19412087491.716904,
+      "noise_var": 10601708335.008446,
+      "signal_tau2": 8810379156.708458,
+      "mean_shrink_factor": 0.5592950059444273
+    }
+  },
+  "shadow_price_sensitivity": [
+    {
+      "shadow_lump_pv_cny": 0.0,
+      "holdout_eval_at_own_shadow": {
+        "mean_welfare_gain_vs_status_quo_cny_month": 58.240540733783874,
+        "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+        "mean_fiscal_cost_pv_per_hh_cny": 6933.386176019757,
+        "social_value_pv_per_hh_cny": 3290.7094251950334,
+        "vulnerable_active_offer_coverage": 1.0,
+        "overall_active_offer_share": 0.9034375,
+        "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+        "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+        "min_group_welfare_change_cny_month": 0.0,
+        "n_groups_with_negative_welfare_gain": 0,
+        "instrument_assignment_by_group": [
+          5,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          0,
+          3,
+          5,
+          5
+        ],
+        "population_share_by_instrument": [
+          0.0965625,
+          0.0,
+          0.0134375,
+          0.8746875,
+          0.0,
+          0.0153125
+        ],
+        "assignment_counts_holdout": [
+          309,
+          0,
+          43,
+          2799,
+          0,
+          49
+        ],
+        "group_welfare_gain_cny_month": [
+          0.0,
+          0.0,
+          4.599938169114641,
+          82.90523148113431,
+          3.2213720696701165,
+          22.57615273012532,
+          3.594992926697868,
+          92.78451607828801,
+          0.0,
+          127.7864673666056,
+          0.0,
+          0.0
+        ],
+        "social_value_evaluated_at_base_shadow_pv": 3500.6084251950333
+      }
+    },
+    {
+      "shadow_lump_pv_cny": 100000.0,
+      "holdout_eval_at_own_shadow": {
+        "mean_welfare_gain_vs_status_quo_cny_month": 58.240540733783874,
+        "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+        "mean_fiscal_cost_pv_per_hh_cny": 6933.386176019757,
+        "social_value_pv_per_hh_cny": 3395.6589251950336,
+        "vulnerable_active_offer_coverage": 1.0,
+        "overall_active_offer_share": 0.9034375,
+        "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+        "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+        "min_group_welfare_change_cny_month": 0.0,
+        "n_groups_with_negative_welfare_gain": 0,
+        "instrument_assignment_by_group": [
+          5,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          0,
+          3,
+          5,
+          5
+        ],
+        "population_share_by_instrument": [
+          0.0965625,
+          0.0,
+          0.0134375,
+          0.8746875,
+          0.0,
+          0.0153125
+        ],
+        "assignment_counts_holdout": [
+          309,
+          0,
+          43,
+          2799,
+          0,
+          49
+        ],
+        "group_welfare_gain_cny_month": [
+          0.0,
+          0.0,
+          4.599938169114641,
+          82.90523148113431,
+          3.2213720696701165,
+          22.57615273012532,
+          3.594992926697868,
+          92.78451607828801,
+          0.0,
+          127.7864673666056,
+          0.0,
+          0.0
+        ],
+        "social_value_evaluated_at_base_shadow_pv": 3500.6084251950333
+      }
+    },
+    {
+      "shadow_lump_pv_cny": 200000.0,
+      "holdout_eval_at_own_shadow": {
+        "mean_welfare_gain_vs_status_quo_cny_month": 58.240540733783874,
+        "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+        "mean_fiscal_cost_pv_per_hh_cny": 6933.386176019757,
+        "social_value_pv_per_hh_cny": 3500.6084251950333,
+        "vulnerable_active_offer_coverage": 1.0,
+        "overall_active_offer_share": 0.9034375,
+        "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+        "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+        "min_group_welfare_change_cny_month": 0.0,
+        "n_groups_with_negative_welfare_gain": 0,
+        "instrument_assignment_by_group": [
+          5,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          0,
+          3,
+          5,
+          5
+        ],
+        "population_share_by_instrument": [
+          0.0965625,
+          0.0,
+          0.0134375,
+          0.8746875,
+          0.0,
+          0.0153125
+        ],
+        "assignment_counts_holdout": [
+          309,
+          0,
+          43,
+          2799,
+          0,
+          49
+        ],
+        "group_welfare_gain_cny_month": [
+          0.0,
+          0.0,
+          4.599938169114641,
+          82.90523148113431,
+          3.2213720696701165,
+          22.57615273012532,
+          3.594992926697868,
+          92.78451607828801,
+          0.0,
+          127.7864673666056,
+          0.0,
+          0.0
+        ],
+        "social_value_evaluated_at_base_shadow_pv": 3500.6084251950333
+      }
+    },
+    {
+      "shadow_lump_pv_cny": 500000.0,
+      "holdout_eval_at_own_shadow": {
+        "mean_welfare_gain_vs_status_quo_cny_month": 58.240540733783874,
+        "distress_reduction_vs_status_quo_pp": 0.10494949999999999,
+        "mean_fiscal_cost_pv_per_hh_cny": 6933.386176019757,
+        "social_value_pv_per_hh_cny": 3815.4569251950334,
+        "vulnerable_active_offer_coverage": 1.0,
+        "overall_active_offer_share": 0.9034375,
+        "lowest_income_tercile_welfare_gain_cny_month": 43.66874618132147,
+        "lowest_income_tercile_distress_reduction_pp": 0.21562997858672375,
+        "min_group_welfare_change_cny_month": 0.0,
+        "n_groups_with_negative_welfare_gain": 0,
+        "instrument_assignment_by_group": [
+          5,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          0,
+          3,
+          5,
+          5
+        ],
+        "population_share_by_instrument": [
+          0.0965625,
+          0.0,
+          0.0134375,
+          0.8746875,
+          0.0,
+          0.0153125
+        ],
+        "assignment_counts_holdout": [
+          309,
+          0,
+          43,
+          2799,
+          0,
+          49
+        ],
+        "group_welfare_gain_cny_month": [
+          0.0,
+          0.0,
+          4.599938169114641,
+          82.90523148113431,
+          3.2213720696701165,
+          22.57615273012532,
+          3.594992926697868,
+          92.78451607828801,
+          0.0,
+          127.7864673666056,
+          0.0,
+          0.0
+        ],
+        "social_value_evaluated_at_base_shadow_pv": 3500.6084251950333
+      }
+    }
+  ],
+  "group_estimated_social_value_per_offer_eb": [
+    [
+      0.0,
+      4248.192365608365,
+      13197.205680273197,
+      27847.23208694598,
+      -23400.882588334072,
+      13193.985920085059
+    ],
+    [
+      0.0,
+      4248.192365608365,
+      13197.205680273197,
+      30075.010653901656,
+      -23400.882588334072,
+      13193.985920085059
+    ],
+    [
+      0.0,
+      4248.192365608365,
+      13197.205680273197,
+      27847.23208694598,
+      -23400.882588334072,
+      19114.72151361439
+    ],
+    [
+      0.0,
+      4248.192365608365,
+      13197.205680273197,
+      30075.010653901656,
+      -23400.882588334072,
+      24652.487217684047
+    ],
+    [
+      0.0,
+      4753.9295519903135,
+      14768.301594591434,
+      31162.378763963363,
+      -26186.70194408813,
+      17581.08298192087
+    ],
+    [
+      0.0,
+      4753.9295519903135,
+      14768.301594591434,
+      33655.369065080435,
+      -26186.70194408813,
+      49281.88052671149
+    ],
+    [
+      0.0,
+      4753.9295519903135,
+      14768.301594591434,
+      31162.378763963363,
+      -26186.70194408813,
+      -2166.6066556701667
+    ],
+    [
+      0.0,
+      4753.9295519903135,
+      14768.301594591434,
+      33655.369065080435,
+      -26186.70194408813,
+      40124.245055333166
+    ],
+    [
+      0.0,
+      5057.371863819482,
+      15710.959143182377,
+      33151.466770173785,
+      -27858.193557540566,
+      -17222.113001856298
+    ],
+    [
+      0.0,
+      5057.371863819482,
+      15710.959143182377,
+      35803.58411178769,
+      -27858.193557540566,
+      71618.31032879159
+    ],
+    [
+      0.0,
+      5057.371863819482,
+      15710.959143182377,
+      33151.466770173785,
+      -27858.193557540566,
+      15707.126095339356
+    ],
+    [
+      0.0,
+      5057.371863819482,
+      15710.959143182377,
+      35803.58411178769,
+      -27858.193557540566,
+      15707.126095339356
+    ]
+  ],
+  "group_estimated_social_value_per_offer_naive": [
+    [
+      0.0,
+      -77514.26757848293,
+      -563285.6933621927,
+      79672.10870351078,
+      -192768.73988358414,
+      -539912.0495814787
+    ],
+    [
+      0.0,
+      -77514.26757848293,
+      -563285.6933621927,
+      86045.87739979164,
+      -192768.73988358414,
+      -539912.0495814787
+    ],
+    [
+      0.0,
+      -4420.9159080434665,
+      2469.7952404269713,
+      2146.516972903916,
+      248788.45332034453,
+      -34474.43152457825
+    ],
+    [
+      0.0,
+      -30797.900151088415,
+      -1629.9103473016771,
+      59354.96504048112,
+      272868.5823057886,
+      -13053.124968802462
+    ],
+    [
+      0.0,
+      40507.214843948415,
+      69210.5266391424,
+      3951.6370428014384,
+      3375.6528104910826,
+      13024.016647767432
+    ],
+    [
+      0.0,
+      -86742.15657592137,
+      1318.038137872714,
+      34797.89356940852,
+      50227.959568176346,
+      -604187.2935792736
+    ],
+    [
+      0.0,
+      1819.034830581676,
+      -12556.552906579247,
+      12930.978946529925,
+      5662.239831447005,
+      -2590.18260175364
+    ],
+    [
+      0.0,
+      14338.967308502512,
+      44525.21075194346,
+      -9696.088577442772,
+      -215717.39939353464,
+      23962.970485269358
+    ],
+    [
+      0.0,
+      -372557.72151675675,
+      -606131.4469896387,
+      6905.028882878806,
+      -735498.9373885801,
+      -708028.4715745333
+    ],
+    [
+      0.0,
+      -50531.81969496253,
+      -713834.7862026973,
+      -275843.8382456467,
+      -544746.627281442,
+      -382872.68479756836
+    ],
+    [
+      0.0,
+      -92278.88997438444,
+      -670578.2063835628,
+      94847.74845656047,
+      -229486.59509950495,
+      -642752.4399779508
+    ],
+    [
+      0.0,
+      -92278.88997438444,
+      -670578.2063835628,
+      102435.5683330853,
+      -229486.59509950495,
+      -642752.4399779508
+    ]
+  ],
+  "group_true_design_social_value_per_offer_oracle": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      4728.194541710346,
+      3714.197061335733,
+      360.4631345113039,
+      3230.5410984150512,
+      5874.831049645481
+    ],
+    [
+      0.0,
+      9138.425155533045,
+      5387.377745250128,
+      3968.1523468577516,
+      8358.258371713673,
+      12167.775699248086
+    ],
+    [
+      0.0,
+      7592.4503615550675,
+      1104.7847327222414,
+      132.667548518066,
+      2531.820311181845,
+      4436.7523891139
+    ],
+    [
+      0.0,
+      12099.503805849437,
+      1395.8758132133682,
+      2146.05699430252,
+      3377.527973829781,
+      7341.379802647609
+    ],
+    [
+      0.0,
+      6878.10210944092,
+      1187.154869837779,
+      208.86248792720195,
+      0.0,
+      3583.841671641489
+    ],
+    [
+      0.0,
+      12283.730016844325,
+      1228.6976231964834,
+      1454.2686421230217,
+      0.0,
+      6363.249546642015
+    ],
+    [
+      0.0,
+      13401.643806675407,
+      4435.08629591866,
+      1803.9186140399179,
+      2195.5476923167853,
+      8188.51886934852
+    ],
+    [
+      0.0,
+      16345.858357772422,
+      4074.50083621684,
+      7331.981461069659,
+      1831.1762909378504,
+      11323.423384119624
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "potential_outcomes_dataset_sha256": "53039eab2fe1530cc0f555a78a47dea46dff5b03f257d05180fff490d5bf2bba",
+  "elapsed_seconds": 3.250154972076416
+}

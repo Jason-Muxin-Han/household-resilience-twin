@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "household-resilience-twin"
+version = "1.0.0"
+description = "Coupled household health, labor, insurance, liquidity and public-policy digital twin with stochastic control and causal policy targeting"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Jason-Muxin-Han"}]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[project.scripts]
+resilience-twin = "resilience_twin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:Glyph .* missing from font:UserWarning",
+    "ignore:.*multi-threaded.*fork.*:DeprecationWarning",
+]
+markers = [
+    "slow: long-running statistical or integration checks",
+]

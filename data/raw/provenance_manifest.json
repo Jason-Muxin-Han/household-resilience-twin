@@ -1,0 +1,8 @@
+{
+  "file": "data/raw/worldbank_snapshot.json",
+  "sha256_file": "4cdc4dabef24344a59f99aa2ef101b89429d673b007ba0c5108e227a2157d5cb",
+  "rows": 3780,
+  "sources_ok": 105,
+  "failures": [],
+  "retrieved_at_utc": "2026-12-29T14:24:29.552128+00:00"
+}

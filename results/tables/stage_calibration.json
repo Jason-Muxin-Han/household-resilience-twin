@@ -1,0 +1,282 @@
+{
+  "elapsed_seconds": 0.8166818618774414,
+  "offline_snapshot_mode": true,
+  "macro": {
+    "selected_k": 4,
+    "state_names": [
+      "低通胀宽松/防通缩状态",
+      "温和增长常态状态",
+      "需求与通胀偏热状态",
+      "外部汇率贬值与增长压力"
+    ],
+    "model_selection": [
+      {
+        "K": 2.0,
+        "bic": -5898.557427431084,
+        "train_loglik": 3010.8169690619334,
+        "holdout_loglik": 516.9200787576808,
+        "holdout_per_obs": 7.2805644895448
+      },
+      {
+        "K": 3.0,
+        "bic": -6106.877837620933,
+        "train_loglik": 3156.002677721119,
+        "holdout_loglik": 569.0701887467678,
+        "holdout_per_obs": 8.015073080940391
+      },
+      {
+        "K": 4.0,
+        "bic": -6220.952450953585,
+        "train_loglik": 3259.9262741751722,
+        "holdout_loglik": 557.4000118511418,
+        "holdout_per_obs": 7.850704392269603
+      }
+    ],
+    "pi": [
+      0.1914403351159123,
+      0.4544813795034377,
+      0.1385242741817374,
+      0.2155540111989126
+    ],
+    "transmat_monthly": [
+      [
+        0.9731259704558619,
+        0.01838119584711523,
+        0.004239691072560445,
+        0.004253142624462252
+      ],
+      [
+        0.008024383739125906,
+        0.9505240014921562,
+        0.020407938522639488,
+        0.021043676246078554
+      ],
+      [
+        0.00481776767629873,
+        0.06918634351598363,
+        0.9211308430365012,
+        0.004865045771216527
+      ],
+      [
+        0.0038526884990809107,
+        0.04352983129531241,
+        0.0038905181430946806,
+        0.948726962062512
+      ]
+    ],
+    "expected_regime_duration_months": [
+      37.21064600147117,
+      20.211820481833485,
+      12.679227704472696,
+      19.503427926763326
+    ],
+    "regime_growth_annual": [
+      0.0753883073684602,
+      0.08572686547620949,
+      0.09878237157588243,
+      0.04187994124670439
+    ],
+    "regime_unemployment": [
+      0.035519305048473455,
+      0.04570208766556719,
+      0.04033503656248231,
+      0.04666675955105794
+    ],
+    "bridge_r2_growth": 0.4805511092784509,
+    "bridge_r2_unemployment": 0.5423132700869522,
+    "state_means_4d": [
+      [
+        -0.0032647053393734596,
+        0.0753883073684602,
+        0.015,
+        0.035519305048473455
+      ],
+      [
+        0.016011438561257064,
+        0.08572686547620949,
+        0.028414852428224606,
+        0.04570208766556719
+      ],
+      [
+        0.06118271512462084,
+        0.09878237157588243,
+        0.03120498907973391,
+        0.04033503656248231
+      ],
+      [
+        0.018430311928805124,
+        0.04187994124670439,
+        0.027922382455378408,
+        0.04666675955105794
+      ]
+    ],
+    "asset_mu_annual": [
+      0.0886290808827213,
+      0.08768214711306588,
+      0.06982283440191699,
+      -0.05080463748759258
+    ],
+    "asset_vol_annual": [
+      0.165,
+      0.1697325630190571,
+      0.1890008221975691,
+      0.24040328746232692
+    ],
+    "tail_gpd": {
+      "xi": 0.33759583847703545,
+      "beta": 0.01186472649986358,
+      "threshold": 0.01973465112704422,
+      "exceedance_prob": 0.15000000000000002,
+      "n_obs": 252,
+      "n_exceed": 38,
+      "log_likelihood": 117.67040443991928,
+      "ci95_xi": [
+        -0.17560614617867265,
+        0.8507978231327435
+      ],
+      "nll": -117.67040443991928
+    },
+    "tail_occurrence_prob_monthly": [
+      0.022,
+      0.02469390196206731,
+      0.030473086049848334,
+      0.06328361271727106
+    ],
+    "avg_unemployment_historical": 0.04312068965517242,
+    "initial_macro_y": [
+      0.0018333333333333335,
+      0.0513829164137481,
+      0.02900000000000001,
+      0.046150000000000004
+    ],
+    "bridge_notes": "Monthly HMM (1996-2025, post-1994 FX unification) on CPI YoY, short-rate 5-year cycle gap and CNY/USD YoY depreciation; canonical labels assigned by Hungarian template matching; annual regime real growth and unemployment linked by ridge state-share bridge regression to World Bank. Policy-rate level = recent 5-year short-rate anchor plus regime rate-gap."
+  },
+  "mortality": {
+    "male": {
+      "target_le0": 75.249,
+      "sim_le0": 75.24941595874255,
+      "target_45q15": 0.11102200000000001,
+      "sim_45q15": 0.11103568698142585,
+      "prior_slope_C": 0.096,
+      "cost": 0.028293449229572182
+    },
+    "female": {
+      "target_le0": 80.966,
+      "sim_le0": 80.96649730896821,
+      "target_45q15": 0.055973,
+      "sim_45q15": 0.056002679435128044,
+      "prior_slope_C": 0.099,
+      "cost": 0.06896680298004206
+    },
+    "slope_prior_note": "Weak Gaussian prior on Gompertz C regularizes 2 empirical mortality moments per sex into 3 parameters."
+  },
+  "mortality_life_table_integral_check": {
+    "male": {
+      "life_expectancy_at_birth_years_from_hazard_integral": 75.24941595824579
+    },
+    "female": {
+      "life_expectancy_at_birth_years_from_hazard_integral": 80.96649669928964
+    }
+  },
+  "public_health_calibration": {
+    "target_oop_share": 0.3217354584,
+    "achieved_oop_share": 0.32173545839999995,
+    "public_coinsurance_mult": 0.21338703592843886,
+    "bracket_lo_oop_share": 0.2764153699137304,
+    "bracket_hi_oop_share": 0.9334490975101271,
+    "converged": true,
+    "error_pp": -5.551115123125783e-15
+  },
+  "real_world_anchor_values_china": {
+    "oop_share_target_latest_pct": 32.17354584,
+    "life_expectancy_latest": 78.017,
+    "unemployment_latest_pct": 4.615,
+    "inflation_latest_pct": 0.0595646916565402,
+    "gdp_pc_growth_latest_pct": 5.13829164137481,
+    "health_expenditure_per_capita_usd_latest": 763.37762451,
+    "pm25_latest": 31.991575365069,
+    "population_65plus_share_latest_pct": 14.9114314271952
+  },
+  "provenance": {
+    "world_bank": {
+      "source": "World Bank Indicators API v2",
+      "retrieved_at_utc": "2026-12-29T14:24:29.552128+00:00",
+      "world_bank_lastupdated": [
+        "2026-12-16"
+      ],
+      "start_year": 1990,
+      "end_year": 2025,
+      "countries": [
+        "CHN",
+        "USA",
+        "JPN",
+        "KOR",
+        "DEU",
+        "GBR",
+        "IND"
+      ],
+      "indicators": {
+        "FP.CPI.TOTL.ZG": "Inflation, consumer prices (annual %)",
+        "NY.GDP.PCAP.KD.ZG": "GDP per capita growth (annual %)",
+        "SL.UEM.TOTL.ZS": "Unemployment, total (% of total labor force, modeled ILO estimate)",
+        "FR.INR.LEND": "Lending interest rate (%)",
+        "SP.DYN.LE00.IN": "Life expectancy at birth, total (years)",
+        "SP.DYN.LE00.MA.IN": "Life expectancy at birth, male (years)",
+        "SP.DYN.LE00.FE.IN": "Life expectancy at birth, female (years)",
+        "SP.DYN.AMRT.MA": "Probability of dying among males ages 15-60 (per 1,000)",
+        "SP.DYN.AMRT.FE": "Probability of dying among females ages 15-60 (per 1,000)",
+        "SH.XPD.OOPC.CH.ZS": "Out-of-pocket expenditure (% of current health expenditure)",
+        "SH.XPD.CHEX.PC.CD": "Current health expenditure per capita (current US$)",
+        "NY.GDP.PCAP.CD": "GDP per capita (current US$)",
+        "PA.NUS.FCRF": "Official exchange rate (LCU per US$, period average)",
+        "EN.ATM.PM25.MC.M3": "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)",
+        "SP.POP.65UP.TO.ZS": "Population ages 65 and above (% of total population)"
+      },
+      "failures": [],
+      "payload_sha256_excluding_manifest": "6d8cfffa488b9f910cf9b3d54bd52baf3d8eec8c4f476d971f31ea25b54dbeed"
+    },
+    "fred": {
+      "source": "Federal Reserve Economic Data (FRED) public CSV endpoint",
+      "retrieved_at_utc": "2026-12-29T14:10:19.950446+00:00",
+      "series": {
+        "CPALTT01CNM659N": "China CPI all items, growth rate same period previous year (%, monthly)",
+        "INTDSRCNM193N": "China short-term interest rate series INTDSRCNM193N (percent per annum, monthly, OECD MEI via FRED)",
+        "EXCHUS": "Chinese Yuan Renminbi to U.S. Dollar spot exchange rate (CNY per USD, monthly, Federal Reserve Board via FRED)"
+      },
+      "sources": [
+        {
+          "series_id": "CPALTT01CNM659N",
+          "label": "China CPI all items, growth rate same period previous year (%, monthly)",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALTT01CNM659N"
+        },
+        {
+          "series_id": "INTDSRCNM193N",
+          "label": "China short-term interest rate series INTDSRCNM193N (percent per annum, monthly, OECD MEI via FRED)",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INTDSRCNM193N"
+        },
+        {
+          "series_id": "EXCHUS",
+          "label": "Chinese Yuan Renminbi to U.S. Dollar spot exchange rate (CNY per USD, monthly, Federal Reserve Board via FRED)",
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXCHUS"
+        }
+      ]
+    },
+    "world_bank_manifest": {
+      "file": "data/raw/worldbank_snapshot.json",
+      "sha256_file": "4cdc4dabef24344a59f99aa2ef101b89429d673b007ba0c5108e227a2157d5cb",
+      "rows": 3780,
+      "sources_ok": 105,
+      "failures": [],
+      "retrieved_at_utc": "2026-12-29T14:24:29.552128+00:00"
+    },
+    "fred_manifest": {
+      "sha256_file": "52e0635e9be47d10825e3134d0893c6624ac445cdb2b54a33e2b798b1d5c044c",
+      "rows": 1434,
+      "retrieved_at_utc": "2026-12-29T14:10:19.950446+00:00"
+    },
+    "sha256": {
+      "worldbank_snapshot.json": "4cdc4dabef24344a59f99aa2ef101b89429d673b007ba0c5108e227a2157d5cb",
+      "fred_monthly_snapshot.json": "52e0635e9be47d10825e3134d0893c6624ac445cdb2b54a33e2b798b1d5c044c"
+    }
+  }
+}

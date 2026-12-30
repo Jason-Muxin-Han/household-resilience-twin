@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+
+jobs:
+  test-and-audit:
+    name: Unit, theorem & ledger tests (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install package and test extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run pytest suite
+        run: pytest -q --maxfail=10
+      - name: Run independent cross-verification audit
+        run: python -m resilience_twin audit
+
+  end-to-end-quick-smoke:
+    name: Clean-room end-to-end pipeline smoke (quick mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run offline full pipeline in quick mode (calibration -> MILP/MPC/DRO -> causal -> Sobol -> report)
+        run: python -m resilience_twin all --mode quick
+      - name: Verify report and figures produced in clean run
+        run: |
+          test -s docs/index.html
+          test "$(ls results/figures/fig*.png | wc -l)" -ge 10
